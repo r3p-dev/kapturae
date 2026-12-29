@@ -6,178 +6,178 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 :root {
-	--paper: #f4f2ee;
-	--paper-2: #ece9e3;
-	--paper-3: #e8e5df;
-	--ink: #0e0e0d;
-	--shutter: #c8281a;
+  --paper: #f4f2ee;
+  --paper-2: #ece9e3;
+  --paper-3: #e8e5df;
+  --ink: #0e0e0d;
+  --shutter: #c8281a;
 
-	--background: var(--paper);
-	--foreground: var(--ink);
-	--body: #3d3b37;
-	--card: var(--paper);
-	--popover: var(--paper);
-	--popover-foreground: var(--ink);
-	--accent: var(--paper-2);
-	--accent-foreground: var(--ink);
-	--primary: var(--shutter);
-	--primary-foreground: #ffffff;
-	--primary-text: #b02316;
-	--secondary: var(--paper-2);
-	--secondary-foreground: var(--ink);
-	--muted: var(--paper-2);
-	--muted-foreground: #5a5853;
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: var(--ink);
-	--input: #c9c6bf;
-	--rule: #d8d4cc;
-	--ring: var(--shutter);
-	--radius: 0rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --body: #3d3b37;
+  --card: var(--paper);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --accent: var(--paper-2);
+  --accent-foreground: var(--ink);
+  --primary: var(--shutter);
+  --primary-foreground: #ffffff;
+  --primary-text: #b02316;
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: #5a5853;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--ink);
+  --input: #c9c6bf;
+  --rule: #d8d4cc;
+  --ring: var(--shutter);
+  --radius: 0rem;
 }
 
 .dark {
-	--background: var(--ink);
-	--foreground: var(--paper);
-	--body: #c9c6bf;
-	--card: #1b1b19;
-	--popover: #1b1b19;
-	--popover-foreground: var(--paper);
-	--accent: #262624;
-	--accent-foreground: var(--paper);
-	--secondary: #2e2e2b;
-	--secondary-foreground: var(--paper);
-	--muted: #262624;
-	--muted-foreground: #a3a09a;
-	--border: #3a3936;
-	--input: #3a3936;
-	--rule: #3a3936;
-	--primary-text: #f47464;
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --body: #c9c6bf;
+  --card: #1b1b19;
+  --popover: #1b1b19;
+  --popover-foreground: var(--paper);
+  --accent: #262624;
+  --accent-foreground: var(--paper);
+  --secondary: #2e2e2b;
+  --secondary-foreground: var(--paper);
+  --muted: #262624;
+  --muted-foreground: #a3a09a;
+  --border: #3a3936;
+  --input: #3a3936;
+  --rule: #3a3936;
+  --primary-text: #f47464;
 }
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-	--breakpoint-*: initial;
+  --breakpoint-*: initial;
 }
 
 @custom-variant mobile {
-	@media not all and (orientation: portrait) and (min-width: 700px) {
-		@media not all and (orientation: landscape) and (min-width: 720px) and (min-height: 500px) {
-			@slot;
-		}
-	}
+  @media not all and (orientation: portrait) and (min-width: 700px) {
+    @media not all and (orientation: landscape) and (min-width: 720px) and (min-height: 500px) {
+      @slot;
+    }
+  }
 }
 
 @custom-variant tablet {
-	@media (orientation: portrait) and (min-width: 700px),
-		(orientation: landscape) and (min-width: 720px) and (min-height: 500px) {
-		@slot;
-	}
+  @media (orientation: portrait) and (min-width: 700px),
+    (orientation: landscape) and (min-width: 720px) and (min-height: 500px) {
+    @slot;
+  }
 }
 
 @custom-variant rail {
-	@media (orientation: landscape) and (min-width: 720px) and (min-height: 500px) {
-		@slot;
-	}
+  @media (orientation: landscape) and (min-width: 720px) and (min-height: 500px) {
+    @slot;
+  }
 }
 
 @custom-variant desktop {
-	@media (orientation: landscape) and (min-width: 1280px) and (min-height: 500px) {
-		@slot;
-	}
+  @media (orientation: landscape) and (min-width: 1280px) and (min-height: 500px) {
+    @slot;
+  }
 }
 
 @theme inline {
-	--font-sans: 'IBM Plex Sans Variable', 'Helvetica Neue', Helvetica, sans-serif;
-	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-	--font-display: 'Archivo Variable', 'Arial Black', sans-serif;
-	--color-paper: var(--paper);
-	--color-paper-2: var(--paper-2);
-	--color-paper-3: var(--paper-3);
-	--color-ink: var(--ink);
-	--color-body: var(--body);
-	--color-rule: var(--rule);
-	--animate-shutter-flash: shutter-flash 0.7s ease-out forwards;
-	--animate-gif-frame: gif-frame 2s steps(1, end) infinite;
-	--animate-rec-blink: rec-blink 1.2s ease-in-out infinite;
+  --font-sans: 'IBM Plex Sans Variable', 'Helvetica Neue', Helvetica, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Archivo Variable', 'Arial Black', sans-serif;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-rule: var(--rule);
+  --animate-shutter-flash: shutter-flash 0.7s ease-out forwards;
+  --animate-gif-frame: gif-frame 2s steps(1, end) infinite;
+  --animate-rec-blink: rec-blink 1.2s ease-in-out infinite;
 
-	@keyframes rec-blink {
-		0%,
-		100% {
-			opacity: 1;
-		}
-		50% {
-			opacity: 0.25;
-		}
-	}
+  @keyframes rec-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
 
-	@keyframes shutter-flash {
-		from {
-			opacity: 1;
-		}
-		to {
-			opacity: 0;
-		}
-	}
+  @keyframes shutter-flash {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
 
-	@keyframes gif-frame {
-		0% {
-			opacity: 1;
-		}
-		25%,
-		100% {
-			opacity: 0;
-		}
-	}
+  @keyframes gif-frame {
+    0% {
+      opacity: 1;
+    }
+    25%,
+    100% {
+      opacity: 0;
+    }
+  }
 
-	--color-ring: var(--ring);
-	--color-input: var(--input);
-	--color-border: var(--border);
-	--color-destructive: var(--destructive);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-muted: var(--muted);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-primary: var(--primary);
-	--color-primary-text: var(--primary-text);
-	--color-card: var(--card);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-foreground: var(--foreground);
-	--color-background: var(--background);
-	--radius-sm: calc(var(--radius) * 0.6);
-	--radius-md: calc(var(--radius) * 0.8);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) * 1.4);
-	--radius-2xl: calc(var(--radius) * 1.8);
-	--radius-3xl: calc(var(--radius) * 2.2);
-	--radius-4xl: calc(var(--radius) * 2.6);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @layer base {
-	* {
-		@apply border-border outline-ring/50;
-	}
-	body {
-		@apply bg-background text-foreground;
-	}
-	html {
-		@apply font-sans;
-		scroll-behavior: smooth;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: auto;
-		}
-	}
-	html {
-		scrollbar-width: none;
-	}
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  html {
+    scrollbar-width: none;
+  }
 
-	html::-webkit-scrollbar {
-		display: none;
-	}
+  html::-webkit-scrollbar {
+    display: none;
+  }
 }
