@@ -15,42 +15,42 @@
   import { Button } from '$lib/components/ui/button'
   import { Slider } from '$lib/components/ui/slider'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
-  import { m } from '$lib/paraglide/messages'
+  import { t } from '$lib/i18n'
   import SectionHeading from './section-heading.svelte'
 
   const tools = [
-    { value: 'adjust', icon: RiEqualizerLine, label: m['landing.editor.tools.adjust'] },
-    { value: 'filter', icon: RiContrastDropLine, label: m['landing.editor.tools.filter'] },
-    { value: 'sticker', icon: RiEmotionHappyLine, label: m['landing.editor.tools.sticker'] },
-    { value: 'text', icon: RiText, label: m['landing.editor.tools.text'] },
-    { value: 'brush', icon: RiBrushLine, label: m['landing.editor.tools.brush'] },
-    { value: 'frame', icon: RiPictureInPictureLine, label: m['landing.editor.tools.frame'] },
+    { value: 'adjust', icon: RiEqualizerLine, label: t('landing_editor_tools_adjust') },
+    { value: 'filter', icon: RiContrastDropLine, label: t('landing_editor_tools_filter') },
+    { value: 'sticker', icon: RiEmotionHappyLine, label: t('landing_editor_tools_sticker') },
+    { value: 'text', icon: RiText, label: t('landing_editor_tools_text') },
+    { value: 'brush', icon: RiBrushLine, label: t('landing_editor_tools_brush') },
+    { value: 'frame', icon: RiPictureInPictureLine, label: t('landing_editor_tools_frame') },
   ]
 
   const filters = [
-    { value: 'original', swatch: '#7a6a58', label: m['landing.editor.filters.original'] },
-    { value: 'mono', swatch: '#6e6e6b', label: m['landing.editor.filters.mono'] },
-    { value: 'warm', swatch: '#a0724a', label: m['landing.editor.filters.warm'] },
-    { value: 'film', swatch: '#56685e', label: m['landing.editor.filters.film'] },
+    { value: 'original', swatch: '#7a6a58', label: t('landing_editor_filters_original') },
+    { value: 'mono', swatch: '#6e6e6b', label: t('landing_editor_filters_mono') },
+    { value: 'warm', swatch: '#a0724a', label: t('landing_editor_filters_warm') },
+    { value: 'film', swatch: '#56685e', label: t('landing_editor_filters_film') },
   ]
 
   const features = [
-    m['landing.editor.features.color'],
-    m['landing.editor.tools.filter'],
-    m['landing.editor.tools.sticker'],
-    m['landing.editor.tools.text'],
-    m['landing.editor.tools.brush'],
-    m['landing.editor.features.undo'],
+    t('landing_editor_features_color'),
+    t('landing_editor_tools_filter'),
+    t('landing_editor_tools_sticker'),
+    t('landing_editor_tools_text'),
+    t('landing_editor_tools_brush'),
+    t('landing_editor_features_undo'),
   ]
 
   let tool = $state('adjust')
   let filter = $state('mono')
   let adjustments = $state([
-    { label: m['landing.editor.brightness'], value: 12, min: -100 },
-    { label: m['landing.editor.contrast'], value: 30, min: -100 },
-    { label: m['landing.editor.saturation'], value: -100, min: -100 },
-    { label: m['landing.editor.warmth'], value: 0, min: -100 },
-    { label: m['landing.editor.grain'], value: 40, min: 0 },
+    { label: t('landing_editor_brightness'), value: 12, min: -100 },
+    { label: t('landing_editor_contrast'), value: 30, min: -100 },
+    { label: t('landing_editor_saturation'), value: -100, min: -100 },
+    { label: t('landing_editor_warmth'), value: 0, min: -100 },
+    { label: t('landing_editor_grain'), value: 40, min: 0 },
   ])
 
   const previewFilter = $derived(
@@ -72,10 +72,10 @@
 >
   <SectionHeading
     frame={4}
-    label={m['landing.editor.label']()}
-    title={m['landing.editor.title']()}
-    accent={m['landing.editor.title_accent']()}
-    description={m['landing.editor.description']()}
+    label={t('landing_editor_label')}
+    title={t('landing_editor_title')}
+    accent={t('landing_editor_title_accent')}
+    description={t('landing_editor_description')}
     titleClass="mobile:[--title-size:40px]"
   />
 
@@ -89,20 +89,20 @@
         class="h-11 gap-2 px-0 font-mono font-normal tracking-widest hover:bg-transparent hover:text-primary-text mobile:w-11"
       >
         <RiArrowLeftSLine class="size-4.5 mobile:size-5" />
-        <span class="mobile:sr-only">{m['landing.editor.change_frame']()}</span>
+        <span class="mobile:sr-only">{t('landing_editor_change_frame')}</span>
       </Button>
 
       <span
         class="min-w-0 truncate font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase mobile:hidden"
       >
-        {m['landing.editor.status']()}
+        {t('landing_editor_status')}
       </span>
 
       <div class="flex items-center gap-1 tablet:gap-2">
         <Button
           variant="outline"
           size="icon-lg"
-          aria-label={m['landing.editor.undo']()}
+          aria-label={t('landing_editor_undo')}
           class="mobile:border-transparent"
         >
           <RiArrowGoBackLine class="size-4.5" />
@@ -111,7 +111,7 @@
         <Button
           variant="outline"
           size="icon-lg"
-          aria-label={m['landing.editor.redo']()}
+          aria-label={t('landing_editor_redo')}
           class="mobile:border-transparent"
         >
           <RiArrowGoForwardLine class="size-4.5" />
@@ -121,7 +121,7 @@
           class="h-11 gap-2 px-4.5 font-mono font-normal tracking-widest mobile:w-11 mobile:px-0"
         >
           <RiDownload2Line class="size-4 mobile:size-4.5" />
-          <span class="mobile:sr-only">{m['landing.editor.download']()}</span>
+          <span class="mobile:sr-only">{t('landing_editor_download')}</span>
         </Button>
       </div>
     </div>
@@ -134,7 +134,7 @@
         orientation="vertical"
         rovingFocus={false}
         spacing={1}
-        aria-label={m['landing.editor.tools_label']()}
+        aria-label={t('landing_editor_tools_label')}
         bind:value={() => tool, (next) => next && (tool = next)}
         class="w-full items-center gap-1 mobile:order-last mobile:scrollbar-none mobile:flex-row! mobile:justify-between mobile:overflow-x-auto mobile:border-t mobile:px-1 mobile:py-2 tablet:border-r tablet:pt-3"
       >
@@ -144,7 +144,7 @@
             class="h-14 w-13 shrink-0 flex-col gap-1 px-0 font-mono text-[9px] font-normal tracking-[0.06em] text-body hover:bg-secondary data-[state=on]:bg-secondary data-[state=on]:text-primary-text tablet:w-17 tablet:text-[10px]"
           >
             <item.icon aria-hidden="true" class="size-5" />
-            {item.label()}
+            {item.label}
           </ToggleGroup.Item>
         {/each}
       </ToggleGroup.Root>
@@ -171,7 +171,7 @@
               data-selected={photoNumber === 3 ? '' : undefined}
               style:filter={previewFilter}
             >
-              {m['landing.editor.photo']({ n: photoNumber })}
+              {t('landing_editor_photo', { n: photoNumber })}
               {#if photoNumber === 4}
                 <RiStarFill
                   aria-hidden="true"
@@ -184,7 +184,7 @@
           <div
             class="flex h-5 shrink-0 items-center justify-center font-display text-[10px] font-extrabold tracking-[0.06em] text-ink font-stretch-115% tablet:h-7.5 tablet:text-[13px]"
           >
-            {m['landing.editor.your_text']()}
+            {t('landing_editor_your_text')}
           </div>
         </div>
 
@@ -192,18 +192,18 @@
           class="flex flex-col items-center gap-1.5 text-center mobile:mt-15 rail:absolute rail:top-[calc(50%+20px)] rail:left-[calc(50%+125px)] rail:items-stretch rail:text-left"
         >
           <Button
-            aria-label={m['landing.editor.retake']()}
+            aria-label={t('landing_editor_retake')}
             class="h-11 w-fit gap-2 bg-paper px-4 font-mono font-medium tracking-widest text-ink hover:bg-paper-2 mobile:gap-1.5 mobile:px-3 mobile:text-[11px]"
           >
             <RiRestartLine class="size-4 text-primary mobile:size-3.5" />
-            <span class="tablet:hidden">{m['landing.editor.retake_short']()}</span>
-            <span class="mobile:hidden">{m['landing.editor.retake']()}</span>
+            <span class="tablet:hidden">{t('landing_editor_retake_short')}</span>
+            <span class="mobile:hidden">{t('landing_editor_retake')}</span>
           </Button>
 
           <span
             class="font-mono text-[11px] tracking-[0.06em] whitespace-pre-line text-muted-foreground mobile:hidden"
           >
-            {m['landing.editor.retake_hint']()}
+            {t('landing_editor_retake_hint')}
           </span>
         </div>
       </div>
@@ -214,14 +214,14 @@
         <span
           class="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase mobile:hidden"
         >
-          {m['landing.editor.adjustments']()}
+          {t('landing_editor_adjustments')}
         </span>
 
         {#each adjustments as adjustment, index (index)}
           <!-- Mobile keeps one slider (contrast) so the panel stays a single row. -->
           <div class={['flex flex-col gap-2.5 mobile:gap-2', index !== 1 && 'mobile:hidden']}>
             <div class="flex justify-between text-xs tablet:text-[13px]">
-              <span>{adjustment.label()}</span>
+              <span>{adjustment.label}</span>
               <span class="font-mono text-muted-foreground">
                 {formatSigned(adjustment.value, adjustment.min < 0)}
               </span>
@@ -232,7 +232,7 @@
               bind:value={adjustment.value}
               min={adjustment.min}
               max={100}
-              aria-label={adjustment.label()}
+              aria-label={adjustment.label}
             />
           </div>
         {/each}
@@ -240,13 +240,13 @@
         <span
           class="mt-1 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase mobile:hidden"
         >
-          {m['landing.editor.filters_label']()}
+          {t('landing_editor_filters_label')}
         </span>
 
         <ToggleGroup.Root
           type="single"
           spacing={2}
-          aria-label={m['landing.editor.filters_label']()}
+          aria-label={t('landing_editor_filters_label')}
           bind:value={() => filter, (next) => next && (filter = next)}
           class="grid w-full grid-cols-4 mobile:hidden"
         >
@@ -259,7 +259,7 @@
                 class="block h-11 outline-offset-2 outline-primary group-data-[state=on]/toggle:outline-2"
                 style:background={item.swatch}
               ></span>
-              {item.label()}
+              {item.label}
             </ToggleGroup.Item>
           {/each}
         </ToggleGroup.Root>
@@ -274,7 +274,7 @@
           variant="outline"
           class="border-[1.5px] border-ink px-2.5 py-1.5 font-mono text-[11px] font-normal tracking-[0.06em] tablet:px-3.5 tablet:py-2 tablet:text-[13px] tablet:tracking-[0.08em]"
         >
-          {feature()}
+          {feature}
         </Badge>
       </li>
     {/each}
@@ -283,7 +283,7 @@
       <Badge
         class="bg-primary px-2.75 py-1.75 font-mono text-[11px] font-normal tracking-[0.06em] text-primary-foreground tablet:px-3.75 tablet:py-2.5 tablet:text-[13px] tablet:tracking-[0.08em]"
       >
-        {m['landing.editor.features.retake']()}
+        {t('landing_editor_features_retake')}
       </Badge>
     </li>
   </ul>

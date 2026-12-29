@@ -2,19 +2,18 @@
   import { onMount } from 'svelte'
   import { page } from '$app/state'
   import RiArrowRightLine from 'remixicon-svelte/icons/arrow-right-line'
-  import Corners from '$lib/components/atoms/corners.svelte'
+  import Corners from '$lib/components/corners.svelte'
   import { Button } from '$lib/components/ui/button'
-  import Logo from '$lib/components/atoms/logo.svelte'
-  import { m } from '$lib/paraglide/messages'
-  import { getLocale, localizeHref } from '$lib/paraglide/runtime'
+  import Logo from '$lib/components/logo.svelte'
+  import { getLocale, localizePath, t } from '$lib/i18n'
 
   type Action = { label: string; href?: string; onclick?: () => void }
   type Variant = { hud: string; title: string; body: string; primary: Action; secondary: Action }
 
-  const home = localizeHref('/').replace(/(.)\/$/, '$1')
+  const home = localizePath('/')
   const start = `${home}#start`
   const privacy = `${home}#data`
-  const contact = localizeHref('/legal/contact')
+  const contact = localizePath('/legal/contact')
 
   const bars = ['#6e6c67', '#c9962e', '#2e7d7a', '#2f6b3a', '#7a4a86', '#8e1b12', '#1b2e55']
 
@@ -23,20 +22,20 @@
   const variant = $derived.by((): Variant => {
     if (status === 404) {
       return {
-        hud: m['error.not_found.hud'](),
-        title: m['error.not_found.title'](),
-        body: m['error.not_found.body'](),
-        primary: { label: m['error.not_found.primary'](), href: home },
-        secondary: { label: m['error.not_found.secondary'](), href: start },
+        hud: t('error_not_found_hud'),
+        title: t('error_not_found_title'),
+        body: t('error_not_found_body'),
+        primary: { label: t('error_not_found_primary'), href: home },
+        secondary: { label: t('error_not_found_secondary'), href: start },
       }
     }
 
     return {
-      hud: m['error.server.hud'](),
-      title: m['error.server.title'](),
-      body: m['error.server.body'](),
-      primary: { label: m['error.server.primary'](), onclick: () => location.reload() },
-      secondary: { label: m['error.server.secondary'](), href: contact },
+      hud: t('error_server_hud'),
+      title: t('error_server_title'),
+      body: t('error_server_body'),
+      primary: { label: t('error_server_primary'), onclick: () => location.reload() },
+      secondary: { label: t('error_server_secondary'), href: contact },
     }
   })
 
@@ -47,19 +46,17 @@
     )
   })
 
-  const meta = $derived(
-    [m['error.code']({ status }), time, page.error?.id].filter(Boolean).join(' · '),
-  )
+  const meta = $derived([t('error_code', { status }), time].filter(Boolean).join(' · '))
 
   const navigation = [
-    { href: contact, label: m['legal.contact.title'] },
-    { href: privacy, label: m['common.footer.privacy'] },
-    { href: home, label: m['error.nav_home'] },
+    { href: contact, label: t('error_nav_contact') },
+    { href: privacy, label: t('common_footer_privacy') },
+    { href: home, label: t('error_nav_home') },
   ]
 </script>
 
 <svelte:head>
-  <title>{m['error.meta_title']({ status })}</title>
+  <title>{t('error_meta_title', { status })}</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -85,7 +82,7 @@
       <span
         class="font-display text-lg font-extrabold tracking-[0.04em] uppercase font-stretch-118%"
       >
-        {m['common.brand']()}
+        {t('common_brand')}
       </span>
     </a>
   </header>
@@ -160,7 +157,7 @@
         href={link.href}
         class="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"
       >
-        {link.label()}
+        {link.label}
       </a>
     {/each}
   </nav>

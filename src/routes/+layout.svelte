@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { m } from '$lib/paraglide/messages'
-  import { baseLocale, getLocale, locales } from '$lib/paraglide/runtime'
-  import { SITE, absoluteUrl } from '$lib/site/seo'
+  import { getLocale, t } from '$lib/i18n'
+  import { DEFAULT_LOCALE, LOCALES } from '$lib/locales'
+  import { SITE, absoluteUrl } from '$lib/seo'
   import './layout.css'
 
   let { children } = $props()
@@ -13,19 +13,19 @@
     import('$lib/storage/store').then((store) => store.removeAbandonedSessions()).catch(() => {})
   })
 
-  const ogAlt = `${SITE.name}: ${[m['landing.hero.title_1'](), m['landing.hero.title_2'](), m['landing.hero.title_3']()].join(' ')}`
+  const ogAlt = `${SITE.name}: ${[t('landing_hero_title_1'), t('landing_hero_title_2'), t('landing_hero_title_3')].join(' ')}`
 </script>
 
 <svelte:head>
   <meta name="application-name" content={SITE.name} />
   <link
     rel="manifest"
-    href={locale === baseLocale ? '/manifest.webmanifest' : `/manifest-${locale}.webmanifest`}
+    href={locale === DEFAULT_LOCALE ? '/manifest.webmanifest' : `/manifest-${locale}.webmanifest`}
   />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:locale" content={ogLocale[locale]} />
-  {#each locales.filter((alternate) => alternate !== locale) as alternate (alternate)}
+  {#each LOCALES.filter((alternate) => alternate !== locale) as alternate (alternate)}
     <meta property="og:locale:alternate" content={ogLocale[alternate]} />
   {/each}
   <meta property="og:image" content={absoluteUrl(`/og/${locale}.png`)} />

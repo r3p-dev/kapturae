@@ -21,9 +21,8 @@ export default defineConfig({
   },
 
   webServer: {
-    command: 'bun scripts/serve_build.ts',
+    command: `vite preview --host 127.0.0.1 --port ${PORT}`,
     url: `http://127.0.0.1:${PORT}/`,
-    env: { PORT: String(PORT) },
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

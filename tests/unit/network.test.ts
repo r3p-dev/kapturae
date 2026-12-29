@@ -2,9 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { Glob } from 'bun'
 import { readFileSync } from 'node:fs'
 
-const SOURCES = [...new Glob('src/**/*.{ts,svelte}').scanSync()].filter(
-  (file) => !file.startsWith('src/lib/paraglide/'),
-)
+const SOURCES = [...new Glob('src/**/*.{ts,svelte}').scanSync()]
 
 function matching(pattern: RegExp) {
   return SOURCES.filter((file) => pattern.test(readFileSync(file, 'utf8')))

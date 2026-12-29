@@ -1,6 +1,4 @@
 import type { Reroute } from '@sveltejs/kit'
-import { deLocalizeUrl } from '$lib/paraglide/runtime'
+import { withoutLocale } from '$lib/locales'
 
-export const reroute: Reroute = function (request) {
-  return deLocalizeUrl(request.url).pathname
-}
+export const reroute: Reroute = ({ url }) => withoutLocale(url.pathname)

@@ -2,14 +2,13 @@
   import type { Snapshot } from '@sveltejs/kit'
   import { page } from '$app/state'
   import RiArrowRightLine from 'remixicon-svelte/icons/arrow-right-line'
-  import Corners from '$lib/components/atoms/corners.svelte'
-  import FrameImage from '$lib/components/atoms/frame-image.svelte'
-  import FramePlaceholder from '$lib/components/atoms/frame-placeholder.svelte'
-  import FrameZoom from '$lib/components/atoms/frame-zoom.svelte'
-  import SessionHeader from '$lib/components/organisms/session-header.svelte'
+  import Corners from '$lib/components/corners.svelte'
+  import FrameImage from '$lib/components/frame-image.svelte'
+  import FramePlaceholder from '$lib/components/frame-placeholder.svelte'
+  import FrameZoom from '$lib/components/frame-zoom.svelte'
+  import SessionHeader from '$lib/components/session-header.svelte'
   import { Button } from '$lib/components/ui/button'
-  import { m } from '$lib/paraglide/messages'
-  import { localizeHref } from '$lib/paraglide/runtime'
+  import { localizePath, t } from '$lib/i18n'
   import { FRAMES, type FrameId } from '$lib/frames/frames'
   import { PRINT_SIZES, SESSION_STEPS, SIZES, pick, type PrintSize } from '$lib/session/session'
 
@@ -48,14 +47,14 @@
   const shown = $derived(chosen?.size ?? browse)
   const spec = $derived(SIZES[shown])
   const facts = $derived([
-    [m['session.frame.size'](), `${spec.label} · ${spec.cm}`],
+    [t('session_frame_size'), `${spec.label} · ${spec.cm}`],
     [
-      m['session.frame.shots_label'](),
-      m['session.frame.shots']({ n: chosen?.slots.length ?? spec.shots }),
+      t('session_frame_shots_label'),
+      t('session_frame_shots', { n: chosen?.slots.length ?? spec.shots }),
     ],
-    [m['session.frame.theme'](), chosen?.name ?? '—'],
+    [t('session_frame_theme'), chosen?.name ?? '—'],
   ])
-  const next = $derived(selected && localizeHref(`/session/shoot?${new URLSearchParams(selected)}`))
+  const next = $derived(selected && localizePath(`/session/shoot?${new URLSearchParams(selected)}`))
 
   const bracket = 'h-3.5 w-1.75 border-2 border-current'
   const focus =
@@ -63,8 +62,8 @@
 </script>
 
 <svelte:head>
-  <title>{m['session.frame.meta_title']()}</title>
-  <meta name="description" content={m['session.frame.meta_description']()} />
+  <title>{t('session_frame_meta_title')}</title>
+  <meta name="description" content={t('session_frame_meta_description')} />
 </svelte:head>
 
 {#snippet preview(className: string)}
@@ -83,7 +82,7 @@
     disabled={!next}
     class="h-14 w-full gap-2.5 font-display text-[15px] font-extrabold tracking-[0.06em] font-stretch-112% aria-disabled:pointer-events-none aria-disabled:opacity-40 rail:gap-3 desktop:text-base"
   >
-    {m['session.frame.cta']()}
+    {t('session_frame_cta')}
     <RiArrowRightLine aria-hidden="true" class="size-4.5 rail:size-5" />
   </Button>
 {/snippet}
@@ -101,20 +100,20 @@
         class="m-0 hidden items-center gap-2.5 font-mono text-xs tracking-[0.16em] uppercase rail:flex"
       >
         <span aria-hidden="true" class="{bracket} border-r-0"></span>
-        {m['session.frame.eyebrow'](step)}
+        {t('session_frame_eyebrow', step)}
         <span aria-hidden="true" class="{bracket} border-l-0"></span>
       </p>
 
       <h1
         class="m-0 font-display text-3xl leading-[0.95] font-black uppercase font-stretch-115% rail:text-5xl rail:font-stretch-118%"
       >
-        <span class="rail:hidden">{m['session.frame.title_short']()}</span>
-        <span class="hidden rail:inline">{m['session.frame.title']()}</span>
-        <span class="text-primary">{m['session.frame.title_accent']()}</span>
+        <span class="rail:hidden">{t('session_frame_title_short')}</span>
+        <span class="hidden rail:inline">{t('session_frame_title')}</span>
+        <span class="text-primary">{t('session_frame_title_accent')}</span>
       </h1>
 
       <fieldset class="m-0 grid min-w-0 grid-cols-3 gap-2 rail:flex rail:gap-3.5">
-        <legend class="sr-only">{m['session.frame.sizes_label']()}</legend>
+        <legend class="sr-only">{t('session_frame_sizes_label')}</legend>
 
         {#each PRINT_SIZES as id (id)}
           {@const sizeSpec = SIZES[id]}
@@ -163,7 +162,7 @@
       <fieldset
         class="m-0 -mr-4 flex min-w-0 gap-2.5 overflow-x-auto pr-4 pb-1 rail:mr-0 rail:grid rail:flex-1 rail:auto-rows-[minmax(220px,1fr)] rail:grid-cols-2 rail:gap-3.5 rail:overflow-visible rail:p-0 desktop:grid-cols-3"
       >
-        <legend class="sr-only">{m['session.frame.frames_label']()}</legend>
+        <legend class="sr-only">{t('session_frame_frames_label')}</legend>
 
         {#each frames as frame, index (frame.id)}
           <label
@@ -192,7 +191,7 @@
                 aria-hidden="true"
                 class="absolute top-2.5 right-2.5 hidden bg-primary px-2 py-0.75 font-mono text-[11px] tracking-widest text-primary-foreground uppercase rail:block"
               >
-                {m['session.frame.selected']()}
+                {t('session_frame_selected')}
               </span>
             {/if}
           </label>
@@ -204,7 +203,7 @@
       class="hidden w-80 shrink-0 flex-col gap-5 overflow-y-auto border-l border-[#2a2a28] bg-[#151514] px-7 pt-9 pb-8 rail:flex desktop:w-100 desktop:px-9"
     >
       <span class="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
-        {m['session.frame.preview']()}
+        {t('session_frame_preview')}
       </span>
 
       <div class="relative flex h-[min(420px,48svh)] shrink-0 items-center justify-center">
@@ -228,7 +227,7 @@
       <div class="mt-auto">{@render cta()}</div>
 
       <p class="m-0 text-[13px] leading-normal text-muted-foreground">
-        {selected ? m['session.frame.note']() : m['session.frame.pick_first']()}
+        {selected ? t('session_frame_note') : t('session_frame_pick_first')}
       </p>
     </aside>
   </div>
@@ -238,7 +237,7 @@
   >
     {#if !selected}
       <p class="m-0 text-center text-[13px] text-muted-foreground">
-        {m['session.frame.pick_first']()}
+        {t('session_frame_pick_first')}
       </p>
     {/if}
     {@render cta()}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge'
-  import { m } from '$lib/paraglide/messages'
+  import { t } from '$lib/i18n'
   import SectionHeading from './section-heading.svelte'
   import RiArrowDropRightLine from 'remixicon-svelte/icons/arrow-drop-right-line'
   import RiArrowDropLeftLine from 'remixicon-svelte/icons/arrow-drop-left-line'
@@ -23,9 +23,9 @@
 >
   <SectionHeading
     frame={3}
-    label={m['landing.frames.label']()}
-    title={m['landing.frames.title']()}
-    description={m['landing.frames.description']()}
+    label={t('landing_frames_label')}
+    title={t('landing_frames_title')}
+    description={t('landing_frames_description')}
     class="px-6"
     titleClass="mobile:[--title-size:44px]"
   />
@@ -45,7 +45,7 @@
               <div class="h-3.5"></div>
             </div>
           </div>
-          {@render caption('01A', m['landing.frames.strip_4']())}
+          {@render caption('01A', t('landing_frames_strip_4'))}
         </li>
 
         <li class="flex flex-col items-start gap-2">
@@ -54,7 +54,7 @@
               {@render slots(4, 'bg-[#5e5c57]')}
             </div>
           </div>
-          {@render caption('02A', m['landing.frames.grid']())}
+          {@render caption('02A', t('landing_frames_grid'))}
         </li>
 
         <li class="flex flex-col items-start gap-2">
@@ -68,10 +68,10 @@
             <Badge
               class="absolute top-2.5 right-2.5 bg-primary px-2 py-1 font-mono text-[11px] font-normal tracking-widest text-primary-foreground"
             >
-              {m['landing.frames.selected']()}
+              {t('landing_frames_selected')}
             </Badge>
           </div>
-          {@render caption('03A', m['landing.frames.polaroid']())}
+          {@render caption('03A', t('landing_frames_polaroid'))}
         </li>
 
         <li class="flex flex-col items-start gap-2">
@@ -81,16 +81,16 @@
               <div class="h-4"></div>
             </div>
           </div>
-          {@render caption('04A', m['landing.frames.strip_color']())}
+          {@render caption('04A', t('landing_frames_strip_color'))}
         </li>
 
         <li class="flex flex-col items-start gap-2">
           <div
             class="flex h-57.5 w-65 items-center justify-center border-2 border-dashed border-[#5e5c57] font-display text-lg font-extrabold uppercase font-stretch-112%"
           >
-            {m['landing.frames.theme_placeholder']()}
+            {t('landing_frames_theme_placeholder')}
           </div>
-          {@render caption('05A', m['landing.frames.seasonal']())}
+          {@render caption('05A', t('landing_frames_seasonal'))}
         </li>
       </ul>
 
@@ -102,7 +102,7 @@
     class="inline-flex min-h-11 items-center px-6 font-mono text-[13px] tracking-[0.16em] text-foreground uppercase tablet:hidden"
   >
     <RiArrowDropLeftLine class="size-7" />
-    {m['landing.frames.scroll']()}
+    {t('landing_frames_scroll')}
     <RiArrowDropRightLine class="size-7" />
   </p>
 </section>

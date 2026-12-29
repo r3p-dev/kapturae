@@ -1,0 +1,8 @@
+{
+  "name": "kapturae",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page",
+  },
+}

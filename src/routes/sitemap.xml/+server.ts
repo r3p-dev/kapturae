@@ -1,14 +1,12 @@
-import { locales } from '$lib/paraglide/runtime'
-import { INDEXED_PATHS, alternates, localizedUrl } from '$lib/site/seo'
+import { LEGAL_UPDATED } from '$lib/legal/documents'
+import { LOCALES } from '$lib/locales'
+import { INDEXED_PATHS, alternates, localizedUrl } from '$lib/seo'
 import type { RequestHandler } from './$types'
 
 export const prerender = true
 
 function entry(path: string, url: string) {
-  const lastModified =
-    path.startsWith('/legal/') && __LEGAL_UPDATED__
-      ? `\n\t\t<lastmod>${__LEGAL_UPDATED__}</lastmod>`
-      : ''
+  const lastModified = path.startsWith('/legal/') ? `\n\t\t<lastmod>${LEGAL_UPDATED}</lastmod>` : ''
   const links = alternates(path)
     .map(
       ({ hreflang, href }) =>
@@ -21,7 +19,7 @@ function entry(path: string, url: string) {
 
 export const GET: RequestHandler = function () {
   const urls = INDEXED_PATHS.flatMap((path) =>
-    locales.map((locale) => entry(path, localizedUrl(path, locale))),
+    LOCALES.map((locale) => entry(path, localizedUrl(path, locale))),
   )
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',

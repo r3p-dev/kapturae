@@ -1,8 +1,6 @@
 import { expect, test, type Page, type Request } from '@playwright/test'
-import en from '../../messages/en.json' with { type: 'json' }
+import { en } from '../../src/lib/messages/en.ts'
 import { stickerOnWhite } from './images'
-
-const text = en.session
 
 function visible(page: Page, role: 'button' | 'link' | 'radio', name: string) {
   return page.getByRole(role, { name, exact: true }).filter({ visible: true }).first()
@@ -11,12 +9,12 @@ function visible(page: Page, role: 'button' | 'link' | 'radio', name: string) {
 async function pickFrame(page: Page) {
   await page.locator('label:has(input[name="size"][value="5x7"])').first().click()
   await page.locator('label:has(input[name="frame"])').first().click()
-  await visible(page, 'link', text.frame.cta).click()
+  await visible(page, 'link', en.session_frame_cta).click()
   await page.waitForURL(/\/session\/shoot/)
 }
 
 async function shootAll(page: Page) {
-  const shutter = visible(page, 'button', text.shoot.shutter)
+  const shutter = visible(page, 'button', en.session_shoot_shutter)
 
   while (!page.url().includes('/session/edit')) {
     await expect(shutter).toHaveAttribute('aria-disabled', 'false', { timeout: 15_000 })
@@ -32,7 +30,7 @@ async function shootAll(page: Page) {
           location.pathname.includes('/edit')
         )
       },
-      text.shoot.shutter,
+      en.session_shoot_shutter,
       { timeout: 15_000 },
     )
   }
@@ -75,21 +73,21 @@ test('a full session works offline and sends nothing', async ({ page, context })
 
   await pickFrame(page)
   await shootAll(page)
-  await visible(page, 'radio', text.edit.tools.sticker).click()
-  await page.locator(`input[aria-label="${text.edit.sticker_upload_add}"]`).setInputFiles({
+  await visible(page, 'radio', en.session_edit_tools_sticker).click()
+  await page.locator(`input[aria-label="${en.session_edit_sticker_upload_add}"]`).setInputFiles({
     name: 'sticker.png',
     mimeType: 'image/png',
     buffer: stickerOnWhite(),
   })
 
   const dialog = page.getByRole('dialog')
-  await expect(dialog.getByText(text.edit.sticker_prep.title)).toBeVisible()
-  await dialog.getByLabel(text.edit.sticker_prep.remove_bg).check()
-  await dialog.getByRole('button', { name: text.edit.sticker_prep.add }).click()
+  await expect(dialog.getByText(en.session_edit_sticker_prep_title)).toBeVisible()
+  await dialog.getByLabel(en.session_edit_sticker_prep_remove_bg).check()
+  await dialog.getByRole('button', { name: en.session_edit_sticker_prep_add }).click()
   await expect(dialog).toBeHidden()
 
   const sticker = page
-    .getByRole('button', { name: text.edit.sticker_upload, exact: true })
+    .getByRole('button', { name: en.session_edit_sticker_upload, exact: true })
     .locator('img')
   await expect(sticker).toBeVisible()
 
@@ -100,17 +98,17 @@ test('a full session works offline and sends nothing', async ({ page, context })
   expect(width).toBeLessThan(130)
   expect(height).toBeLessThan(130)
 
-  await visible(page, 'link', text.edit.done).click()
+  await visible(page, 'link', en.session_edit_done).click()
   await page.waitForURL(/\/session\/done/)
-  await expect(page.getByRole('status')).toHaveText(text.done.ready, { timeout: 60_000 })
+  await expect(page.getByRole('status')).toHaveText(en.session_done_ready, { timeout: 60_000 })
 
   const photoDownload = page.waitForEvent('download')
-  await visible(page, 'link', text.done.download_photo).click()
+  await visible(page, 'link', en.session_done_download_photo).click()
   const photo = await photoDownload
   expect(photo.suggestedFilename()).toMatch(/^kapturae-.+\.png$/)
 
   const zipDownload = page.waitForEvent('download')
-  await visible(page, 'button', text.done.download_all).click()
+  await visible(page, 'button', en.session_done_download_all).click()
   const zip = await zipDownload
   expect(zip.suggestedFilename()).toMatch(/^kapturae-.+\.zip$/)
 
@@ -127,16 +125,19 @@ test('an imported sticker keeps its background unless removal is on', async ({ p
   await pickFrame(page)
   await shootAll(page)
 
-  await visible(page, 'radio', text.edit.tools.sticker).click()
-  await page.locator(`input[aria-label="${text.edit.sticker_upload_add}"]`).setInputFiles({
+  await visible(page, 'radio', en.session_edit_tools_sticker).click()
+  await page.locator(`input[aria-label="${en.session_edit_sticker_upload_add}"]`).setInputFiles({
     name: 'sticker.png',
     mimeType: 'image/png',
     buffer: stickerOnWhite(),
   })
-  await page.getByRole('dialog').getByRole('button', { name: text.edit.sticker_prep.add }).click()
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: en.session_edit_sticker_prep_add })
+    .click()
 
   const size = await page
-    .getByRole('button', { name: text.edit.sticker_upload, exact: true })
+    .getByRole('button', { name: en.session_edit_sticker_upload, exact: true })
     .locator('img')
     .evaluate(async (image: HTMLImageElement) => {
       await image.decode()
@@ -155,9 +156,9 @@ test('work survives a reload and is cleared by a new session', async ({ page }) 
   await page.reload()
   await expect(page.locator('img[src^="blob:"]')).not.toHaveCount(0)
 
-  await visible(page, 'link', text.edit.done).click()
-  await expect(page.getByRole('status')).toHaveText(text.done.ready, { timeout: 60_000 })
-  await visible(page, 'link', text.done.again).click()
+  await visible(page, 'link', en.session_edit_done).click()
+  await expect(page.getByRole('status')).toHaveText(en.session_done_ready, { timeout: 60_000 })
+  await visible(page, 'link', en.session_done_again).click()
   await page.waitForURL(/\/session\/frame/)
   await page.waitForTimeout(600)
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
-  import { m } from '$lib/paraglide/messages'
+  import { t } from '$lib/i18n'
   import { cn } from '$lib/utils'
-  import Corners from '$lib/components/atoms/corners.svelte'
+  import Corners from '$lib/components/corners.svelte'
   import SectionHeading from './section-heading.svelte'
 
   const poses = [
@@ -25,10 +25,10 @@
 >
   <SectionHeading
     frame={5}
-    label={m['landing.gif.label']()}
-    title={m['landing.gif.title']()}
-    accent={m['landing.gif.title_accent']()}
-    description={m['landing.gif.description']()}
+    label={t('landing_gif_label')}
+    title={t('landing_gif_title')}
+    accent={t('landing_gif_title_accent')}
+    description={t('landing_gif_description')}
   />
 
   <div class="relative my-4.5 aspect-340/420 w-[calc(100%-36px)] max-w-85 shrink-0">
@@ -43,7 +43,7 @@
         )}
         style:animation-delay={pose.delay}
       >
-        <span class="font-mono text-xs">{m['landing.gif.pose']({ n: index + 1 })}</span>
+        <span class="font-mono text-xs">{t('landing_gif_pose', { n: index + 1 })}</span>
         <span class="absolute right-4 bottom-3.5 font-mono text-xs">{index + 1}/{poses.length}</span
         >
       </div>
@@ -53,7 +53,7 @@
       <span
         class="absolute top-3.5 left-4 flex items-center gap-2 bg-background px-2 py-1 font-mono text-xs tracking-[0.12em] text-foreground uppercase"
       >
-        <span class="size-2 rounded-full bg-primary"></span>{m['landing.gif.loop']()}
+        <span class="size-2 rounded-full bg-primary"></span>{t('landing_gif_loop')}
       </span>
     {/if}
   </div>
@@ -64,15 +64,15 @@
     <ToggleGroup.Root
       type="single"
       variant="outline"
-      aria-label={m['landing.gif.format']()}
+      aria-label={t('landing_gif_format')}
       bind:value={() => format, (next) => next && (format = next)}
       class="border-[1.5px] border-foreground"
     >
-      <ToggleGroup.Item value="photo" class={item}>{m['landing.gif.photo']()}</ToggleGroup.Item>
+      <ToggleGroup.Item value="photo" class={item}>{t('landing_gif_photo')}</ToggleGroup.Item>
 
-      <ToggleGroup.Item value="gif" class={item}>{m['landing.gif.gif']()}</ToggleGroup.Item>
+      <ToggleGroup.Item value="gif" class={item}>{t('landing_gif_gif')}</ToggleGroup.Item>
     </ToggleGroup.Root>
 
-    <span class="text-muted-foreground uppercase">{m['landing.gif.speed']()}</span>
+    <span class="text-muted-foreground uppercase">{t('landing_gif_speed')}</span>
   </div>
 </section>

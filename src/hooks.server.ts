@@ -1,37 +1,16 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit'
-import { getTextDirection } from '$lib/paraglide/runtime'
-import { paraglideMiddleware } from '$lib/paraglide/server'
+import type { Handle } from '@sveltejs/kit'
+import { localeOf, withoutLocale } from '$lib/locales'
 
-const NOT_INDEXED = /^\/(id\/)?session\/|^\/\[fallback\]$/
+const NOT_INDEXED = /^\/session\/|^\/\[fallback\]$/
 
-const handleParaglide: Handle = function ({ event, resolve }) {
-  const isIndexed = !NOT_INDEXED.test(event.url.pathname)
+export const handle: Handle = ({ event, resolve }) => {
+  const { pathname } = event.url
+  const robots = NOT_INDEXED.test(withoutLocale(pathname))
+    ? '<meta name="robots" content="noindex" />'
+    : ''
 
-  return paraglideMiddleware(event.request, ({ request, locale }) => {
-    event.request = request
-
-    return resolve(event, {
-      transformPageChunk: ({ html }) => {
-        const page = html
-          .replace('%paraglide.lang%', locale)
-          .replace('%paraglide.dir%', getTextDirection(locale))
-        return isIndexed
-          ? page
-          : page.replace('</head>', '\t<meta name="robots" content="noindex" />\n\t</head>')
-      },
-    })
+  return resolve(event, {
+    transformPageChunk: ({ html }) =>
+      html.replace('%lang%', localeOf(pathname)).replace('%robots%', robots),
   })
-}
-
-export const handle: Handle = handleParaglide
-
-export const handleError: HandleServerError = function ({ error, status, message }) {
-  if (status === 404) {
-    return { message }
-  }
-
-  const id = crypto.randomUUID().slice(0, 8)
-  console.error(`[${id}]`, error)
-
-  return { message, id }
 }

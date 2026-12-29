@@ -1,20 +1,16 @@
-import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import tailwindcss from '@tailwindcss/vite'
 import adapter from '@sveltejs/adapter-static'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { defineConfig } from 'vite'
 import pkg from './package.json' with { type: 'json' }
-import { paraglideConfiguration } from './paraglide.config.ts'
-import { frames } from './scripts/frames.ts'
-import { legalUpdated } from './scripts/legal_updated.ts'
-import { LEGAL_DOCUMENTS } from './src/lib/site/legal.ts'
+import { LEGAL_DOCUMENTS } from './src/lib/legal/documents.ts'
+import { LOCALES, withLocale } from './src/lib/locales.ts'
+import { frames } from './src/plugins/frames.ts'
 
-type Path = `/${string}`
-
-const PAGES: Path[] = [
+const PAGES = [
   '/',
   '/legal',
-  ...LEGAL_DOCUMENTS.map((document): Path => `/legal/${document}`),
+  ...LEGAL_DOCUMENTS.map((document) => `/legal/${document}`),
   '/session/frame',
   '/session/shoot',
   '/session/edit',
@@ -22,10 +18,7 @@ const PAGES: Path[] = [
 ]
 
 export default defineConfig({
-  define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-    __LEGAL_UPDATED__: JSON.stringify(legalUpdated() ?? null),
-  },
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
 
   plugins: [
     frames(),
@@ -39,12 +32,11 @@ export default defineConfig({
 
       typescript: {
         config: (tsconfig) => {
-          tsconfig.include.push('../eslint.config.ts')
-          tsconfig.include.push('../playwright.config.ts')
+          tsconfig.include.push('../*.config.ts')
         },
       },
 
-      adapter: adapter({ fallback: '404.html', precompress: true, strict: true }),
+      adapter: adapter({ fallback: '404.html' }),
 
       version: { pollInterval: 5 * 60 * 1000 },
 
@@ -68,15 +60,12 @@ export default defineConfig({
 
       prerender: {
         entries: [
-          ...PAGES,
-          ...PAGES.map((path): Path => (path === '/' ? '/id' : `/id${path}`)),
+          ...LOCALES.flatMap((locale) =>
+            PAGES.map((path) => withLocale(path, locale) as `/${string}`),
+          ),
           '/sitemap.xml',
         ],
-        handleHttpError: 'fail',
-        handleMissingId: 'fail',
       },
     }),
-
-    paraglideVitePlugin(paraglideConfiguration),
   ],
 })

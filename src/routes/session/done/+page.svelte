@@ -7,18 +7,17 @@
   import RiDownload2Line from 'remixicon-svelte/icons/download-2-line'
   import RiRestartLine from 'remixicon-svelte/icons/restart-line'
   import RiShareForwardLine from 'remixicon-svelte/icons/share-forward-line'
-  import Corners from '$lib/components/atoms/corners.svelte'
-  import FramePlaceholder from '$lib/components/atoms/frame-placeholder.svelte'
-  import FrameZoom from '$lib/components/atoms/frame-zoom.svelte'
-  import SessionHeader from '$lib/components/organisms/session-header.svelte'
+  import Corners from '$lib/components/corners.svelte'
+  import FramePlaceholder from '$lib/components/frame-placeholder.svelte'
+  import FrameZoom from '$lib/components/frame-zoom.svelte'
+  import SessionHeader from '$lib/components/session-header.svelte'
   import { Button } from '$lib/components/ui/button'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
   import { objectUrl, revoke } from '$lib/storage/blobs'
   import { blankEdit } from '$lib/editor/editor.svelte'
   import { frameFor } from '$lib/frames/requested'
   import { buildOutputs, outputCount, type Output } from '$lib/export/outputs'
-  import { m } from '$lib/paraglide/messages'
-  import { localizeHref } from '$lib/paraglide/runtime'
+  import { localizePath, t } from '$lib/i18n'
   import { recolor } from '$lib/frames/recolor'
   import { SESSION_STEPS, SIZES } from '$lib/session/session'
   import { endSession, photoFor, shots, useShots } from '$lib/session/shots.svelte'
@@ -30,7 +29,7 @@
 
   const frame = frameFor(page.url.searchParams)
   const total = frame.slots.length
-  const again = localizeHref('/session/frame')
+  const again = localizePath('/session/frame')
   function pad(value: number) {
     return String(value).padStart(2, '0')
   }
@@ -55,13 +54,13 @@
 
   const status = $derived.by(() => {
     if (stage === 'rendering') {
-      return m['session.done.rendering'](progress)
+      return t('session_done_rendering', progress)
     }
     if (stage === 'failed') {
-      return `${m['session.done.failed']()}: ${m['session.done.errors.render']()}`
+      return `${t('session_done_failed')}: ${t('session_done_errors_render')}`
     }
     if (stage === 'done') {
-      return m['session.done.ready']()
+      return t('session_done_ready')
     }
     return ''
   })
@@ -180,8 +179,8 @@
 </script>
 
 <svelte:head>
-  <title>{m['session.done.meta_title']()}</title>
-  <meta name="description" content={m['session.done.meta_description']()} />
+  <title>{t('session_done_meta_title')}</title>
+  <meta name="description" content={t('session_done_meta_description')} />
 </svelte:head>
 
 {#snippet preview(className: string)}
@@ -193,7 +192,7 @@
       <FrameZoom resetKey={`${frame.id}:${format}`}>
         <img
           src={current.url}
-          alt={format === 'gif' ? m['session.done.gif_alt']() : m['session.done.sheet_alt']()}
+          alt={format === 'gif' ? t('session_done_gif_alt') : t('session_done_sheet_alt')}
           draggable="false"
           class="block h-(--h) w-auto ring-1 ring-paper/14"
         />
@@ -208,11 +207,11 @@
   <ToggleGroup.Root
     type="single"
     variant="outline"
-    aria-label={m['session.done.preview_label']()}
+    aria-label={t('session_done_preview_label')}
     bind:value={() => format, (next) => next && (format = next as Format)}
     class="border-[1.5px] border-foreground"
   >
-    {#each [['photo', m['session.done.photo']()], ['gif', m['session.done.gif']()]] as [value, label] (value)}
+    {#each [['photo', t('session_done_photo')], ['gif', t('session_done_gif')]] as [value, label] (value)}
       <ToggleGroup.Item
         {value}
         class="h-11 border-0 px-4.5 font-mono text-xs font-normal tracking-widest hover:bg-foreground/10 data-[state=on]:bg-foreground data-[state=on]:text-background"
@@ -242,12 +241,12 @@
       class="flex flex-col items-stretch gap-3 border border-primary p-4 text-left rail:flex-row rail:items-center"
     >
       <p class="m-0 flex-1 text-[13px] leading-normal text-body">
-        {m['session.done.errors.render']()}
+        {t('session_done_errors_render')}
       </p>
 
       <Button onclick={render} class="h-11 gap-2 font-mono font-medium">
         <RiRestartLine aria-hidden="true" class="size-4" />
-        {m['session.done.retry']()}
+        {t('session_done_retry')}
       </Button>
     </div>
   {/if}
@@ -261,7 +260,7 @@
     class="h-13 gap-2.5 font-mono font-medium tracking-widest {primary} {disabled}"
   >
     <RiDownload2Line aria-hidden="true" class="size-4.5" />
-    {format === 'gif' ? m['session.done.download_gif']() : m['session.done.download_photo']()}
+    {format === 'gif' ? t('session_done_download_gif') : t('session_done_download_photo')}
   </Button>
 
   {#if canShareFiles}
@@ -272,7 +271,7 @@
       class="h-13 gap-2.5 border-[1.5px] font-mono font-normal tracking-widest {outline}"
     >
       <RiShareForwardLine aria-hidden="true" class="size-4.5" />
-      {m['session.done.share']()}
+      {t('session_done_share')}
     </Button>
   {/if}
 
@@ -283,7 +282,7 @@
     class="h-13 gap-2.5 border-[1.5px] font-mono font-normal tracking-widest {outline}"
   >
     <RiArchiveLine aria-hidden="true" class="size-4.5" />
-    {isZipping ? m['session.done.zipping']() : m['session.done.download_all']()}
+    {isZipping ? t('session_done_zipping') : t('session_done_download_all')}
   </Button>
 {/snippet}
 
@@ -293,7 +292,7 @@
       role="alert"
       class="m-0 border-l-2 border-primary pl-2.5 text-left text-xs leading-normal text-body"
     >
-      {m['session.done.share_failed']()}
+      {t('session_done_share_failed')}
     </p>
   {/if}
 {/snippet}
@@ -308,23 +307,23 @@
       <h1
         class="m-0 font-display text-[40px] leading-[0.9] font-black uppercase font-stretch-115% rail:text-6xl rail:font-stretch-118%"
       >
-        {m['session.done.empty_title']()}
+        {t('session_done_empty_title')}
       </h1>
 
       <p class="m-0 max-w-md text-[15px] leading-normal text-body">
-        {m['session.done.empty_body']()}
+        {t('session_done_empty_body')}
       </p>
 
       <Button href={again} onclick={startOver} class="h-13 gap-2.5 px-6 font-mono font-medium">
-        {m['session.done.again']()}
+        {t('session_done_again')}
         <RiArrowRightLine aria-hidden="true" class="size-4" />
       </Button>
     </main>
   {:else}
     <main class="flex flex-1 flex-col items-center gap-5.5 px-5 py-6 text-center rail:hidden">
       <h1 class="m-0 font-display text-[40px] leading-[0.9] font-black uppercase font-stretch-115%">
-        {m['session.done.title']()}
-        <span class="text-primary">{m['session.done.title_accent']()}</span>
+        {t('session_done_title')}
+        <span class="text-primary">{t('session_done_title_accent')}</span>
       </h1>
 
       {@render preview('h-95 w-full [--h:min(360px,calc(220px/var(--r)))]')}
@@ -338,7 +337,7 @@
       </div>
 
       <p class="m-0 text-xs leading-normal text-muted-foreground">
-        {m['session.done.note_short']()}
+        {t('session_done_note_short')}
       </p>
 
       <a
@@ -346,7 +345,7 @@
         onclick={startOver}
         class="{mono} inline-flex min-h-11 items-center gap-2 text-xs tracking-[0.12em] text-foreground"
       >
-        {m['session.done.again']()}
+        {t('session_done_again')}
         <RiArrowRightLine aria-hidden="true" class="size-4" />
       </a>
     </main>
@@ -366,20 +365,20 @@
       <div class="flex w-full max-w-140 min-w-0 flex-col gap-6.5">
         <p class="{mono} m-0 flex items-center gap-2.5 text-xs tracking-[0.16em]">
           <span aria-hidden="true" class="{bracket} border-r-0"></span>
-          {m['session.done.eyebrow'](step)}
+          {t('session_done_eyebrow', step)}
           <span aria-hidden="true" class="{bracket} border-l-0"></span>
         </p>
 
         <h1
           class="m-0 font-display text-5xl leading-[0.9] font-black uppercase font-stretch-118% desktop:text-7xl"
         >
-          {m['session.done.title']()}
-          <span class="block text-primary">{m['session.done.title_accent']()}</span>
+          {t('session_done_title')}
+          <span class="block text-primary">{t('session_done_title_accent')}</span>
         </h1>
 
         <div class="flex flex-col gap-2.5">
           {@render statusLine()}
-          <p class="m-0 text-base leading-normal text-body">{m['session.done.local_body']()}</p>
+          <p class="m-0 text-base leading-normal text-body">{t('session_done_local_body')}</p>
         </div>
 
         {@render failed()}
@@ -393,9 +392,9 @@
 
         <div class="flex items-start gap-3 border border-[#3a3936] px-4 py-3.5">
           <span class="pt-0.5 font-mono text-[11px] tracking-widest text-primary-text uppercase">
-            {m['session.done.important']()}
+            {t('session_done_important')}
           </span>
-          <p class="m-0 text-[13px] leading-[1.55] text-body">{m['session.done.note']()}</p>
+          <p class="m-0 text-[13px] leading-[1.55] text-body">{t('session_done_note')}</p>
         </div>
 
         <div class="{mono} flex flex-wrap gap-x-7 text-xs tracking-[0.12em]">
@@ -404,7 +403,7 @@
             onclick={startOver}
             class="inline-flex min-h-11 items-center gap-2 text-foreground"
           >
-            {m['session.done.again']()}
+            {t('session_done_again')}
             <RiArrowRightLine aria-hidden="true" class="size-4" />
           </a>
         </div>

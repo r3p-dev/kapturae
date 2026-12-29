@@ -22,8 +22,7 @@ Visit it at **[kapturae.r3p.dev](https://kapturae.r3p.dev)**.
 - **Nothing is uploaded.** Capturing, editing and exporting all happen on your device.
 - **Nothing is tracked.** There are no cookies, no analytics and no requests to other websites. Even the fonts and
   icons come from the site itself.
-- **Nothing is kept.** Your session is cleared when you start a new one, end it, or close the tab, and the web server
-  keeps no access logs.
+- **Nothing is kept.** Your session is cleared when you start a new one, end it, or close the tab.
 
 The full details are on the [privacy page](https://kapturae.r3p.dev/legal/privacy).
 
@@ -38,17 +37,19 @@ The full details are on the [privacy page](https://kapturae.r3p.dev/legal/privac
 - [SvelteKit](https://svelte.dev/docs/kit) and [Svelte](https://svelte.dev) for building the pages
 - [TypeScript](https://www.typescriptlang.org) for the code
 - [Tailwind CSS](https://tailwindcss.com) and [shadcn-svelte](https://shadcn-svelte.com) for the styling
-- [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs) for the translations
 - [Playwright](https://playwright.dev) for testing a full session in a real browser
 - [Bun](https://bun.sh) for running everything
+- [Cloudflare Workers](https://workers.cloudflare.com) for hosting
+
+The site is plain static files. Cloudflare Workers builds and publishes them on every push.
 
 ## Run it yourself
 
 You will need [Bun](https://bun.sh) installed. Then:
 
 ```sh
-git clone https://github.com/r3p-dev/photobooth.git
-cd photobooth
+git clone https://github.com/r3p-dev/kapturae.git
+cd kapturae
 bun install
 bun dev
 ```
@@ -58,8 +59,9 @@ Open [http://localhost:5173](http://localhost:5173) in your browser to see the s
 To add a frame, drop a PNG into `static/frames/2x6`, `4x6` or `5x7`. The photos go wherever the image is transparent,
 so there is nothing else to edit.
 
-If you host your own copy, serve it with the headers and routing in [`scripts/hosting.ts`](scripts/hosting.ts) and
-keep access logs turned off, since the privacy policy promises there are none.
+Translations live in `src/lib/messages`, and the legal pages in `src/lib/legal`.
+
+Check your changes with `bun run check`, `bun run test` and `bun run test:e2e`.
 
 ## Get in touch
 

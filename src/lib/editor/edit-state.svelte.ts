@@ -1,6 +1,6 @@
 import { browser } from '$app/environment'
 import { UploadRejected, importPhoto, type UploadProblem } from '$lib/capture/upload'
-import type StickerPrepComponent from '$lib/components/organisms/sticker-prep.svelte'
+import type StickerPrepComponent from '$lib/components/edit/sticker-prep.svelte'
 import {
   ADJUSTMENTS,
   FILTER_KEYS,
@@ -19,8 +19,7 @@ import {
 } from '$lib/editor/editor.svelte'
 import { recolor } from '$lib/frames/recolor'
 import { frameQuery } from '$lib/frames/requested'
-import { m } from '$lib/paraglide/messages'
-import { localizeHref } from '$lib/paraglide/runtime'
+import { localizePath, t } from '$lib/i18n'
 import type { Frame } from '$lib/session/session'
 import { addPhoto, photoFor, shots, useShots } from '$lib/session/shots.svelte'
 
@@ -82,19 +81,19 @@ export class EditState {
 
   hint = $derived.by(() => {
     if (this.move) {
-      return m['session.edit.hint_move']()
+      return t('session_edit_hint_move')
     }
 
     if (this.isMissingPhotos) {
-      return m['session.edit.hint_missing']()
+      return t('session_edit_hint_missing')
     }
 
     if (this.tool === 'brush') {
-      return this.brush.isEraser ? m['session.edit.hint_eraser']() : m['session.edit.hint_brush']()
+      return this.brush.isEraser ? t('session_edit_hint_eraser') : t('session_edit_hint_brush')
     }
 
     if (this.selected) {
-      return m['session.edit.hint_item']()
+      return t('session_edit_hint_item')
     }
 
     return null
@@ -104,7 +103,7 @@ export class EditState {
     this.frame = frame
     this.total = frame.slots.length
     this.query = frameQuery(frame)
-    this.done = localizeHref(`/session/done?${this.query}`)
+    this.done = localizePath(`/session/done?${this.query}`)
     this.src = frame.src
 
     if (browser) {
@@ -146,7 +145,7 @@ export class EditState {
   }
 
   shootHref(index: number) {
-    return localizeHref(`/session/shoot?${this.query}&retake=${this.edit.order[index]}`)
+    return localizePath(`/session/shoot?${this.query}&retake=${this.edit.order[index]}`)
   }
 
   place(target: number, url: string) {
@@ -261,7 +260,7 @@ export class EditState {
   }
 
   addText() {
-    const value = this.draft.text.trim() || m['session.edit.text_placeholder']()
+    const value = this.draft.text.trim() || t('session_edit_text_placeholder')
     this.addItem({
       kind: 'text',
       text: value,
@@ -291,7 +290,7 @@ export class EditState {
     }
 
     try {
-      const module = await import('$lib/components/organisms/sticker-prep.svelte')
+      const module = await import('$lib/components/edit/sticker-prep.svelte')
       this.StickerPrep = module.default
       this.stickerFiles = files
     } catch {
