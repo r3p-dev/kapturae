@@ -19,13 +19,6 @@ export default defineConfig(
       'no-undef': 'off',
       'no-empty': ['error', { allowEmptyCatch: true }],
       'svelte/no-navigation-without-resolve': 'off',
-    },
-  },
-
-  {
-    files: ['src/**'],
-    ignores: ['src/lib/components/ui/**'],
-    rules: {
       curly: 'error',
       eqeqeq: 'error',
       'func-style': ['error', 'declaration', { allowTypeAnnotation: true }],
