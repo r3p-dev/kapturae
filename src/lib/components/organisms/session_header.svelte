@@ -4,7 +4,6 @@
   import RiCloseLine from 'remixicon-svelte/icons/close-line'
   import Logo from '$lib/components/atoms/logo.svelte'
   import { SESSION_STEPS, type SessionStep } from '$lib/session/session'
-  import { STEP_LABELS } from '$lib/i18n/messages'
   import { endSession } from '$lib/session/shots.svelte'
   import { cn } from '$lib/utils'
 
@@ -58,7 +57,7 @@
     {t('session_step', {
       n: pad(current + 1),
       total: pad(SESSION_STEPS.length),
-      name: STEP_LABELS[step](),
+      name: t(`session_steps_${step}`),
     })}
   </span>
 
@@ -77,7 +76,7 @@
             )}
           >
             {pad(index + 1)}
-            {STEP_LABELS[key]()}
+            {t(`session_steps_${key}`)}
           </span>
         </li>
       {/each}

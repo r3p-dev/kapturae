@@ -21,6 +21,7 @@ export default defineConfig(
       'svelte/no-navigation-without-resolve': 'off',
       curly: 'error',
       eqeqeq: 'error',
+      'no-nested-ternary': 'error',
       'func-style': ['error', 'declaration', { allowTypeAnnotation: true }],
       'id-length': ['error', { exceptions: ['x', 'y', 't', '_'], properties: 'never' }],
       'no-restricted-syntax': [

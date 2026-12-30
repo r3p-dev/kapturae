@@ -83,7 +83,7 @@ export const idLegal: Record<LegalDocument, LegalPage> = {
   deletion: {
     title: 'Menghapus Datamu',
     summary:
-      'Tidak ada data milikmu yang disimpan di pihak kami. Kami tidak menjalankan server sendiri—sesimu ada di browser, dan kamu yang menentukan kapan dihapus.',
+      'Tidak ada data milikmu yang disimpan di pihak kami. Kami tidak menjalankan server sendiri. Sesimu ada di browser, dan kamu yang menentukan kapan dihapus.',
     sections: [
       {
         title: 'Kapan dihapus otomatis',

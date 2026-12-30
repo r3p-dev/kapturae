@@ -1,10 +1,9 @@
 <script lang="ts">
   import RiAlertLine from 'remixicon-svelte/icons/alert-line'
-  import { t } from '$lib/i18n'
+  import { t, uploadProblem } from '$lib/i18n'
   import RiCheckLine from 'remixicon-svelte/icons/check-line'
   import RiCloseLine from 'remixicon-svelte/icons/close-line'
   import type { ShootState, Upload } from '$lib/capture/shoot_state.svelte'
-  import { UPLOAD_PROBLEMS } from '$lib/i18n/messages'
   import { mono } from './styles'
 
   let {
@@ -31,8 +30,7 @@
 
 {#snippet status()}
   {#if item.status === 'error'}
-    <span class="text-xs leading-snug text-body"
-      >{UPLOAD_PROBLEMS[item.problem ?? 'unreadable']()}</span
+    <span class="text-xs leading-snug text-body">{uploadProblem(item.problem ?? 'unreadable')}</span
     >
   {:else}
     <span class="{mono} flex items-center gap-1.5 text-[11px] tracking-widest text-body">

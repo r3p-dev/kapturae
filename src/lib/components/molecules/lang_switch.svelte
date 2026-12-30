@@ -3,7 +3,7 @@
   import { page } from '$app/state'
   import { Button } from '$lib/components/ui/button'
   import { getLocale, localizePath, t } from '$lib/i18n'
-  import type { Locale } from '$lib/locales'
+  import { stripLocale, type Locale } from '$lib/locales'
   import { cn } from '$lib/utils'
 
   let { children, class: className }: { children?: Snippet; class?: string } = $props()
@@ -18,7 +18,7 @@
     {@const isActive = getLocale() === locale}
 
     <Button
-      href={localizePath(page.url.pathname, locale)}
+      href={localizePath(stripLocale(page.url.pathname), locale)}
       data-sveltekit-reload
       hreflang={locale}
       lang={locale}

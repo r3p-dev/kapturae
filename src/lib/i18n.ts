@@ -1,4 +1,10 @@
 import { page } from '$app/state'
+import {
+  UPLOAD_MAX_MB,
+  UPLOAD_MAX_MP,
+  UPLOAD_MIN_SIDE,
+  type UploadProblem,
+} from '$lib/capture/upload'
 import { localeFromPath, localizePath as localizePathForLocale, type Locale } from './locales'
 import { en } from './messages/en'
 import { id } from './messages/id'
@@ -36,4 +42,17 @@ export function t<Key extends MessageKey>(
   return template.replace(/\{(\w+)\}/g, (placeholder, name: string) =>
     name in values ? String(values[name]) : placeholder,
   )
+}
+
+export function uploadProblem(problem: UploadProblem): string {
+  if (problem === 'size') {
+    return t('session_upload_problems_size', { n: UPLOAD_MAX_MB })
+  }
+  if (problem === 'small') {
+    return t('session_upload_problems_small', { n: UPLOAD_MIN_SIDE })
+  }
+  if (problem === 'large') {
+    return t('session_upload_problems_large', { n: UPLOAD_MAX_MP })
+  }
+  return t(`session_upload_problems_${problem}`)
 }

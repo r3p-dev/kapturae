@@ -62,9 +62,15 @@ export class ShootState {
   isComplete = $derived.by(() =>
     this.retake === null ? this.taken >= this.total : this.hasRetaken,
   )
-  remaining = $derived.by(() =>
-    this.isComplete ? 0 : this.retake === null ? this.total - this.taken : 1,
-  )
+  remaining = $derived.by(() => {
+    if (this.isComplete) {
+      return 0
+    }
+    if (this.retake === null) {
+      return this.total - this.taken
+    }
+    return 1
+  })
   current = $derived.by(() => Math.min(this.targetSlot + 1, this.total))
   isBusy = $derived(this.phase !== null)
   isReady = $derived(
@@ -79,13 +85,15 @@ export class ShootState {
       .filter((shot) => shots.photos[shot])
       .at(-1),
   )
-  hint = $derived(
-    this.isComplete
-      ? t('session_shoot_hint_done')
-      : this.isBusy
-        ? t('session_shoot_hint_busy')
-        : t('session_shoot_hint_idle'),
-  )
+  hint = $derived.by(() => {
+    if (this.isComplete) {
+      return t('session_shoot_hint_done')
+    }
+    if (this.isBusy) {
+      return t('session_shoot_hint_busy')
+    }
+    return t('session_shoot_hint_idle')
+  })
   hud = $derived.by(() =>
     [
       t('session_shoot_shot_hud', { n: this.current, total: this.total }),

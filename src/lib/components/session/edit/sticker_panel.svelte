@@ -3,7 +3,6 @@
   import { t } from '$lib/i18n'
   import type { EditState } from '$lib/editor/edit_state.svelte'
   import { ITEM_SIZE } from '$lib/editor/editor.svelte'
-  import { STICKER_LABELS } from '$lib/i18n/messages'
   import { shots } from '$lib/session/shots.svelte'
   import { STICKER_IDS, stickerSrc } from '$lib/stickers/stickers'
   import PanelHead from './panel_head.svelte'
@@ -54,7 +53,7 @@
   {#each STICKER_IDS as id (id)}
     <button
       type="button"
-      aria-label={t('session_edit_sticker_add', { name: STICKER_LABELS[id]() })}
+      aria-label={t('session_edit_sticker_add', { name: t(`session_edit_stickers_${id}`) })}
       onclick={() => editor.addSticker(id)}
       class={tile}
     >

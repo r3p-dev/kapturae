@@ -43,12 +43,13 @@ export class Camera {
       this.canFlip = devices.filter((device) => device.kind === 'videoinput').length > 1
     } catch (error) {
       const name = error instanceof DOMException ? error.name : ''
-      this.status =
-        name === 'NotAllowedError' || name === 'SecurityError'
-          ? 'denied'
-          : name === 'NotFoundError' || name === 'OverconstrainedError'
-            ? 'unavailable'
-            : 'error'
+      if (name === 'NotAllowedError' || name === 'SecurityError') {
+        this.status = 'denied'
+      } else if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+        this.status = 'unavailable'
+      } else {
+        this.status = 'error'
+      }
     }
   }
 

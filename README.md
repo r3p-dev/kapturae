@@ -61,6 +61,8 @@ If you host your own copy, deploy the static output in `build/` (for example to 
 [`wrangler.jsonc`](wrangler.jsonc)) and keep the security and caching headers in
 [`static/_headers`](static/_headers).
 
+Code conventions are documented in [`CODE_STYLE.md`](CODE_STYLE.md).
+
 ## Get in touch
 
 I am open to interesting work and conversations.

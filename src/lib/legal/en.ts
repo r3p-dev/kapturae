@@ -85,7 +85,7 @@ export const enLegal: Record<LegalDocument, LegalPage> = {
   deletion: {
     title: 'Deleting Your Data',
     summary:
-      "Nothing of yours is stored on our side. We don't run a server of our own—your session lives in your browser, and you decide when it goes.",
+      "Nothing of yours is stored on our side. We don't run a server of our own. Your session lives in your browser, and you decide when it goes.",
     sections: [
       {
         title: "When it's cleared for you",

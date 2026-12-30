@@ -22,6 +22,15 @@
   }
   const label =
     'absolute inset-x-0 bottom-0 py-0.75 text-center font-mono text-[9px] tracking-[0.08em] uppercase'
+  function photoLabel(name: string, isCurrent: boolean, slot: number) {
+    if (isCurrent) {
+      return t('session_library_current', { name })
+    }
+    if (slot === -1) {
+      return t('session_library_unused', { name })
+    }
+    return t('session_library_in_slot', { name, n: slot + 1 })
+  }
 </script>
 
 <div role="group" aria-label={t('session_library_label')} class={cn('grid gap-2', className)}>
@@ -33,11 +42,7 @@
     <button
       type="button"
       aria-pressed={isCurrent}
-      aria-label={isCurrent
-        ? t('session_library_current', { name })
-        : slot === -1
-          ? t('session_library_unused', { name })
-          : t('session_library_in_slot', { name, n: slot + 1 })}
+      aria-label={photoLabel(name, isCurrent, slot)}
       onclick={() => !isCurrent && onpick(photo.url)}
       class={cn(
         'relative aspect-square overflow-hidden bg-[#232321] outline-offset-2 focus-visible:outline-2 focus-visible:outline-paper',

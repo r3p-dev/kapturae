@@ -35,13 +35,15 @@
   let timers: ReturnType<typeof setTimeout>[] = []
   let isDestroyed = false
 
-  const status = $derived(
-    phase === null
-      ? idle
-      : phase === 'loading'
-        ? t('common_shutter_loading')
-        : t('common_shutter_busy'),
-  )
+  const status = $derived.by(() => {
+    if (phase === null) {
+      return idle
+    }
+    if (phase === 'loading') {
+      return t('common_shutter_loading')
+    }
+    return t('common_shutter_busy')
+  })
 
   function preloadImage(src: string) {
     const image = new Image()

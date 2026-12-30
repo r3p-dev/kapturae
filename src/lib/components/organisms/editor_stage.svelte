@@ -15,7 +15,6 @@
     panTransform,
   } from '$lib/editor/editor.svelte'
   import { StageGestures } from '$lib/editor/stage_gestures.svelte'
-  import { STICKER_LABELS } from '$lib/i18n/messages'
   import { SIZES } from '$lib/session/session'
   import { photoFor } from '$lib/session/shots.svelte'
   import { isStickerId, stickerSrc } from '$lib/stickers/stickers'
@@ -37,6 +36,15 @@
     bold: 'font-display font-extrabold tracking-[0.08em] font-stretch-112%',
     mono: 'font-mono',
     serif: 'font-serif italic',
+  }
+  function itemLabel(entry: (typeof edit.items)[number]) {
+    if (entry.kind === 'text') {
+      return entry.text
+    }
+    if (isStickerId(entry.sticker)) {
+      return t(`session_edit_stickers_${entry.sticker}`)
+    }
+    return t('session_edit_sticker_upload')
   }
 </script>
 
@@ -170,11 +178,7 @@
       <button
         type="button"
         data-stage-drag=""
-        aria-label={entry.kind === 'text'
-          ? entry.text
-          : isStickerId(entry.sticker)
-            ? STICKER_LABELS[entry.sticker]()
-            : t('session_edit_sticker_upload')}
+        aria-label={itemLabel(entry)}
         aria-pressed={isSelected}
         onpointerdown={(event) => gestures.itemDown(event, entry)}
         onpointermove={(event) => gestures.itemMove(event, entry)}
