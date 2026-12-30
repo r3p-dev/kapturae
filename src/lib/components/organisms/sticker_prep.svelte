@@ -38,15 +38,15 @@
   const KEY_STEP = 0.02
   const CHECKER = 'repeating-conic-gradient(#3a3936 0 25%, #2a2a28 0 50%) 0 0 / 16px 16px'
 
-  let index = $state(0)
+  let index = $state<number>(0)
   let source = $state<HTMLCanvasElement | null>(null)
   let output = $state<HTMLCanvasElement | null>(null)
   let stage = $state<HTMLDivElement | null>(null)
   let crop = $state<Crop>(FULL_CROP)
-  let isRemoving = $state(false)
+  let isRemoving = $state<boolean>(false)
   let strength = $state<number>(STRENGTH.initial)
-  let isLoading = $state(true)
-  let isSaving = $state(false)
+  let isLoading = $state<boolean>(true)
+  let isSaving = $state<boolean>(false)
   let drag: { handle: Handle | null; x: number; y: number; start: Crop } | null = null
 
   type Settings = { source: HTMLCanvasElement; crop: Crop; isRemoving: boolean; strength: number }

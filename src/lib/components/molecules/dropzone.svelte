@@ -15,7 +15,7 @@
     children: Snippet
   } = $props()
 
-  let isOver = $state(false)
+  let isOver = $state<boolean>(false)
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->

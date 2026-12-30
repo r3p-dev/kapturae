@@ -44,13 +44,13 @@ export class ShootState {
   video = $state<HTMLVideoElement | null>(null)
   timer = $state<Timer>(TIMERS[0])
   phase = $state<CapturePhase>(null)
-  isMuted = $state(false)
-  isFlashOn = $state(false)
-  isLit = $state(false)
+  isMuted = $state<boolean>(false)
+  isFlashOn = $state<boolean>(false)
+  isLit = $state<boolean>(false)
   source = $state<PhotoSource>('camera')
   uploads = $state<Upload[]>([])
-  isImporting = $state(false)
-  hasRetaken = $state(false)
+  isImporting = $state<boolean>(false)
+  hasRetaken = $state<boolean>(false)
 
   #sound: HTMLAudioElement | undefined
   #isAlive = true

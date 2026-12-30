@@ -12,9 +12,9 @@ export class Camera {
   stream = $state<MediaStream | null>(null)
   status = $state<CameraStatus>('idle')
   facing = $state<Facing>('user')
-  canFlip = $state(false)
-  canTorch = $state(false)
-  isMirrored = $state(true)
+  canFlip = $state<boolean>(false)
+  canTorch = $state<boolean>(false)
+  isMirrored = $state<boolean>(true)
 
   async start() {
     this.stop()

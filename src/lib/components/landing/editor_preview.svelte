@@ -43,9 +43,15 @@
     () => t('landing_editor_features_undo'),
   ]
 
+  interface PreviewAdjustment {
+    label: () => string
+    value: number
+    min: number
+  }
+
   let tool = $state<(typeof tools)[number]['value']>('adjust')
   let filter = $state<(typeof filters)[number]['value']>('mono')
-  let adjustments = $state([
+  let adjustments = $state<PreviewAdjustment[]>([
     { label: () => t('landing_editor_brightness'), value: 12, min: -100 },
     { label: () => t('landing_editor_contrast'), value: 30, min: -100 },
     { label: () => t('landing_editor_saturation'), value: -100, min: -100 },

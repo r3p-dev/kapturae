@@ -242,7 +242,7 @@ export class History<T> {
   #base: string
 
   constructor(initial: T) {
-    this.value = $state(initial)
+    this.value = $state<T>(initial)
     this.#base = JSON.stringify(initial)
   }
 

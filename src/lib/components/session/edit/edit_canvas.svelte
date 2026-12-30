@@ -13,7 +13,7 @@
   import { edge, mono } from './styles'
 
   let { editor }: { editor: EditState } = $props()
-  let isZoomed = $state(false)
+  let isZoomed = $state<boolean>(false)
 
   const stageHeight =
     '[--h:min(calc(100cqh-50px),calc((100cqw-220px)*var(--r)))] desktop:[--h:min(calc(100cqh-148px),calc((100cqw-380px)*var(--r)))]'

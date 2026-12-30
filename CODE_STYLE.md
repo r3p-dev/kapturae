@@ -58,8 +58,7 @@ When you add a file, first open one of the same kind and follow it.
 - Markup that is used once stays in the page. A component gets its own file when
   two files use it, or when it is large.
 - A component has an `interface Props` above its `$props()`.
-- `$state` has a type when the first value does not show it:
-  `$state<string | null>(null)`.
+- `$state` always has a type: `$state<number>(0)`, `$state<string | null>(null)`.
 - Colors come from the theme variables in `src/routes/layout.css`.
 
 ## Texts

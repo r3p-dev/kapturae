@@ -28,7 +28,7 @@ type Resize = { id: number; centerX: number; centerY: number; distance: number; 
 export class StageGestures {
   editor: EditState
   stage = $state<HTMLDivElement | null>(null)
-  width = $state(0)
+  width = $state<number>(0)
   ghost = $state<{ x: number; y: number } | null>(null)
   aspects = new SvelteMap<string, number>()
 

@@ -29,6 +29,10 @@ export default defineConfig(
         { selector: 'ForStatement', message: 'Use for...of.' },
         { selector: "CallExpression[callee.property.name='forEach']", message: 'Use for...of.' },
         { selector: 'TSEnumDeclaration', message: 'Use an as const object.' },
+        {
+          selector: "CallExpression[callee.name='$state']:not([typeArguments])",
+          message: 'Write the type: $state<number>(0).',
+        },
       ],
       '@typescript-eslint/no-shadow': 'error',
       '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],

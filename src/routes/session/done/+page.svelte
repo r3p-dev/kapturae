@@ -28,6 +28,10 @@
   type Stage = 'rendering' | 'done' | 'failed' | 'empty'
   type Format = (typeof FORMATS)[number]
   type Result = { output: Output; url: string; file: File }
+  interface Progress {
+    done: number
+    total: number
+  }
 
   const frame = frameFor(page.url.searchParams)
   const total = frame.slots.length
@@ -43,13 +47,13 @@
   }
 
   let stage = $state<Stage>('rendering')
-  let progress = $state({ done: 0, total: 0 })
+  let progress = $state<Progress>({ done: 0, total: 0 })
   let outputs: Output[] = []
   let results = $state<Record<Format, Result | null>>({ photo: null, gif: null })
   let format = $state<Format>('photo')
-  let canShareFiles = $state(false)
-  let isZipping = $state(false)
-  let hasShareFailed = $state(false)
+  let canShareFiles = $state<boolean>(false)
+  let isZipping = $state<boolean>(false)
+  let hasShareFailed = $state<boolean>(false)
 
   const current = $derived(results[format])
   const isReady = $derived(stage === 'done')

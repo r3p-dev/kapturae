@@ -4,8 +4,8 @@
 
   let { shooter }: { shooter: ShootState } = $props()
 
-  let guideWidth = $state(0)
-  let guideHeight = $state(0)
+  let guideWidth = $state<number>(0)
+  let guideHeight = $state<number>(0)
 
   const view = $derived.by(() => {
     const slot = shooter.frame.slots[shooter.targetSlot] ?? { x: 0, y: 0, width: 100, height: 100 }

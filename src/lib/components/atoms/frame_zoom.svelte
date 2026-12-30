@@ -40,10 +40,10 @@
   } = $props()
 
   let viewport = $state<HTMLDivElement | null>(null)
-  let width = $state(0)
-  let height = $state(0)
+  let width = $state<number>(0)
+  let height = $state<number>(0)
   let zoom = $state<ZoomState>({ scale: FRAME_ZOOM.min, x: 0, y: 0 })
-  let isDragging = $state(false)
+  let isDragging = $state<boolean>(false)
 
   const pointers = new SvelteMap<number, TrackedPointer>()
   let pinch: { distance: number; midpoint: Point } | null = null
