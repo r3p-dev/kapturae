@@ -8,7 +8,8 @@
   import RiText from 'remixicon-svelte/icons/text'
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
   import type { EditState } from '$lib/editor/edit_state.svelte'
-  import type { Tool } from '$lib/editor/editor.svelte'
+  import { TOOLS } from '$lib/editor/editor.svelte'
+  import { isOneOf } from '$lib/utils'
   import { edge } from './styles'
 
   let { editor }: { editor: EditState } = $props()
@@ -34,7 +35,18 @@
   rovingFocus={false}
   spacing={1}
   aria-label={t('session_edit_tools_label')}
-  bind:value={() => editor.tool ?? '', (next) => editor.pickTool((next || null) as Tool | null)}
+  bind:value={
+    () => editor.tool ?? '',
+    (next) => {
+      if (!next) {
+        editor.pickTool(null)
+        return
+      }
+      if (isOneOf(TOOLS, next)) {
+        editor.pickTool(next)
+      }
+    }
+  }
   class="order-last h-19 w-full shrink-0 flex-row! items-center! justify-around border-t {edge} px-1 pb-2 rail:order-first rail:h-auto rail:w-24 rail:flex-col! rail:justify-start rail:gap-1.5 rail:border-t-0 rail:border-r rail:px-0 rail:pt-4 rail:pb-0"
 >
   {#each tools as toolOption (toolOption.value)}

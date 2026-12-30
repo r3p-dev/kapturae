@@ -4,7 +4,8 @@
   import { Button } from '$lib/components/ui/button'
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
   import type { EditState } from '$lib/editor/edit_state.svelte'
-  import { FONTS, ITEM_SIZE, type Font } from '$lib/editor/editor.svelte'
+  import { FONTS, ITEM_SIZE } from '$lib/editor/editor.svelte'
+  import { isOneOf } from '$lib/utils'
   import PanelHead from './panel_head.svelte'
   import RangeField from './range_field.svelte'
   import RemoveItem from './remove_item.svelte'
@@ -57,10 +58,10 @@
   bind:value={
     () => text?.font ?? draft.font,
     (next) => {
-      if (!next) {
+      if (!next || !isOneOf(FONTS, next)) {
         return
       }
-      editor.setTextStyle({ font: next as Font })
+      editor.setTextStyle({ font: next })
       editor.commit()
     }
   }

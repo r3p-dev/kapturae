@@ -3,7 +3,9 @@ import type { Edit } from '$lib/editor/editor.svelte'
 import type { FrameId } from '$lib/frames/frames'
 import type { PrintSize } from '$lib/session/session'
 
-export type PhotoSource = 'camera' | 'upload'
+export const PHOTO_SOURCES = ['camera', 'upload'] as const
+
+export type PhotoSource = (typeof PHOTO_SOURCES)[number]
 
 export type Photo = {
   url: string
@@ -79,7 +81,7 @@ export function endSession() {
 export function watchShots(onchange: (state: Shots) => void) {
   return $effect.root(() => {
     $effect(() => {
-      onchange($state.snapshot(shots) as Shots)
+      onchange($state.snapshot(shots))
     })
   })
 }

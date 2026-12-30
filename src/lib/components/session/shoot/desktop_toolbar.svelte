@@ -2,7 +2,8 @@
   import type { ShootState } from '$lib/capture/shoot_state.svelte'
   import { t } from '$lib/i18n'
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
-  import type { PhotoSource } from '$lib/session/shots.svelte'
+  import { PHOTO_SOURCES } from '$lib/session/shots.svelte'
+  import { isOneOf } from '$lib/utils'
   import { mono } from './styles'
   import { SOURCES } from './toggles'
 
@@ -14,7 +15,9 @@
     type="single"
     aria-label={t('session_source_label')}
     disabled={shooter.isBusy || shooter.isImporting}
-    bind:value={() => shooter.source, (value) => value && (shooter.source = value as PhotoSource)}
+    bind:value={
+      () => shooter.source, (value) => isOneOf(PHOTO_SOURCES, value) && (shooter.source = value)
+    }
     class="border-[1.5px] border-foreground"
   >
     {#each SOURCES as item (item.value)}

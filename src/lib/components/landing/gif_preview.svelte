@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
   import { t } from '$lib/i18n'
-  import { cn } from '$lib/utils'
+  import { cn, isOneOf } from '$lib/utils'
   import Corners from '$lib/components/atoms/corners.svelte'
   import SectionHeading from './section_heading.svelte'
 
@@ -15,7 +15,9 @@
   const item =
     'h-auto border-0 px-4 py-2.5 font-mono text-[13px] font-normal tracking-[0.1em] hover:bg-foreground/10 data-[state=on]:bg-foreground data-[state=on]:text-background'
 
-  let format = $state('gif')
+  const FORMATS = ['photo', 'gif'] as const
+
+  let format = $state<(typeof FORMATS)[number]>('gif')
   const animated = $derived(format === 'gif')
 </script>
 
@@ -65,7 +67,7 @@
       type="single"
       variant="outline"
       aria-label={t('landing_gif_format')}
-      bind:value={() => format, (next) => next && (format = next)}
+      bind:value={() => format, (next) => isOneOf(FORMATS, next) && (format = next)}
       class="border-[1.5px] border-foreground"
     >
       <ToggleGroup.Item value="photo" class={item}>{t('landing_gif_photo')}</ToggleGroup.Item>

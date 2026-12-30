@@ -27,7 +27,15 @@ type Draft<T> = T extends unknown ? Omit<T, 'id'> : never
 
 export type Brush = { color: string; size: number; isEraser: boolean }
 export type Move = { from: number; target: number }
-export type ReplaceMode = 'camera' | 'upload'
+export interface TextDraft {
+  text: string
+  font: Font
+  color: string
+}
+
+export const REPLACE_MODES = ['camera', 'upload'] as const
+
+export type ReplaceMode = (typeof REPLACE_MODES)[number]
 
 export const ZOOM_BUTTON_STEP = 10
 
@@ -46,7 +54,7 @@ export class EditState {
   move = $state<Move | null>(null)
   shouldApplyAll = $state(false)
   brush = $state<Brush>({ color: SWATCHES.white, size: 8, isEraser: false })
-  draft = $state({ text: '', font: 'bold' as Font, color: SWATCHES.white as string })
+  draft = $state<TextDraft>({ text: '', font: 'bold', color: SWATCHES.white })
   src = $state('')
   replace = $state<ReplaceMode | null>(null)
   isSheetOpen = $state(false)

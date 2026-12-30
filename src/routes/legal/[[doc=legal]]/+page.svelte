@@ -7,6 +7,7 @@
   import { getLocale, localizePath, t } from '$lib/i18n'
   import { LEGAL_PAGES } from '$lib/legal'
   import { LEGAL_DOCUMENTS, LEGAL_UPDATED, type LegalDocument } from '$lib/legal/documents'
+  import { isOneOf } from '$lib/utils'
   import type { PageProps } from './$types'
 
   let { params }: PageProps = $props()
@@ -31,10 +32,10 @@
   )
 
   function pick(next: string) {
-    if (next === slug) {
+    if (next === slug || !isOneOf(LEGAL_DOCUMENTS, next)) {
       return
     }
-    goto(href(next as LegalDocument), { noScroll: true })
+    goto(href(next), { noScroll: true })
   }
 
   const updated = $derived(

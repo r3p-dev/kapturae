@@ -236,13 +236,13 @@ export function clamp(value: number, min: number, max: number) {
 }
 
 export class History<T> {
-  value = $state() as T
+  value: T
   #past = $state<string[]>([])
   #future = $state<string[]>([])
   #base: string
 
   constructor(initial: T) {
-    this.value = initial
+    this.value = $state(initial)
     this.#base = JSON.stringify(initial)
   }
 

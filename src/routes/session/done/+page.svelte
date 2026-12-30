@@ -21,10 +21,12 @@
   import { recolor } from '$lib/frames/recolor'
   import { SESSION_STEPS, SIZES } from '$lib/session/session'
   import { endSession, photoFor, shots, useShots } from '$lib/session/shots.svelte'
-  import { cn } from '$lib/utils'
+  import { cn, isOneOf } from '$lib/utils'
+
+  const FORMATS = ['photo', 'gif'] as const
 
   type Stage = 'rendering' | 'done' | 'failed' | 'empty'
-  type Format = 'photo' | 'gif'
+  type Format = (typeof FORMATS)[number]
   type Result = { output: Output; url: string; file: File }
 
   const frame = frameFor(page.url.searchParams)
@@ -208,7 +210,7 @@
     type="single"
     variant="outline"
     aria-label={t('session_done_preview_label')}
-    bind:value={() => format, (next) => next && (format = next as Format)}
+    bind:value={() => format, (next) => isOneOf(FORMATS, next) && (format = next)}
     class="border-[1.5px] border-foreground"
   >
     {#each [['photo', t('session_done_photo')], ['gif', t('session_done_gif')]] as [value, label] (value)}

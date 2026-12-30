@@ -11,7 +11,7 @@
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
   import { revoke } from '$lib/storage/blobs'
   import { BurstRecorder } from '$lib/capture/burst'
-  import { Camera, TIMERS } from '$lib/capture/camera.svelte'
+  import { Camera, TIMERS, type CapturePhase, type Timer } from '$lib/capture/camera.svelte'
 
   let { label, onshot }: { label: string; onshot: (url: string, burst: string[]) => void } =
     $props()
@@ -22,9 +22,9 @@
   const camera = new Camera()
   const burst = new BurstRecorder()
 
-  let video = $state<HTMLVideoElement>()
-  let timer = $state<number>(TIMERS[0])
-  let phase = $state<number | 'flash' | null>(null)
+  let video = $state<HTMLVideoElement | null>(null)
+  let timer = $state<Timer>(TIMERS[0])
+  let phase = $state<CapturePhase>(null)
   let sound: HTMLAudioElement | undefined
   let isAlive = true
 
@@ -124,7 +124,10 @@
     spacing={2}
     aria-label={t('session_shoot_timer_label')}
     disabled={phase !== null}
-    bind:value={() => String(timer), (next) => next && (timer = Number(next))}
+    bind:value={
+      () => String(timer),
+      (next) => (timer = TIMERS.find((seconds) => String(seconds) === next) ?? timer)
+    }
   >
     {#each TIMERS as seconds (seconds)}
       <ToggleGroup.Item

@@ -4,12 +4,12 @@
   let {
     stream,
     isMirrored = false,
-    video = $bindable(),
+    video = $bindable(null),
     class: className,
   }: {
     stream: MediaStream | null
     isMirrored?: boolean
-    video?: HTMLVideoElement
+    video?: HTMLVideoElement | null
     class?: string
   } = $props()
 

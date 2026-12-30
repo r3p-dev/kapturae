@@ -25,14 +25,14 @@
     { value: 'text', icon: RiText, label: () => t('landing_editor_tools_text') },
     { value: 'brush', icon: RiBrushLine, label: () => t('landing_editor_tools_brush') },
     { value: 'frame', icon: RiPictureInPictureLine, label: () => t('landing_editor_tools_frame') },
-  ]
+  ] as const
 
   const filters = [
     { value: 'original', swatch: '#7a6a58', label: () => t('landing_editor_filters_original') },
     { value: 'mono', swatch: '#6e6e6b', label: () => t('landing_editor_filters_mono') },
     { value: 'warm', swatch: '#a0724a', label: () => t('landing_editor_filters_warm') },
     { value: 'film', swatch: '#56685e', label: () => t('landing_editor_filters_film') },
-  ]
+  ] as const
 
   const features = [
     () => t('landing_editor_features_color'),
@@ -43,8 +43,8 @@
     () => t('landing_editor_features_undo'),
   ]
 
-  let tool = $state('adjust')
-  let filter = $state('mono')
+  let tool = $state<(typeof tools)[number]['value']>('adjust')
+  let filter = $state<(typeof filters)[number]['value']>('mono')
   let adjustments = $state([
     { label: () => t('landing_editor_brightness'), value: 12, min: -100 },
     { label: () => t('landing_editor_contrast'), value: 30, min: -100 },
@@ -135,7 +135,9 @@
         rovingFocus={false}
         spacing={1}
         aria-label={t('landing_editor_tools_label')}
-        bind:value={() => tool, (next) => next && (tool = next)}
+        bind:value={
+          () => tool, (next) => (tool = tools.find((entry) => entry.value === next)?.value ?? tool)
+        }
         class="w-full items-center gap-1 mobile:order-last mobile:scrollbar-none mobile:flex-row! mobile:justify-between mobile:overflow-x-auto mobile:border-t mobile:px-1 mobile:py-2 tablet:border-r tablet:pt-3"
       >
         {#each tools as item (item.value)}
@@ -247,7 +249,10 @@
           type="single"
           spacing={2}
           aria-label={t('landing_editor_filters_label')}
-          bind:value={() => filter, (next) => next && (filter = next)}
+          bind:value={
+            () => filter,
+            (next) => (filter = filters.find((entry) => entry.value === next)?.value ?? filter)
+          }
           class="grid w-full grid-cols-4 mobile:hidden"
         >
           {#each filters as item (item.value)}

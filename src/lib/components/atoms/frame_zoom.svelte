@@ -39,7 +39,7 @@
     children: Snippet
   } = $props()
 
-  let viewport = $state<HTMLDivElement>()
+  let viewport = $state<HTMLDivElement | null>(null)
   let width = $state(0)
   let height = $state(0)
   let zoom = $state<ZoomState>({ scale: FRAME_ZOOM.min, x: 0, y: 0 })

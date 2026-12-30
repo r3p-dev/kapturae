@@ -6,7 +6,8 @@
   import RiUploadLine from 'remixicon-svelte/icons/upload-2-line'
   import { Slider } from '$lib/components/ui/slider'
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
-  import { ZOOM_BUTTON_STEP, type EditState, type ReplaceMode } from '$lib/editor/edit_state.svelte'
+  import { REPLACE_MODES, ZOOM_BUTTON_STEP, type EditState } from '$lib/editor/edit_state.svelte'
+  import { isOneOf } from '$lib/utils'
   import { ZOOM } from '$lib/editor/editor.svelte'
   import PhotoSource from './photo_source.svelte'
   import { edge, mono, square } from './styles'
@@ -88,7 +89,15 @@
       aria-label={editor.hasPhoto ? t('session_replace_title') : t('session_replace_fill')}
       bind:value={
         () => (editor.isReplacingSlot ? (editor.replace ?? '') : ''),
-        (next) => (next ? editor.openReplace(next as ReplaceMode) : (editor.replace = null))
+        (next) => {
+          if (!next) {
+            editor.replace = null
+            return
+          }
+          if (isOneOf(REPLACE_MODES, next)) {
+            editor.openReplace(next)
+          }
+        }
       }
       class="w-full"
     >

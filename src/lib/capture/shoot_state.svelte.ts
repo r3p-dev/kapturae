@@ -4,7 +4,7 @@ import { browser } from '$app/environment'
 import { goto } from '$app/navigation'
 import { asset } from '$app/paths'
 import { BurstRecorder } from '$lib/capture/burst'
-import { Camera, TIMERS } from '$lib/capture/camera.svelte'
+import { Camera, TIMERS, type CapturePhase, type Timer } from '$lib/capture/camera.svelte'
 import { UploadRejected, importPhoto, type UploadProblem } from '$lib/capture/upload'
 import { frameQuery } from '$lib/frames/requested'
 import { SIZES, type Frame, type SizeSpec } from '$lib/session/session'
@@ -41,9 +41,9 @@ export class ShootState {
   camera = new Camera()
   burst = new BurstRecorder()
 
-  video = $state<HTMLVideoElement>()
-  timer = $state<number>(TIMERS[0])
-  phase = $state<number | 'flash' | null>(null)
+  video = $state<HTMLVideoElement | null>(null)
+  timer = $state<Timer>(TIMERS[0])
+  phase = $state<CapturePhase>(null)
   isMuted = $state(false)
   isFlashOn = $state(false)
   isLit = $state(false)
@@ -139,7 +139,7 @@ export class ShootState {
   }
 
   cycleTimer() {
-    this.timer = TIMERS[(TIMERS.indexOf(this.timer as (typeof TIMERS)[number]) + 1) % TIMERS.length]
+    this.timer = TIMERS[(TIMERS.indexOf(this.timer) + 1) % TIMERS.length]
   }
 
   async shoot() {

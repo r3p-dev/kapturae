@@ -5,6 +5,9 @@ export type Facing = 'user' | 'environment'
 
 export const TIMERS = [3, 5] as const
 
+export type Timer = (typeof TIMERS)[number]
+export type CapturePhase = number | 'flash' | null
+
 export class Camera {
   stream = $state<MediaStream | null>(null)
   status = $state<CameraStatus>('idle')

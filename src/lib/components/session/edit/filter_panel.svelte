@@ -2,7 +2,8 @@
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
   import { t } from '$lib/i18n'
   import type { EditState } from '$lib/editor/edit_state.svelte'
-  import { FILTER_IDS, filterCss, filterTint, type FilterId } from '$lib/editor/editor.svelte'
+  import { FILTER_IDS, filterCss, filterTint } from '$lib/editor/editor.svelte'
+  import { isOneOf } from '$lib/utils'
   import ApplyAll from './apply_all.svelte'
   import PanelHead from './panel_head.svelte'
   import RangeField from './range_field.svelte'
@@ -48,10 +49,10 @@
   bind:value={
     () => look?.filter ?? '',
     (next) => {
-      if (!next) {
+      if (!next || !isOneOf(FILTER_IDS, next)) {
         return
       }
-      editor.setLook('filter', next as FilterId)
+      editor.setLook('filter', next)
       editor.commit()
     }
   }

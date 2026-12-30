@@ -6,7 +6,8 @@
   import ShutterButton from '$lib/components/atoms/shutter_button.svelte'
   import * as ToggleGroup from '$lib/components/ui/toggle_group'
   import type { ShootState } from '$lib/capture/shoot_state.svelte'
-  import { photoFor, shots, type PhotoSource } from '$lib/session/shots.svelte'
+  import { PHOTO_SOURCES, photoFor, shots } from '$lib/session/shots.svelte'
+  import { isOneOf } from '$lib/utils'
   import { cn } from '$lib/utils'
   import CameraSettings from './camera_settings.svelte'
   import SettingsPopover from './settings_popover.svelte'
@@ -24,7 +25,9 @@
     type="single"
     aria-label={t('session_source_label')}
     disabled={shooter.isBusy || shooter.isImporting}
-    bind:value={() => shooter.source, (value) => value && (shooter.source = value as PhotoSource)}
+    bind:value={
+      () => shooter.source, (value) => isOneOf(PHOTO_SOURCES, value) && (shooter.source = value)
+    }
     class="h-12 w-full shrink-0 justify-center gap-2 rail:hidden"
   >
     {#each SOURCES as item (item.value)}
