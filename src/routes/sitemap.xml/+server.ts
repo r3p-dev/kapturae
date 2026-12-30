@@ -1,6 +1,6 @@
 import { LEGAL_UPDATED } from '$lib/legal'
 import { LOCALES } from '$lib/locales'
-import { INDEXED_PATHS, alternates, localizedUrl } from '$lib/site/seo'
+import { INDEXED_PATHS, alternates, localizedUrl } from '$lib/seo'
 import type { RequestHandler } from './$types'
 
 export const prerender = true

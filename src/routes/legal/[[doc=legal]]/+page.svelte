@@ -1,12 +1,12 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import RiArrowDownSLine from 'remixicon-svelte/icons/arrow-down-s-line'
-  import LangSwitch from '$lib/components/molecules/lang-switch.svelte'
+  import LangSwitch from '$lib/components/molecules/lang_switch.svelte'
   import Logo from '$lib/components/atoms/logo.svelte'
   import Seo from '$lib/components/atoms/seo.svelte'
   import { getLocale, localizePath, t } from '$lib/i18n'
   import { LEGAL_PAGES, LEGAL_UPDATED } from '$lib/legal'
-  import { LEGAL_DOCUMENTS, type LegalDocument } from '$lib/site/legal'
+  import { LEGAL_DOCUMENTS, type LegalDocument } from '$lib/legal'
   import type { PageProps } from './$types'
 
   let { params }: PageProps = $props()

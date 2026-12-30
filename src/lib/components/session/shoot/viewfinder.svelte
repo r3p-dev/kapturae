@@ -1,15 +1,15 @@
 <script lang="ts">
-  import CameraFeed from '$lib/components/atoms/camera-feed.svelte'
+  import CameraFeed from '$lib/components/atoms/camera_feed.svelte'
   import { t } from '$lib/i18n'
   import Countdown from '$lib/components/atoms/countdown.svelte'
   import Flash from '$lib/components/atoms/flash.svelte'
-  import CameraStatus from '$lib/components/molecules/camera-status.svelte'
-  import type { ShootState } from '$lib/capture/shoot-state.svelte'
+  import CameraStatus from '$lib/components/molecules/camera_status.svelte'
+  import type { ShootState } from '$lib/capture/shoot_state.svelte'
   import { cn } from '$lib/utils'
-  import CameraGuide from './camera-guide.svelte'
-  import LiveOverlay from './live-overlay.svelte'
-  import MobileUpload from './mobile-upload.svelte'
-  import ShootControls from './shoot-controls.svelte'
+  import CameraGuide from './camera_guide.svelte'
+  import LiveOverlay from './live_overlay.svelte'
+  import MobileUpload from './mobile_upload.svelte'
+  import ShootControls from './shoot_controls.svelte'
 
   let { shooter }: { shooter: ShootState } = $props()
 </script>

@@ -5,7 +5,7 @@
   import RiEqualizerLine from 'remixicon-svelte/icons/equalizer-line'
   import RiLayoutRowLine from 'remixicon-svelte/icons/layout-row-line'
   import { cn } from '$lib/utils'
-  import SectionHeading from './section-heading.svelte'
+  import SectionHeading from './section_heading.svelte'
 
   const steps = [
     {

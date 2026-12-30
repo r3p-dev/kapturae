@@ -1,11 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import {
-  INDEXED_PATHS,
-  alternates,
-  jsonLdScript,
-  localizedUrl,
-  structuredData,
-} from '$lib/site/seo'
+import { INDEXED_PATHS, alternates, jsonLdScript, localizedUrl, structuredData } from '$lib/seo'
 
 describe('localizedUrl', () => {
   test('uses the production origin and no trailing slash', () => {

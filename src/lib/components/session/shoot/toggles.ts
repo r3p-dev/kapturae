@@ -6,7 +6,7 @@ import RiVolumeMuteLine from 'remixicon-svelte/icons/volume-mute-line'
 import RiVolumeUpLine from 'remixicon-svelte/icons/volume-up-line'
 import RiCameraLine from 'remixicon-svelte/icons/camera-line'
 import RiUploadLine from 'remixicon-svelte/icons/upload-2-line'
-import type { ShootState } from '$lib/capture/shoot-state.svelte'
+import type { ShootState } from '$lib/capture/shoot_state.svelte'
 
 export const SOURCES = [
   {

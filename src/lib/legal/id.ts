@@ -1,5 +1,5 @@
-import type { LegalDocument } from '$lib/site/legal'
-import type { LegalPage } from './en'
+import type { LegalDocument } from '$lib/legal'
+import type { LegalPage } from './en.ts'
 
 export const idLegal: Record<LegalDocument, LegalPage> = {
   privacy: {

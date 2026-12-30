@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import { getLocale, t } from '$lib/i18n'
   import { DEFAULT_LOCALE, LOCALES } from '$lib/locales'
-  import { SITE, absoluteUrl } from '$lib/site/seo'
+  import { SITE, absoluteUrl } from '$lib/seo'
   import './layout.css'
 
   let { children } = $props()

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge'
   import { t } from '$lib/i18n'
-  import SectionHeading from './section-heading.svelte'
+  import SectionHeading from './section_heading.svelte'
   import RiArrowDropRightLine from 'remixicon-svelte/icons/arrow-drop-right-line'
   import RiArrowDropLeftLine from 'remixicon-svelte/icons/arrow-drop-left-line'
 

@@ -1,4 +1,4 @@
-import type { LegalDocument } from '$lib/site/legal'
+import type { LegalDocument } from '$lib/legal'
 
 export type LegalSection = { title: string; body: string; href?: string }
 export type LegalPage = { title: string; summary: string; sections: LegalSection[] }

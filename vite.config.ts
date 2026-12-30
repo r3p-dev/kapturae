@@ -3,8 +3,8 @@ import adapter from '@sveltejs/adapter-static'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { defineConfig } from 'vite'
 import pkg from './package.json' with { type: 'json' }
-import { frames } from './scripts/frames.ts'
-import { LEGAL_DOCUMENTS } from './src/lib/site/legal.ts'
+import { frames } from './src/lib/frames/vite_plugin.ts'
+import { LEGAL_DOCUMENTS } from './src/lib/legal/index.ts'
 
 type Path = `/${string}`
 
@@ -35,8 +35,7 @@ export default defineConfig({
 
       typescript: {
         config: (tsconfig) => {
-          tsconfig.include.push('../eslint.config.ts')
-          tsconfig.include.push('../playwright.config.ts')
+          tsconfig.include.push('../*.config.ts')
         },
       },
 

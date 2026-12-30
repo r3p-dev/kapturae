@@ -2,7 +2,7 @@
   import { page } from '$app/state'
   import { getLocale } from '$lib/i18n'
   import { stripLocale } from '$lib/locales'
-  import { alternates, jsonLdScript, localizedUrl } from '$lib/site/seo'
+  import { alternates, jsonLdScript, localizedUrl } from '$lib/seo'
 
   let {
     title,

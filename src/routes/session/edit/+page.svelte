@@ -1,13 +1,13 @@
 <script lang="ts">
   import { page } from '$app/state'
   import { t } from '$lib/i18n'
-  import SessionHeader from '$lib/components/organisms/session-header.svelte'
-  import EditCanvas from '$lib/components/session/edit/edit-canvas.svelte'
-  import FinishButton from '$lib/components/session/edit/finish-button.svelte'
-  import ReplaceSheet from '$lib/components/session/edit/replace-sheet.svelte'
-  import ToolPanel from '$lib/components/session/edit/tool-panel.svelte'
-  import ToolRail from '$lib/components/session/edit/tool-rail.svelte'
-  import { EditState } from '$lib/editor/edit-state.svelte'
+  import SessionHeader from '$lib/components/organisms/session_header.svelte'
+  import EditCanvas from '$lib/components/session/edit/edit_canvas.svelte'
+  import FinishButton from '$lib/components/session/edit/finish_button.svelte'
+  import ReplaceSheet from '$lib/components/session/edit/replace_sheet.svelte'
+  import ToolPanel from '$lib/components/session/edit/tool_panel.svelte'
+  import ToolRail from '$lib/components/session/edit/tool_rail.svelte'
+  import { EditState } from '$lib/editor/edit_state.svelte'
   import { frameFor } from '$lib/frames/requested'
 
   const editor = new EditState(frameFor(page.url.searchParams))

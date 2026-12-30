@@ -1,8 +1,8 @@
 <script lang="ts">
-  import SessionShutter from '$lib/components/organisms/session-shutter.svelte'
+  import SessionShutter from '$lib/components/organisms/session_shutter.svelte'
   import { t } from '$lib/i18n'
   import Corners from '$lib/components/atoms/corners.svelte'
-  import SectionHeading from './section-heading.svelte'
+  import SectionHeading from './section_heading.svelte'
 
   const facts = [
     { term: () => t('landing_cta_cost'), value: () => t('landing_cta_cost_value') },

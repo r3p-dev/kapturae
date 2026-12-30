@@ -1,12 +1,12 @@
 <script lang="ts">
   import RiBatteryFill from 'remixicon-svelte/icons/battery-fill'
   import { t } from '$lib/i18n'
-  import InstallButton from '$lib/components/atoms/install-button.svelte'
-  import LangSwitch from '$lib/components/molecules/lang-switch.svelte'
+  import InstallButton from '$lib/components/atoms/install_button.svelte'
+  import LangSwitch from '$lib/components/molecules/lang_switch.svelte'
   import Logo from '$lib/components/atoms/logo.svelte'
-  import SessionShutter from '$lib/components/organisms/session-shutter.svelte'
+  import SessionShutter from '$lib/components/organisms/session_shutter.svelte'
   import Corners from '$lib/components/atoms/corners.svelte'
-  import { FRAME_COUNT } from './section-heading.svelte'
+  import { FRAME_COUNT } from './section_heading.svelte'
 
   const dial = [
     { href: '#flow', stop: '-2', label: () => t('common_nav_flow') },
