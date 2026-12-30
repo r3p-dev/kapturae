@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
+  import { t } from '$lib/i18n'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
-  import { m } from '$lib/paraglide/messages'
   import type { PhotoSource } from '$lib/session/shots.svelte'
   import { mono } from './styles'
   import { SOURCES } from './toggles'
@@ -12,7 +12,7 @@
 <div class="hidden h-11 shrink-0 items-center justify-between gap-4 rail:flex">
   <ToggleGroup.Root
     type="single"
-    aria-label={m['session.source.label']()}
+    aria-label={t('session_source_label')}
     disabled={shooter.isBusy || shooter.isImporting}
     bind:value={() => shooter.source, (value) => value && (shooter.source = value as PhotoSource)}
     class="border-[1.5px] border-foreground"
@@ -30,9 +30,9 @@
 
   <span class="{mono} text-xs text-muted-foreground">
     {#if shooter.isComplete}
-      {m['session.shoot.hint_done']()}
+      {t('session_shoot_hint_done')}
     {:else}
-      {m['session.upload.filling']()}
+      {t('session_upload_filling')}
       <span class="text-foreground">{shooter.current} / {shooter.total}</span>
     {/if}
   </span>

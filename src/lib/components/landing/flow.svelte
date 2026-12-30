@@ -1,36 +1,36 @@
 <script lang="ts">
   import RiCameraLine from 'remixicon-svelte/icons/camera-line'
+  import { t } from '$lib/i18n'
   import RiDownload2Line from 'remixicon-svelte/icons/download-2-line'
   import RiEqualizerLine from 'remixicon-svelte/icons/equalizer-line'
   import RiLayoutRowLine from 'remixicon-svelte/icons/layout-row-line'
-  import { m } from '$lib/paraglide/messages'
   import { cn } from '$lib/utils'
   import SectionHeading from './section-heading.svelte'
 
   const steps = [
     {
       icon: RiLayoutRowLine,
-      title: m['landing.flow.steps.frame.title'],
-      body: m['landing.flow.steps.frame.body'],
-      short: m['landing.flow.steps.frame.short'],
+      title: () => t('landing_flow_steps_frame_title'),
+      body: () => t('landing_flow_steps_frame_body'),
+      short: () => t('landing_flow_steps_frame_short'),
     },
     {
       icon: RiCameraLine,
-      title: m['landing.flow.steps.shoot.title'],
-      body: m['landing.flow.steps.shoot.body'],
-      short: m['landing.flow.steps.shoot.short'],
+      title: () => t('landing_flow_steps_shoot_title'),
+      body: () => t('landing_flow_steps_shoot_body'),
+      short: () => t('landing_flow_steps_shoot_short'),
     },
     {
       icon: RiEqualizerLine,
-      title: m['landing.flow.steps.edit.title'],
-      body: m['landing.flow.steps.edit.body'],
-      short: m['landing.flow.steps.edit.short'],
+      title: () => t('landing_flow_steps_edit_title'),
+      body: () => t('landing_flow_steps_edit_body'),
+      short: () => t('landing_flow_steps_edit_short'),
     },
     {
       icon: RiDownload2Line,
-      title: m['landing.flow.steps.download.title'],
-      body: m['landing.flow.steps.download.body'],
-      short: m['landing.flow.steps.download.short'],
+      title: () => t('landing_flow_steps_download_title'),
+      body: () => t('landing_flow_steps_download_body'),
+      short: () => t('landing_flow_steps_download_short'),
     },
   ]
 </script>
@@ -41,10 +41,10 @@
 >
   <SectionHeading
     frame={2}
-    label={m['landing.flow.label']()}
-    title={m['landing.flow.title']()}
-    accent={m['landing.flow.title_accent']()}
-    description={m['landing.flow.description']()}
+    label={t('landing_flow_label')}
+    title={t('landing_flow_title')}
+    accent={t('landing_flow_title_accent')}
+    description={t('landing_flow_description')}
     titleClass="mobile:[--title-size:44px]"
   />
 

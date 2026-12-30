@@ -1,6 +1,5 @@
 node_modules/
 .svelte-kit/
+.wrangler/
 build/
 test-results/
-src/lib/paraglide/
-project.inlang/cache/

@@ -1,10 +1,10 @@
 <script lang="ts">
   import CameraFeed from '$lib/components/atoms/camera-feed.svelte'
+  import { t } from '$lib/i18n'
   import Countdown from '$lib/components/atoms/countdown.svelte'
   import Flash from '$lib/components/atoms/flash.svelte'
   import CameraStatus from '$lib/components/molecules/camera-status.svelte'
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { cn } from '$lib/utils'
   import CameraGuide from './camera-guide.svelte'
   import LiveOverlay from './live-overlay.svelte'
@@ -16,8 +16,8 @@
 
 <section
   aria-label={shooter.source === 'camera'
-    ? m['session.shoot.camera_label']()
-    : m['session.upload.label']()}
+    ? t('session_shoot_camera_label')
+    : t('session_upload_label')}
   class={cn(
     'relative mx-5 mt-4 mb-4 min-h-0 flex-1 overflow-hidden bg-[#262624] rail:m-0 rail:bg-[#232321]',
     shooter.source === 'upload' && 'rail:hidden',

@@ -85,7 +85,7 @@ export default defineConfig(
           message: 'Assign the awaited value first.',
         },
       ],
-      'id-length': ['error', { min: 2, exceptions: ['x', 'y', 'm', '_'], properties: 'never' }],
+      'id-length': ['error', { min: 2, exceptions: ['x', 'y', 't', '_'], properties: 'never' }],
       'id-denylist': [
         'error',
         'err',

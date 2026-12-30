@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
+  import { t } from '$lib/i18n'
   import SessionHeader from '$lib/components/organisms/session-header.svelte'
   import EditCanvas from '$lib/components/session/edit/edit-canvas.svelte'
   import FinishButton from '$lib/components/session/edit/finish-button.svelte'
@@ -8,14 +9,13 @@
   import ToolRail from '$lib/components/session/edit/tool-rail.svelte'
   import { EditState } from '$lib/editor/edit-state.svelte'
   import { frameFor } from '$lib/frames/requested'
-  import { m } from '$lib/paraglide/messages'
 
   const editor = new EditState(frameFor(page.url.searchParams))
 </script>
 
 <svelte:head>
-  <title>{m['session.edit.meta_title']()}</title>
-  <meta name="description" content={m['session.edit.meta_description']()} />
+  <title>{t('session_edit_meta_title')}</title>
+  <meta name="description" content={t('session_edit_meta_description')} />
 </svelte:head>
 
 <svelte:window onkeydown={(event) => editor.keydown(event)} />

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { EditState } from '$lib/editor/edit-state.svelte'
-  import { m } from '$lib/paraglide/messages'
+  import { t } from '$lib/i18n'
   import ApplyAll from './apply-all.svelte'
   import PanelHead from './panel-head.svelte'
   import RangeField from './range-field.svelte'
@@ -8,11 +8,11 @@
   let { editor }: { editor: EditState } = $props()
 
   const adjustments = [
-    { key: 'brightness', label: m['session.edit.brightness'], min: -100 },
-    { key: 'contrast', label: m['session.edit.contrast'], min: -100 },
-    { key: 'saturation', label: m['session.edit.saturation'], min: -100 },
-    { key: 'warmth', label: m['session.edit.warmth'], min: -100 },
-    { key: 'grain', label: m['session.edit.grain'], min: 0 },
+    { key: 'brightness', label: () => t('session_edit_brightness'), min: -100 },
+    { key: 'contrast', label: () => t('session_edit_contrast'), min: -100 },
+    { key: 'saturation', label: () => t('session_edit_saturation'), min: -100 },
+    { key: 'warmth', label: () => t('session_edit_warmth'), min: -100 },
+    { key: 'grain', label: () => t('session_edit_grain'), min: 0 },
   ] as const
 
   function signed(value: number, min: number) {
@@ -21,16 +21,16 @@
 </script>
 
 {#if editor.slot === null || !editor.current}
-  <PanelHead title={m['session.edit.tools.adjust']()} onclose={() => editor.pickTool(null)} />
+  <PanelHead title={t('session_edit_tools_adjust')} onclose={() => editor.pickTool(null)} />
 
   <p class="m-0 text-[13px] leading-normal text-muted-foreground">
-    {m['session.edit.select_slot']()}
+    {t('session_edit_select_slot')}
   </p>
 {:else}
   {@const adjusting = editor.current}
 
   <PanelHead
-    title={m['session.edit.adjust_title']({ n: editor.slot + 1 })}
+    title={t('session_edit_adjust_title', { n: editor.slot + 1 })}
     onclose={() => editor.pickTool(null)}
   />
 

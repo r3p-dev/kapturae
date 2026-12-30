@@ -1,8 +1,8 @@
 <script lang="ts">
   import RiDeleteBinLine from 'remixicon-svelte/icons/delete-bin-line'
+  import { t } from '$lib/i18n'
   import { Button } from '$lib/components/ui/button'
   import type { EditState } from '$lib/editor/edit-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { outline } from './styles'
 
   let { editor }: { editor: EditState } = $props()
@@ -10,5 +10,5 @@
 
 <Button variant="outline" onclick={() => editor.removeItem()} class={outline}>
   <RiDeleteBinLine aria-hidden="true" class="size-4" />
-  {m['session.edit.remove']()}
+  {t('session_edit_remove')}
 </Button>

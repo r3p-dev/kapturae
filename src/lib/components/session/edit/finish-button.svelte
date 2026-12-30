@@ -1,8 +1,8 @@
 <script lang="ts">
   import RiArrowRightLine from 'remixicon-svelte/icons/arrow-right-line'
+  import { t } from '$lib/i18n'
   import { Button } from '$lib/components/ui/button'
   import type { EditState } from '$lib/editor/edit-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { cn } from '$lib/utils'
 
   let {
@@ -20,6 +20,6 @@
     className,
   )}
 >
-  {m['session.edit.done']()}
+  {t('session_edit_done')}
   {#if hasArrow}<RiArrowRightLine aria-hidden="true" class="size-4" />{/if}
 </Button>

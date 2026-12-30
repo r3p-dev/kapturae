@@ -8,15 +8,14 @@
   import SiteFooter from '$lib/components/landing/site-footer.svelte'
   import Start from '$lib/components/landing/start.svelte'
   import Seo from '$lib/components/atoms/seo.svelte'
-  import { m } from '$lib/paraglide/messages'
-  import { getLocale } from '$lib/paraglide/runtime'
+  import { getLocale, t } from '$lib/i18n'
   import { structuredData } from '$lib/site/seo'
 
-  const description = m['landing.meta.description']()
+  const description = $derived(t('landing_meta_description'))
 </script>
 
 <Seo
-  title={m['landing.meta.title']()}
+  title={t('landing_meta_title')}
   {description}
   path="/"
   structured={structuredData(getLocale(), description)}

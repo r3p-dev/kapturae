@@ -1,7 +1,7 @@
 <script lang="ts">
   import RiCameraLine from 'remixicon-svelte/icons/camera-line'
+  import { t } from '$lib/i18n'
   import RiUploadLine from 'remixicon-svelte/icons/upload-2-line'
-  import { m } from '$lib/paraglide/messages'
   import type { Photo } from '$lib/session/shots.svelte'
   import { mono } from './styles'
 
@@ -12,10 +12,10 @@
   {#if photo.source === 'upload'}
     <RiUploadLine aria-hidden="true" class="size-3.25 shrink-0" />
     <span class="truncate"
-      >{m['session.source.from_upload']()}{photo.name ? ` · ${photo.name}` : ''}</span
+      >{t('session_source_from_upload')}{photo.name ? ` · ${photo.name}` : ''}</span
     >
   {:else}
     <RiCameraLine aria-hidden="true" class="size-3.25 shrink-0" />
-    <span class="truncate">{m['session.source.camera']()}</span>
+    <span class="truncate">{t('session_source_camera')}</span>
   {/if}
 </span>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { EditState } from '$lib/editor/edit-state.svelte'
-  import { m } from '$lib/paraglide/messages'
+  import { t } from '$lib/i18n'
 
   let { editor }: { editor: EditState } = $props()
 </script>
@@ -12,5 +12,5 @@
     onchange={(event) => editor.setApplyAll(event.currentTarget.checked)}
     class="size-4.5 accent-primary"
   />
-  {m['session.edit.apply_all']()}
+  {t('session_edit_apply_all')}
 </label>

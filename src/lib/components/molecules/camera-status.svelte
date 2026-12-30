@@ -1,8 +1,7 @@
 <script lang="ts">
   import { Button } from '$lib/components/ui/button'
+  import { localizePath, t } from '$lib/i18n'
   import type { CameraStatus } from '$lib/capture/camera.svelte'
-  import { m } from '$lib/paraglide/messages'
-  import { localizeHref } from '$lib/paraglide/runtime'
   import { cn } from '$lib/utils'
 
   let {
@@ -13,16 +12,16 @@
 
   const problems = {
     denied: {
-      title: m['session.shoot.camera.denied_title'],
-      body: m['session.shoot.camera.denied_body'],
+      title: () => t('session_shoot_camera_denied_title'),
+      body: () => t('session_shoot_camera_denied_body'),
     },
     unavailable: {
-      title: m['session.shoot.camera.unavailable_title'],
-      body: m['session.shoot.camera.unavailable_body'],
+      title: () => t('session_shoot_camera_unavailable_title'),
+      body: () => t('session_shoot_camera_unavailable_body'),
     },
     error: {
-      title: m['session.shoot.camera.error_title'],
-      body: m['session.shoot.camera.error_body'],
+      title: () => t('session_shoot_camera_error_title'),
+      body: () => t('session_shoot_camera_error_body'),
     },
   }
 
@@ -40,13 +39,13 @@
     <p class="m-0 max-w-90 text-[15px] leading-normal text-body">{problem.body()}</p>
 
     <div class="flex flex-wrap justify-center gap-3">
-      <Button onclick={onretry} class="h-11 px-5">{m['session.shoot.camera.retry']()}</Button>
+      <Button onclick={onretry} class="h-11 px-5">{t('session_shoot_camera_retry')}</Button>
       <Button
-        href={localizeHref('/legal/camera')}
+        href={localizePath('/legal/camera')}
         variant="outline"
         class="h-11 border-foreground px-5"
       >
-        {m['session.shoot.camera.help']()}
+        {t('session_shoot_camera_help')}
       </Button>
     </div>
   {:else}
@@ -57,7 +56,7 @@
         aria-hidden="true"
         class="size-2 animate-rec-blink rounded-full bg-primary motion-reduce:animate-none"
       ></span>
-      {m['session.shoot.camera.pending']()}
+      {t('session_shoot_camera_pending')}
     </span>
   {/if}
 </div>

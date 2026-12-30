@@ -1,8 +1,8 @@
 <script lang="ts">
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
+  import { t } from '$lib/i18n'
   import type { EditState } from '$lib/editor/edit-state.svelte'
   import { FILTER_IDS, filterCss, filterTint, type FilterId } from '$lib/editor/editor.svelte'
-  import { m } from '$lib/paraglide/messages'
   import ApplyAll from './apply-all.svelte'
   import PanelHead from './panel-head.svelte'
   import RangeField from './range-field.svelte'
@@ -10,25 +10,25 @@
   let { editor }: { editor: EditState } = $props()
 
   const filterLabels = {
-    original: m['session.edit.filters.original'],
-    mono: m['session.edit.filters.mono'],
-    warm: m['session.edit.filters.warm'],
-    film: m['session.edit.filters.film'],
-    faded: m['session.edit.filters.faded'],
-    punchy: m['session.edit.filters.punchy'],
-    noir: m['session.edit.filters.noir'],
-    golden: m['session.edit.filters.golden'],
-    vintage: m['session.edit.filters.vintage'],
-    dreamy: m['session.edit.filters.dreamy'],
-    cool: m['session.edit.filters.cool'],
-    vivid: m['session.edit.filters.vivid'],
+    original: () => t('session_edit_filters_original'),
+    mono: () => t('session_edit_filters_mono'),
+    warm: () => t('session_edit_filters_warm'),
+    film: () => t('session_edit_filters_film'),
+    faded: () => t('session_edit_filters_faded'),
+    punchy: () => t('session_edit_filters_punchy'),
+    noir: () => t('session_edit_filters_noir'),
+    golden: () => t('session_edit_filters_golden'),
+    vintage: () => t('session_edit_filters_vintage'),
+    dreamy: () => t('session_edit_filters_dreamy'),
+    cool: () => t('session_edit_filters_cool'),
+    vivid: () => t('session_edit_filters_vivid'),
   }
 
   const look = $derived(editor.look)
   const filterTitle = $derived(
     editor.slot === null
-      ? m['session.edit.filter_title']()
-      : m['session.edit.filter_title_slot']({ n: editor.slot + 1 }),
+      ? t('session_edit_filter_title')
+      : t('session_edit_filter_title_slot', { n: editor.slot + 1 }),
   )
   const intensity = $derived(look?.intensity ?? 100)
 </script>
@@ -37,7 +37,7 @@
 
 {#if editor.slot === null}
   <p class="m-0 text-[13px] leading-normal text-muted-foreground">
-    {m['session.edit.filter_pick_slot']()}
+    {t('session_edit_filter_pick_slot')}
   </p>
 {/if}
 
@@ -91,7 +91,7 @@
 </ToggleGroup.Root>
 
 <RangeField
-  label={m['session.edit.intensity']()}
+  label={t('session_edit_intensity')}
   display={String(intensity)}
   value={intensity}
   set={(next) => editor.setLook('intensity', next)}
@@ -103,4 +103,4 @@
   <ApplyAll {editor} />
 {/if}
 
-<p class="m-0 text-xs leading-normal text-muted-foreground">{m['session.edit.filter_note']()}</p>
+<p class="m-0 text-xs leading-normal text-muted-foreground">{t('session_edit_filter_note')}</p>

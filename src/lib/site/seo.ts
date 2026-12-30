@@ -1,5 +1,5 @@
+import { DEFAULT_LOCALE, LOCALES, localizePath, type Locale } from '$lib/locales'
 import { LEGAL_DOCUMENTS } from '$lib/site/legal'
-import { baseLocale, locales, localizeUrl, type Locale } from '$lib/paraglide/runtime'
 
 export const SITE = {
   origin: 'https://kapturae.r3p.dev',
@@ -19,18 +19,13 @@ export function absoluteUrl(path: string) {
 }
 
 export function localizedUrl(path: string, locale: Locale) {
-  const url = localizeUrl(new URL(path, SITE.origin), { locale })
-  if (url.pathname.length > 1) {
-    url.pathname = url.pathname.replace(/\/+$/, '')
-  }
-
-  return url.href
+  return new URL(localizePath(path, locale), SITE.origin).href
 }
 
 export function alternates(path: string) {
   return [
-    ...locales.map((locale) => ({ hreflang: locale, href: localizedUrl(path, locale) })),
-    { hreflang: 'x-default', href: localizedUrl(path, baseLocale) },
+    ...LOCALES.map((locale) => ({ hreflang: locale, href: localizedUrl(path, locale) })),
+    { hreflang: 'x-default', href: localizedUrl(path, DEFAULT_LOCALE) },
   ]
 }
 
@@ -47,7 +42,7 @@ export function structuredData(locale: Locale, description: string) {
         url: absoluteUrl('/'),
         name: SITE.name,
         alternateName: SITE.alternateNames,
-        inLanguage: [...locales],
+        inLanguage: [...LOCALES],
         publisher: author,
       },
       {

@@ -1,5 +1,6 @@
 <script lang="ts">
   import RiCloseLine from 'remixicon-svelte/icons/close-line'
+  import { t } from '$lib/i18n'
   import RiDragMove2Line from 'remixicon-svelte/icons/drag-move-2-line'
   import RiCameraLine from 'remixicon-svelte/icons/camera-line'
   import RiExpandDiagonalSLine from 'remixicon-svelte/icons/expand-diagonal-s-line'
@@ -15,7 +16,6 @@
   } from '$lib/editor/editor.svelte'
   import { StageGestures } from '$lib/editor/stage-gestures.svelte'
   import { STICKER_LABELS } from '$lib/i18n/messages'
-  import { m } from '$lib/paraglide/messages'
   import { SIZES } from '$lib/session/session'
   import { photoFor } from '$lib/session/shots.svelte'
   import { isStickerId, stickerSrc } from '$lib/stickers/stickers'
@@ -87,8 +87,8 @@
     {#if source && editor.slot !== index}
       <span
         title={source === 'upload'
-          ? m['session.source.from_upload']()
-          : m['session.source.from_camera']()}
+          ? t('session_source_from_upload')
+          : t('session_source_from_camera')}
         class="absolute top-1.5 left-1.5 flex size-5.5 items-center justify-center bg-ink/70 text-paper"
       >
         {#if source === 'upload'}
@@ -130,7 +130,7 @@
   {#each frame.slots as box, index (index)}
     <button
       type="button"
-      aria-label={m['session.edit.slot']({ n: index + 1 })}
+      aria-label={t('session_edit_slot', { n: index + 1 })}
       aria-pressed={editor.slot === index}
       data-active={editor.slot === index && editor.item === null ? '' : undefined}
       onpointerdown={(event) => gestures.slotDown(event, index)}
@@ -174,7 +174,7 @@
           ? entry.text
           : isStickerId(entry.sticker)
             ? STICKER_LABELS[entry.sticker]()
-            : m['session.edit.sticker_upload']()}
+            : t('session_edit_sticker_upload')}
         aria-pressed={isSelected}
         onpointerdown={(event) => gestures.itemDown(event, entry)}
         onpointermove={(event) => gestures.itemMove(event, entry)}
@@ -200,7 +200,7 @@
       {#if isSelected && editor.tool !== 'brush'}
         <button
           type="button"
-          aria-label={m['session.edit.remove']()}
+          aria-label={t('session_edit_remove')}
           onclick={() => gestures.remove(entry)}
           class="{handle} -top-3.5 -right-3.5 bg-primary text-primary-foreground"
         >
@@ -210,7 +210,7 @@
         <button
           type="button"
           data-stage-drag=""
-          aria-label={m['session.edit.resize']()}
+          aria-label={t('session_edit_resize')}
           tabindex={-1}
           onpointerdown={(event) => gestures.resizeDown(event, entry)}
           onpointermove={(event) => gestures.resizeMove(event, entry)}
@@ -232,7 +232,7 @@
     <button
       type="button"
       data-stage-drag=""
-      aria-label={m['session.edit.move']({ n: selected + 1 })}
+      aria-label={t('session_edit_move', { n: selected + 1 })}
       aria-pressed={editor.move?.from === selected}
       onpointerdown={(event) => gestures.handleDown(event, selected)}
       onpointermove={(event) => gestures.handleMove(event)}

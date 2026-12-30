@@ -1,6 +1,6 @@
 <script lang="ts">
   import RiCloseLine from 'remixicon-svelte/icons/close-line'
-  import { m } from '$lib/paraglide/messages'
+  import { t } from '$lib/i18n'
   import { eyebrow } from './styles'
 
   let { title, note, onclose }: { title: string; note?: string; onclose: () => void } = $props()
@@ -15,7 +15,7 @@
     <button
       type="button"
       onclick={onclose}
-      aria-label={m['session.edit.close_panel']()}
+      aria-label={t('session_edit_close_panel')}
       class="-my-2 -mr-2 flex size-9 items-center justify-center text-muted-foreground hover:text-foreground"
     >
       <RiCloseLine aria-hidden="true" class="size-4.5" />

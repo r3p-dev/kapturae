@@ -1,4 +1,5 @@
 import { untrack } from 'svelte'
+import { localizePath, t } from '$lib/i18n'
 import { browser } from '$app/environment'
 import { goto } from '$app/navigation'
 import { asset } from '$app/paths'
@@ -6,8 +7,6 @@ import { BurstRecorder } from '$lib/capture/burst'
 import { Camera, TIMERS } from '$lib/capture/camera.svelte'
 import { UploadRejected, importPhoto, type UploadProblem } from '$lib/capture/upload'
 import { frameQuery } from '$lib/frames/requested'
-import { m } from '$lib/paraglide/messages'
-import { localizeHref } from '$lib/paraglide/runtime'
 import { SIZES, type Frame, type SizeSpec } from '$lib/session/session'
 import {
   addPhoto,
@@ -82,15 +81,15 @@ export class ShootState {
   )
   hint = $derived(
     this.isComplete
-      ? m['session.shoot.hint_done']()
+      ? t('session_shoot_hint_done')
       : this.isBusy
-        ? m['session.shoot.hint_busy']()
-        : m['session.shoot.hint_idle'](),
+        ? t('session_shoot_hint_busy')
+        : t('session_shoot_hint_idle'),
   )
   hud = $derived.by(() =>
     [
-      m['session.shoot.shot_hud']({ n: this.current, total: this.total }),
-      this.camera.isMirrored && m['session.shoot.mirror'](),
+      t('session_shoot_shot_hud', { n: this.current, total: this.total }),
+      this.camera.isMirrored && t('session_shoot_mirror'),
     ]
       .filter(Boolean)
       .join(' · '),
@@ -104,8 +103,8 @@ export class ShootState {
     const query = frameQuery(frame)
     const redo = search.has('retake') ? Number(search.get('retake')) : NaN
     this.retake = Number.isInteger(redo) && redo >= 0 && redo < this.total ? redo : null
-    this.next = localizeHref(`/session/edit?${query}`)
-    this.back = this.retake === null ? localizeHref(`/session/frame?${query}`) : this.next
+    this.next = localizePath(`/session/edit?${query}`)
+    this.back = this.retake === null ? localizePath(`/session/frame?${query}`) : this.next
 
     if (browser) {
       useShots(frame.size, frame.id)

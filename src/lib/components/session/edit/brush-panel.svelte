@@ -1,8 +1,8 @@
 <script lang="ts">
   import RiEraserLine from 'remixicon-svelte/icons/eraser-line'
+  import { t } from '$lib/i18n'
   import { Button } from '$lib/components/ui/button'
   import type { EditState } from '$lib/editor/edit-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import PanelHead from './panel-head.svelte'
   import RangeField from './range-field.svelte'
   import { outline } from './styles'
@@ -13,10 +13,10 @@
   const brush = $derived(editor.brush)
 </script>
 
-<PanelHead title={m['session.edit.brush_title']()} onclose={() => editor.pickTool(null)} />
+<PanelHead title={t('session_edit_brush_title')} onclose={() => editor.pickTool(null)} />
 
 <RangeField
-  label={m['session.edit.size']()}
+  label={t('session_edit_size')}
   display="{brush.size} px"
   value={brush.size}
   set={(next) => (brush.size = next)}
@@ -25,7 +25,7 @@
 />
 
 <SwatchPicker
-  label={m['session.edit.color_label']()}
+  label={t('session_edit_color_label')}
   value={brush.color}
   set={(hex) => {
     brush.color = hex
@@ -41,5 +41,5 @@
   class="{outline} aria-pressed:border-paper aria-pressed:bg-paper aria-pressed:text-ink"
 >
   <RiEraserLine aria-hidden="true" class="size-4" />
-  {m['session.edit.eraser']()}
+  {t('session_edit_eraser')}
 </Button>

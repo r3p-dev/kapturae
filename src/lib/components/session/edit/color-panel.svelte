@@ -1,8 +1,8 @@
 <script lang="ts">
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
+  import { t } from '$lib/i18n'
   import type { EditState } from '$lib/editor/edit-state.svelte'
   import { FRAME_COLORS } from '$lib/editor/editor.svelte'
-  import { m } from '$lib/paraglide/messages'
   import CustomSwatch from './custom-swatch.svelte'
   import PanelHead from './panel-head.svelte'
   import { swatch } from './styles'
@@ -12,38 +12,38 @@
   const edit = $derived(editor.edit)
 
   const colors = $derived([
-    { key: 'original', hex: editor.frame.color, label: m['session.edit.colors.original'] },
+    { key: 'original', hex: editor.frame.color, label: () => t('session_edit_colors_original') },
     ...(
       [
-        ['green', m['session.edit.colors.green']],
-        ['red', m['session.edit.colors.red']],
-        ['black', m['session.edit.colors.black']],
-        ['cream', m['session.edit.colors.cream']],
-        ['gold', m['session.edit.colors.gold']],
-        ['navy', m['session.edit.colors.navy']],
-        ['pink', m['session.edit.colors.pink']],
-        ['brown', m['session.edit.colors.brown']],
-        ['purple', m['session.edit.colors.purple']],
-        ['white', m['session.edit.colors.white']],
+        ['green', () => t('session_edit_colors_green')],
+        ['red', () => t('session_edit_colors_red')],
+        ['black', () => t('session_edit_colors_black')],
+        ['cream', () => t('session_edit_colors_cream')],
+        ['gold', () => t('session_edit_colors_gold')],
+        ['navy', () => t('session_edit_colors_navy')],
+        ['pink', () => t('session_edit_colors_pink')],
+        ['brown', () => t('session_edit_colors_brown')],
+        ['purple', () => t('session_edit_colors_purple')],
+        ['white', () => t('session_edit_colors_white')],
       ] as const
     ).map(([key, label]) => ({ key, hex: FRAME_COLORS[key], label })),
   ])
 </script>
 
 <PanelHead
-  title={m['session.edit.frame_title']()}
-  note={m['session.edit.frame_note_short']()}
+  title={t('session_edit_frame_title')}
+  note={t('session_edit_frame_note_short')}
   onclose={() => editor.pickTool(null)}
 />
 
 <p class="m-0 hidden text-sm leading-normal text-body rail:block">
-  {m['session.edit.frame_note']({ name: editor.frame.name })}
+  {t('session_edit_frame_note', { name: editor.frame.name })}
 </p>
 
 <ToggleGroup.Root
   type="single"
   spacing={2}
-  aria-label={m['session.edit.frame_title']()}
+  aria-label={t('session_edit_frame_title')}
   bind:value={
     () =>
       edit.color ? (colors.find((option) => option.hex === edit.color)?.key ?? '') : 'original',
@@ -76,6 +76,6 @@
 </ToggleGroup.Root>
 
 <div class="flex justify-between text-[13px] text-body">
-  <span>{m['session.edit.ink']()}</span>
-  <span class="font-mono text-muted-foreground uppercase">{m['session.edit.ink_auto']()}</span>
+  <span>{t('session_edit_ink')}</span>
+  <span class="font-mono text-muted-foreground uppercase">{t('session_edit_ink_auto')}</span>
 </div>

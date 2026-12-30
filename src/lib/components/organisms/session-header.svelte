@@ -1,9 +1,8 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
+  import { localizePath, t } from '$lib/i18n'
   import RiCloseLine from 'remixicon-svelte/icons/close-line'
   import Logo from '$lib/components/atoms/logo.svelte'
-  import { m } from '$lib/paraglide/messages'
-  import { localizeHref } from '$lib/paraglide/runtime'
   import { SESSION_STEPS, type SessionStep } from '$lib/session/session'
   import { STEP_LABELS } from '$lib/i18n/messages'
   import { endSession } from '$lib/session/shots.svelte'
@@ -19,7 +18,7 @@
     class?: string
   } = $props()
 
-  const home = localizeHref('/').replace(/(.)\/$/, '$1')
+  const home = localizePath('/').replace(/(.)\/$/, '$1')
   function pad(value: number) {
     return String(value).padStart(2, '0')
   }
@@ -36,7 +35,7 @@
 >
   <a
     href={home}
-    aria-label={m['session.exit']()}
+    aria-label={t('session_exit')}
     onclick={endSession}
     class="flex size-11 items-center justify-center text-foreground rail:hidden"
   >
@@ -51,19 +50,19 @@
     <span
       class="font-display text-base font-extrabold tracking-[0.04em] uppercase font-stretch-118%"
     >
-      {m['common.brand']()}
+      {t('common_brand')}
     </span>
   </a>
 
   <span class="{mono} text-[11px] rail:text-xs desktop:hidden">
-    {m['session.step']({
+    {t('session_step', {
       n: pad(current + 1),
       total: pad(SESSION_STEPS.length),
       name: STEP_LABELS[step](),
     })}
   </span>
 
-  <nav aria-label={m['session.steps_aria']()} class="hidden desktop:block">
+  <nav aria-label={t('session_steps_aria')} class="hidden desktop:block">
     <ol class="m-0 flex list-none items-center gap-3 p-0">
       {#each SESSION_STEPS as key, index (key)}
         <li class="flex items-center gap-3">
@@ -92,7 +91,7 @@
 
     <a
       href={home}
-      aria-label={m['session.exit']()}
+      aria-label={t('session_exit')}
       onclick={endSession}
       class="hidden size-11 items-center justify-center border border-[#3a3936] text-foreground hover:border-foreground rail:flex"
     >

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
+  import { t } from '$lib/i18n'
   import FrameZoom from '$lib/components/atoms/frame-zoom.svelte'
-  import { m } from '$lib/paraglide/messages'
   import FramePreview from './frame-preview.svelte'
   import { mono } from './styles'
 
@@ -9,11 +9,11 @@
 </script>
 
 <aside
-  aria-label={m['session.shoot.in_frame']()}
+  aria-label={t('session_shoot_in_frame')}
   class="hidden w-(--w) shrink-0 flex-col items-center gap-4 [--w:280px] rail:flex desktop:[--w:340px]"
 >
   <span class="{mono} flex justify-between self-stretch text-xs text-muted-foreground">
-    <span>{m['session.shoot.in_frame']()}</span>
+    <span>{t('session_shoot_in_frame')}</span>
     <span>{shooter.spec.label} · {shooter.frame.name}</span>
   </span>
 
@@ -27,6 +27,6 @@
   </div>
 
   <p class="m-0 self-stretch text-center text-[13px] leading-normal text-muted-foreground">
-    {m['session.shoot.note']()}
+    {t('session_shoot_note')}
   </p>
 </aside>

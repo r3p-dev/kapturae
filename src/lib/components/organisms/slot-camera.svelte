@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import { t } from '$lib/i18n'
   import { asset } from '$app/paths'
   import Corners from '$lib/components/atoms/corners.svelte'
   import CameraFeed from '$lib/components/atoms/camera-feed.svelte'
@@ -11,7 +12,6 @@
   import { revoke } from '$lib/storage/blobs'
   import { BurstRecorder } from '$lib/capture/burst'
   import { Camera, TIMERS } from '$lib/capture/camera.svelte'
-  import { m } from '$lib/paraglide/messages'
 
   let { label, onshot }: { label: string; onshot: (url: string, burst: string[]) => void } =
     $props()
@@ -99,7 +99,7 @@
         aria-hidden="true"
         class="size-1.75 animate-rec-blink rounded-full bg-primary motion-reduce:animate-none"
       ></span>
-      {m['session.shoot.live']()}
+      {t('session_shoot_live')}
     </span>
   {:else}
     <CameraStatus
@@ -122,7 +122,7 @@
   <ToggleGroup.Root
     type="single"
     spacing={2}
-    aria-label={m['session.shoot.timer_label']()}
+    aria-label={t('session_shoot_timer_label')}
     disabled={phase !== null}
     bind:value={() => String(timer), (next) => next && (timer = Number(next))}
   >

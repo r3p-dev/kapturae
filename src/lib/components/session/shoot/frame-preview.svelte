@@ -1,10 +1,10 @@
 <script lang="ts">
   import RiCameraLine from 'remixicon-svelte/icons/camera-line'
+  import { t } from '$lib/i18n'
   import RiUploadLine from 'remixicon-svelte/icons/upload-2-line'
   import CameraFeed from '$lib/components/atoms/camera-feed.svelte'
   import FrameImage from '$lib/components/atoms/frame-image.svelte'
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { photoFor, shots } from '$lib/session/shots.svelte'
   import { cn } from '$lib/utils'
 
@@ -34,9 +34,7 @@
         {:else}
           <RiCameraLine aria-hidden="true" class="size-2.75" />
         {/if}
-        {photo.source === 'upload'
-          ? m['session.source.from_upload']()
-          : m['session.source.camera']()}
+        {photo.source === 'upload' ? t('session_source_from_upload') : t('session_source_camera')}
       </span>
     {/if}
   {:else}
@@ -49,7 +47,7 @@
       <span class="font-display text-[22px] font-black">{index + 1}</span>
       {#if isWaiting}
         <span class="font-mono text-[10px] tracking-widest text-body uppercase">
-          {shooter.source === 'upload' ? m['session.upload.waiting']() : m['session.upload.next']()}
+          {shooter.source === 'upload' ? t('session_upload_waiting') : t('session_upload_next')}
         </span>
       {/if}
     </span>

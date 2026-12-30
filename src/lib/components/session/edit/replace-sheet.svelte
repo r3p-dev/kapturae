@@ -1,10 +1,10 @@
 <script lang="ts">
   import RiCameraLine from 'remixicon-svelte/icons/camera-line'
+  import { t } from '$lib/i18n'
   import RiImageLine from 'remixicon-svelte/icons/image-line'
   import * as Sheet from '$lib/components/ui/sheet'
   import { UPLOAD_MAX_MB } from '$lib/capture/upload'
   import type { EditState } from '$lib/editor/edit-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { cn } from '$lib/utils'
   import PhotoSource from './photo-source.svelte'
   import ReplaceError from './replace-error.svelte'
@@ -31,15 +31,15 @@
       <Sheet.Header class="gap-1 p-0">
         <Sheet.Title class="m-0 font-display text-xl font-extrabold uppercase font-stretch-112%">
           {editor.hasPhoto
-            ? m['session.replace.sheet_title']({ n: editor.slot + 1 })
-            : m['session.replace.sheet_fill']({ n: editor.slot + 1 })}
+            ? t('session_replace_sheet_title', { n: editor.slot + 1 })
+            : t('session_replace_sheet_fill', { n: editor.slot + 1 })}
         </Sheet.Title>
         <Sheet.Description class="m-0">
           {#if editor.slotPhoto}
-            {m['session.replace.now']()}
+            {t('session_replace_now')}
             <PhotoSource photo={editor.slotPhoto} />
           {:else}
-            <span class="text-xs text-muted-foreground">{m['session.edit.select_slot']()}</span>
+            <span class="text-xs text-muted-foreground">{t('session_edit_select_slot')}</span>
           {/if}
         </Sheet.Description>
       </Sheet.Header>
@@ -56,10 +56,9 @@
           </span>
           <span class="flex flex-col gap-0.5">
             <span class="{mono} text-xs font-medium tracking-widest"
-              >{m['session.replace.camera']()}</span
+              >{t('session_replace_camera')}</span
             >
-            <span class="text-[13px] text-muted-foreground"
-              >{m['session.replace.camera_hint']()}</span
+            <span class="text-[13px] text-muted-foreground">{t('session_replace_camera_hint')}</span
             >
           </span>
         </a>
@@ -76,10 +75,10 @@
           </span>
           <span class="flex flex-col gap-0.5">
             <span class="{mono} text-xs font-medium tracking-widest">
-              {editor.isReplacing ? m['session.upload.loading']() : m['session.replace.gallery']()}
+              {editor.isReplacing ? t('session_upload_loading') : t('session_replace_gallery')}
             </span>
             <span class="text-[13px] text-muted-foreground">
-              {m['session.upload.formats']()} · {m['session.upload.max_size']({ n: UPLOAD_MAX_MB })}
+              {t('session_upload_formats')} · {t('session_upload_max_size', { n: UPLOAD_MAX_MB })}
             </span>
           </span>
         </label>
@@ -92,7 +91,7 @@
       <Sheet.Close
         class="mt-1 h-12 shrink-0 border border-[#3a3936] font-mono text-xs tracking-[0.12em] uppercase"
       >
-        {m['session.replace.cancel']()}
+        {t('session_replace_cancel')}
       </Sheet.Close>
     {/if}
   </Sheet.Content>

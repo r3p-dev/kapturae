@@ -2,8 +2,8 @@
   import type { Snippet } from 'svelte'
   import { page } from '$app/state'
   import { Button } from '$lib/components/ui/button'
-  import { m } from '$lib/paraglide/messages'
-  import { getLocale, localizeHref, type Locale } from '$lib/paraglide/runtime'
+  import { getLocale, localizePath, t } from '$lib/i18n'
+  import type { Locale } from '$lib/locales'
   import { cn } from '$lib/utils'
 
   let { children, class: className }: { children?: Snippet; class?: string } = $props()
@@ -11,14 +11,14 @@
   const languages: Locale[] = ['id', 'en']
 </script>
 
-<span role="group" aria-label={m['common.lang_label']()} class={cn('flex items-center', className)}>
+<span role="group" aria-label={t('common_lang_label')} class={cn('flex items-center', className)}>
   {@render children?.()}
 
   {#each languages as locale (locale)}
     {@const isActive = getLocale() === locale}
 
     <Button
-      href={localizeHref(page.url.pathname, { locale })}
+      href={localizePath(page.url.pathname, locale)}
       data-sveltekit-reload
       hreflang={locale}
       lang={locale}

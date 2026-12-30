@@ -1,19 +1,19 @@
 <script lang="ts">
   import RiBatteryFill from 'remixicon-svelte/icons/battery-fill'
+  import { t } from '$lib/i18n'
   import InstallButton from '$lib/components/atoms/install-button.svelte'
   import LangSwitch from '$lib/components/molecules/lang-switch.svelte'
   import Logo from '$lib/components/atoms/logo.svelte'
   import SessionShutter from '$lib/components/organisms/session-shutter.svelte'
-  import { m } from '$lib/paraglide/messages'
   import Corners from '$lib/components/atoms/corners.svelte'
   import { FRAME_COUNT } from './section-heading.svelte'
 
   const dial = [
-    { href: '#flow', stop: '-2', label: m['common.nav.flow'] },
-    { href: '#frames', stop: '-1', label: m['common.nav.frames'] },
+    { href: '#flow', stop: '-2', label: () => t('common_nav_flow') },
+    { href: '#frames', stop: '-1', label: () => t('common_nav_frames') },
     null,
-    { href: '#editor', stop: '+1', label: m['common.nav.editor'] },
-    { href: '#gif', stop: '+2', label: m['common.nav.gif'] },
+    { href: '#editor', stop: '+1', label: () => t('common_nav_editor') },
+    { href: '#gif', stop: '+2', label: () => t('common_nav_gif') },
   ]
 </script>
 
@@ -42,7 +42,7 @@
     </span>
 
     <span class="absolute left-1/2 -translate-x-1/2 uppercase mobile:hidden">
-      {m['common.brand']()}
+      {t('common_brand')}
     </span>
 
     <span class="group/tools flex items-center gap-3.5">
@@ -64,22 +64,22 @@
   <div class="flex flex-1 flex-col items-center justify-center gap-4.5 py-10 text-center rail:py-6">
     <div class="relative flex size-28 items-center justify-center">
       <Corners size="18px" weight="2px" class="text-primary" />
-      <Logo label={m['common.logo_label']()} class="size-18 text-paper" />
+      <Logo label={t('common_logo_label')} class="size-18 text-paper" />
     </div>
 
     <span class="-mt-3 font-mono text-xs tracking-[0.2em] text-primary-text"
-      >{m['landing.hero.af']()}
+      >{t('landing_hero_af')}
     </span>
 
     <h1
       class="m-0 font-display text-[clamp(3rem,11vw,6.5rem)] leading-[0.88] font-black tracking-[-0.01em] uppercase font-stretch-118%"
     >
-      {m['landing.hero.title_1']()}<br />{m['landing.hero.title_2']()}<br />
-      <span class="text-primary">{m['landing.hero.title_3']()}</span>
+      {t('landing_hero_title_1')}<br />{t('landing_hero_title_2')}<br />
+      <span class="text-primary">{t('landing_hero_title_3')}</span>
     </h1>
 
     <p class="m-0 max-w-140 text-lg leading-[1.55] text-body tablet:text-[19px]">
-      {m['landing.hero.sub']()}
+      {t('landing_hero_sub')}
     </p>
 
     <a
@@ -90,21 +90,18 @@
         aria-hidden="true"
         class="size-2 shrink-0 animate-rec-blink rounded-full bg-primary motion-reduce:animate-none"
       ></span>
-      {m['landing.hero.keep']()}
+      {t('landing_hero_keep')}
     </a>
 
-    <SessionShutter
-      label={m['landing.hero.shutter_aria']()}
-      idle={m['landing.hero.shutter_idle']()}
-    />
+    <SessionShutter label={t('landing_hero_shutter_aria')} idle={t('landing_hero_shutter_idle')} />
   </div>
 
   <footer
     class="grid grid-cols-1 items-end gap-4 font-mono text-xs tracking-[0.14em] text-muted-foreground rail:grid-cols-[1fr_minmax(0,720px)_1fr]"
   >
-    <span class="hidden pb-5.5 rail:block">{m['landing.hero.free']()}</span>
+    <span class="hidden pb-5.5 rail:block">{t('landing_hero_free')}</span>
 
-    <nav aria-label={m['common.nav.aria']()} class="flex w-full flex-col items-stretch gap-1.5">
+    <nav aria-label={t('common_nav_aria')} class="flex w-full flex-col items-stretch gap-1.5">
       <div class="grid grid-cols-5 items-end uppercase">
         {#each dial as stop, index (index)}
           {#if stop}

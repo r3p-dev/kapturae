@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { deLocalizeUrl, getLocale } from '$lib/paraglide/runtime'
+  import { getLocale } from '$lib/i18n'
+  import { stripLocale } from '$lib/locales'
   import { alternates, jsonLdScript, localizedUrl } from '$lib/site/seo'
 
   let {
@@ -10,7 +11,7 @@
     structured,
   }: { title: string; description: string; path?: string; structured?: unknown } = $props()
 
-  const canonicalPath = $derived(path ?? deLocalizeUrl(page.url).pathname)
+  const canonicalPath = $derived(path ?? stripLocale(page.url.pathname))
   const canonical = $derived(localizedUrl(canonicalPath, getLocale()))
 </script>
 

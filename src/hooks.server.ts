@@ -1,29 +1,21 @@
 import type { Handle, HandleServerError } from '@sveltejs/kit'
-import { getTextDirection } from '$lib/paraglide/runtime'
-import { paraglideMiddleware } from '$lib/paraglide/server'
+import { localeFromPath } from '$lib/locales'
 
 const NOT_INDEXED = /^\/(id\/)?session\/|^\/\[fallback\]$/
 
-const handleParaglide: Handle = function ({ event, resolve }) {
+export const handle: Handle = function ({ event, resolve }) {
+  const locale = localeFromPath(event.url.pathname)
   const isIndexed = !NOT_INDEXED.test(event.url.pathname)
 
-  return paraglideMiddleware(event.request, ({ request, locale }) => {
-    event.request = request
-
-    return resolve(event, {
-      transformPageChunk: ({ html }) => {
-        const page = html
-          .replace('%paraglide.lang%', locale)
-          .replace('%paraglide.dir%', getTextDirection(locale))
-        return isIndexed
-          ? page
-          : page.replace('</head>', '\t<meta name="robots" content="noindex" />\n\t</head>')
-      },
-    })
+  return resolve(event, {
+    transformPageChunk: ({ html }) => {
+      const page = html.replace('%lang%', locale)
+      return isIndexed
+        ? page
+        : page.replace('</head>', '\t<meta name="robots" content="noindex" />\n\t</head>')
+    },
   })
 }
-
-export const handle: Handle = handleParaglide
 
 export const handleError: HandleServerError = function ({ error, status, message }) {
   if (status === 404) {

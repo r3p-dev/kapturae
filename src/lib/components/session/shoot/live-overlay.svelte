@@ -1,7 +1,7 @@
 <script lang="ts">
   import Corners from '$lib/components/atoms/corners.svelte'
+  import { t } from '$lib/i18n'
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { mono } from './styles'
 
   let { shooter }: { shooter: ShootState } = $props()
@@ -25,7 +25,7 @@
         aria-hidden="true"
         class="size-2.5 animate-rec-blink rounded-full bg-primary motion-reduce:animate-none"
       ></span>
-      {m['session.shoot.live']()}
+      {t('session_shoot_live')}
     </span>
 
     <span>{shooter.hud}</span>
@@ -38,6 +38,6 @@
       aria-hidden="true"
       class="size-1.75 animate-rec-blink rounded-full bg-primary motion-reduce:animate-none"
     ></span>
-    {m['session.shoot.live']()}
+    {t('session_shoot_live')}
   </span>
 {/if}

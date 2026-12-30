@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import { t } from '$lib/i18n'
   import { page } from '$app/state'
   import SessionHeader from '$lib/components/organisms/session-header.svelte'
   import DesktopToolbar from '$lib/components/session/shoot/desktop-toolbar.svelte'
@@ -9,7 +10,6 @@
   import Viewfinder from '$lib/components/session/shoot/viewfinder.svelte'
   import { ShootState } from '$lib/capture/shoot-state.svelte'
   import { frameFor } from '$lib/frames/requested'
-  import { m } from '$lib/paraglide/messages'
 
   const shooter = new ShootState(frameFor(page.url.searchParams), page.url.searchParams)
 
@@ -17,8 +17,8 @@
 </script>
 
 <svelte:head>
-  <title>{m['session.shoot.meta_title']()}</title>
-  <meta name="description" content={m['session.shoot.meta_description']()} />
+  <title>{t('session_shoot_meta_title')}</title>
+  <meta name="description" content={t('session_shoot_meta_description')} />
 </svelte:head>
 
 <div

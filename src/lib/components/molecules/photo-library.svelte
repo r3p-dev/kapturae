@@ -1,7 +1,7 @@
 <script lang="ts">
   import RiCameraLine from 'remixicon-svelte/icons/camera-line'
+  import { t } from '$lib/i18n'
   import RiUploadLine from 'remixicon-svelte/icons/upload-2-line'
-  import { m } from '$lib/paraglide/messages'
   import { shots } from '$lib/session/shots.svelte'
   import { cn } from '$lib/utils'
 
@@ -24,20 +24,20 @@
     'absolute inset-x-0 bottom-0 py-0.75 text-center font-mono text-[9px] tracking-[0.08em] uppercase'
 </script>
 
-<div role="group" aria-label={m['session.library.label']()} class={cn('grid gap-2', className)}>
+<div role="group" aria-label={t('session_library_label')} class={cn('grid gap-2', className)}>
   {#each shots.library as photo, index (photo.url)}
     {@const slot = slotOf(photo.url)}
     {@const isCurrent = photo.url === current}
-    {@const name = photo.name ?? m['session.library.shot']({ n: index + 1 })}
+    {@const name = photo.name ?? t('session_library_shot', { n: index + 1 })}
 
     <button
       type="button"
       aria-pressed={isCurrent}
       aria-label={isCurrent
-        ? m['session.library.current']({ name })
+        ? t('session_library_current', { name })
         : slot === -1
-          ? m['session.library.unused']({ name })
-          : m['session.library.in_slot']({ name, n: slot + 1 })}
+          ? t('session_library_unused', { name })
+          : t('session_library_in_slot', { name, n: slot + 1 })}
       onclick={() => !isCurrent && onpick(photo.url)}
       class={cn(
         'relative aspect-square overflow-hidden bg-[#232321] outline-offset-2 focus-visible:outline-2 focus-visible:outline-paper',
@@ -47,10 +47,10 @@
       <img src={photo.url} alt="" loading="lazy" class="size-full object-cover" />
 
       {#if isCurrent}
-        <span class="{label} bg-primary text-primary-foreground">{m['session.library.now']()}</span>
+        <span class="{label} bg-primary text-primary-foreground">{t('session_library_now')}</span>
       {:else if slot !== -1}
         <span class="{label} bg-ink/80 text-paper"
-          >{m['session.library.slot']({ n: slot + 1 })}</span
+          >{t('session_library_slot', { n: slot + 1 })}</span
         >
       {:else}
         <span

@@ -1,9 +1,9 @@
 <script lang="ts">
   import RiSettings3Line from 'remixicon-svelte/icons/settings-3-line'
+  import { t } from '$lib/i18n'
   import RiTimerLine from 'remixicon-svelte/icons/timer-line'
   import { Popover } from 'bits-ui'
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { mono } from './styles'
   import { cameraToggles } from './toggles'
 
@@ -15,7 +15,7 @@
 <div class="flex w-24 justify-end rail:hidden">
   <Popover.Root>
     <Popover.Trigger
-      aria-label={m['session.shoot.settings']()}
+      aria-label={t('session_shoot_settings')}
       class="flex h-11 items-center gap-1.5 border-[1.5px] border-paper px-3 font-mono text-xs text-paper"
     >
       <RiSettings3Line aria-hidden="true" class="size-4" />
@@ -32,7 +32,7 @@
         type="button"
         onclick={() => shooter.cycleTimer()}
         disabled={shooter.isBusy}
-        aria-label={m['session.shoot.timer_cycle']({ n: shooter.timer })}
+        aria-label={t('session_shoot_timer_cycle', { n: shooter.timer })}
         class="group flex w-16 flex-col items-center gap-1 py-1 disabled:opacity-50"
       >
         <span class="grid size-11 place-items-center rounded-full bg-paper text-ink">

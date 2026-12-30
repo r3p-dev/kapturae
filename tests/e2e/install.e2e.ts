@@ -2,7 +2,7 @@ import { chromium, expect, test, type Page } from '@playwright/test'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import en from '../../messages/en.json' with { type: 'json' }
+import { en } from '../../src/lib/messages/en'
 
 async function waitForServiceWorker(page: Page) {
   await page.evaluate(() => navigator.serviceWorker.ready)
@@ -47,7 +47,7 @@ test('the install button only appears when the browser offers an install', async
   await page.goto('/')
   await page.waitForLoadState('networkidle')
 
-  const button = page.getByRole('button', { name: en.common.install, exact: true })
+  const button = page.getByRole('button', { name: en.common_install, exact: true })
   await expect(button).toHaveCount(0)
 
   await expect(async () => {

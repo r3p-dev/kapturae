@@ -1,10 +1,10 @@
 <script lang="ts">
   import RiAlertLine from 'remixicon-svelte/icons/alert-line'
+  import { t } from '$lib/i18n'
   import RiCheckLine from 'remixicon-svelte/icons/check-line'
   import RiCloseLine from 'remixicon-svelte/icons/close-line'
   import type { ShootState, Upload } from '$lib/capture/shoot-state.svelte'
   import { UPLOAD_PROBLEMS } from '$lib/i18n/messages'
-  import { m } from '$lib/paraglide/messages'
   import { mono } from './styles'
 
   let {
@@ -38,11 +38,11 @@
     <span class="{mono} flex items-center gap-1.5 text-[11px] tracking-widest text-body">
       {#if item.status === 'placed'}
         <RiCheckLine aria-hidden="true" class="size-3.5 text-paper" />
-        {m['session.upload.placed']({ n: item.slot ?? 0 })}
+        {t('session_upload_placed', { n: item.slot ?? 0 })}
       {:else if item.status === 'kept'}
-        {m['session.upload.kept']()}
+        {t('session_upload_kept')}
       {:else}
-        {m['session.upload.loading']()}
+        {t('session_upload_loading')}
       {/if}
     </span>
   {/if}
@@ -53,7 +53,7 @@
     <button
       type="button"
       onclick={() => shooter.dismiss(item.id)}
-      aria-label={m['session.upload.dismiss']({ name: item.name })}
+      aria-label={t('session_upload_dismiss', { name: item.name })}
       class="flex size-11 shrink-0 items-center justify-center border border-[#3a3936] text-paper hover:border-paper"
     >
       <RiCloseLine aria-hidden="true" class="size-4" />
@@ -79,7 +79,7 @@
       {#if item.status === 'loading'}
         <div
           role="progressbar"
-          aria-label={m['session.upload.loading_file']({ name: item.name })}
+          aria-label={t('session_upload_loading_file', { name: item.name })}
           class="h-1 bg-[#3a3936]"
         >
           <div class="h-full animate-pulse bg-primary motion-reduce:animate-none"></div>

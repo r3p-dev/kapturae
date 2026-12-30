@@ -1,9 +1,9 @@
 <script lang="ts">
   import { type Snippet } from 'svelte'
+  import { t } from '$lib/i18n'
   import { SvelteMap } from 'svelte/reactivity'
   import RiRestartLine from 'remixicon-svelte/icons/restart-line'
   import { FRAME_ZOOM, clampPan, zoomAt, type Point, type ZoomState } from '$lib/editor/frame-zoom'
-  import { m } from '$lib/paraglide/messages'
   import { cn } from '$lib/utils'
 
   const MOUSE_SLOP = 4
@@ -376,7 +376,7 @@
     <button
       type="button"
       data-zoom-reset=""
-      aria-label={m['session.edit.zoom_reset']()}
+      aria-label={t('session_edit_zoom_reset')}
       onclick={reset}
       class="absolute top-3 left-3 z-20 flex h-7 items-center gap-1 bg-paper px-2 font-mono text-[11px] tracking-wider text-ink shadow-sm hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >

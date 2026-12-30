@@ -1,6 +1,6 @@
 <script lang="ts">
   import RiSipLine from 'remixicon-svelte/icons/sip-line'
-  import { m } from '$lib/paraglide/messages'
+  import { t } from '$lib/i18n'
   import { cn } from '$lib/utils'
   import { swatch } from './styles'
 
@@ -28,7 +28,7 @@
 
   <input
     type="color"
-    aria-label={m['session.edit.swatches.custom']()}
+    aria-label={t('session_edit_swatches_custom')}
     {value}
     oninput={(event) => set(event.currentTarget.value)}
     onchange={oncommit}

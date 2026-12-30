@@ -1,11 +1,11 @@
 <script lang="ts">
   import RiAddLine from 'remixicon-svelte/icons/add-line'
+  import { t } from '$lib/i18n'
   import RiRestartLine from 'remixicon-svelte/icons/restart-line'
   import * as Sheet from '$lib/components/ui/sheet'
   import { Button } from '$lib/components/ui/button'
   import { Slider } from '$lib/components/ui/slider'
   import { objectUrl } from '$lib/storage/blobs'
-  import { m } from '$lib/paraglide/messages'
   import {
     FULL_CROP,
     HANDLES,
@@ -250,10 +250,10 @@
   }
 
   const handleLabels: Record<Handle, () => string> = {
-    nw: m['session.edit.sticker_prep.handles.nw'],
-    ne: m['session.edit.sticker_prep.handles.ne'],
-    sw: m['session.edit.sticker_prep.handles.sw'],
-    se: m['session.edit.sticker_prep.handles.se'],
+    nw: () => t('session_edit_sticker_prep_handles_nw'),
+    ne: () => t('session_edit_sticker_prep_handles_ne'),
+    sw: () => t('session_edit_sticker_prep_handles_sw'),
+    se: () => t('session_edit_sticker_prep_handles_se'),
   }
 
   const corners: Record<Handle, string> = {
@@ -274,13 +274,13 @@
   >
     <Sheet.Header class="gap-1 p-0">
       <Sheet.Title class="m-0 font-display text-xl font-extrabold uppercase font-stretch-112%">
-        {m['session.edit.sticker_prep.title']()}
+        {t('session_edit_sticker_prep_title')}
       </Sheet.Title>
       <Sheet.Description class="m-0 text-[13px] text-muted-foreground">
-        {m['session.edit.sticker_prep.description']()}
+        {t('session_edit_sticker_prep_description')}
         {#if files.length > 1}
           <span class="{mono} ml-1 text-[11px]">
-            · {m['session.edit.sticker_prep.queue']({ n: index + 1, total: files.length })}
+            · {t('session_edit_sticker_prep_queue', { n: index + 1, total: files.length })}
           </span>
         {/if}
       </Sheet.Description>
@@ -289,7 +289,7 @@
     <div class="flex min-h-48 items-center justify-center bg-[#1b1b1a] p-3">
       {#if isLoading || !source}
         <span class="{mono} text-xs text-muted-foreground" role="status">
-          {m['session.edit.sticker_prep.loading']()}
+          {t('session_edit_sticker_prep_loading')}
         </span>
       {:else}
         <div
@@ -312,7 +312,7 @@
 
             <button
               type="button"
-              aria-label={m['session.edit.sticker_prep.crop_label']()}
+              aria-label={t('session_edit_sticker_prep_crop_label')}
               onpointerdown={(event) => startDrag(event, null)}
               onpointermove={moveDrag}
               onpointerup={endDrag}
@@ -341,18 +341,18 @@
       {/if}
     </div>
 
-    <p class="m-0 text-xs text-muted-foreground">{m['session.edit.sticker_prep.crop_hint']()}</p>
+    <p class="m-0 text-xs text-muted-foreground">{t('session_edit_sticker_prep_crop_hint')}</p>
 
     <div class="flex flex-col gap-3 border border-[#3a3936] p-3.5">
       <label class="flex min-h-11 items-center gap-2.5 text-[13px] text-body">
         <input type="checkbox" bind:checked={isRemoving} class="size-4.5 accent-primary" />
-        {m['session.edit.sticker_prep.remove_bg']()}
+        {t('session_edit_sticker_prep_remove_bg')}
       </label>
 
       {#if isRemoving}
         <div class="flex flex-col gap-2.5">
           <div class="flex justify-between text-[13px]">
-            <span>{m['session.edit.sticker_prep.strength']()}</span>
+            <span>{t('session_edit_sticker_prep_strength')}</span>
             <span class="font-mono text-muted-foreground">{strength}</span>
           </div>
           <Slider
@@ -361,11 +361,11 @@
             min={STRENGTH.min}
             max={STRENGTH.max}
             step={1}
-            aria-label={m['session.edit.sticker_prep.strength']()}
+            aria-label={t('session_edit_sticker_prep_strength')}
           />
         </div>
         <p class="m-0 text-xs leading-normal text-muted-foreground">
-          {m['session.edit.sticker_prep.remove_bg_note']()}
+          {t('session_edit_sticker_prep_remove_bg_note')}
         </p>
       {/if}
     </div>
@@ -378,7 +378,7 @@
         class="col-span-2 h-11 gap-2 border-[#3a3936] font-mono font-normal tracking-widest rail:col-span-1"
       >
         <RiRestartLine aria-hidden="true" class="size-4" />
-        {m['session.edit.sticker_prep.reset']()}
+        {t('session_edit_sticker_prep_reset')}
       </Button>
 
       <Button
@@ -387,13 +387,13 @@
         class="h-11 border-[#3a3936] font-mono font-normal tracking-widest"
       >
         {files.length > 1 && index + 1 < files.length
-          ? m['session.edit.sticker_prep.skip']()
-          : m['session.edit.sticker_prep.cancel']()}
+          ? t('session_edit_sticker_prep_skip')
+          : t('session_edit_sticker_prep_cancel')}
       </Button>
 
       <Button onclick={add} disabled={!source || isSaving} class="h-11 gap-2 font-mono font-medium">
         <RiAddLine aria-hidden="true" class="size-4" />
-        {m['session.edit.sticker_prep.add']()}
+        {t('session_edit_sticker_prep_add')}
       </Button>
     </div>
   </Sheet.Content>

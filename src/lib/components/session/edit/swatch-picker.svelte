@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
+  import { t } from '$lib/i18n'
   import { SWATCHES } from '$lib/editor/editor.svelte'
-  import { m } from '$lib/paraglide/messages'
   import CustomSwatch from './custom-swatch.svelte'
   import { swatch } from './styles'
 
@@ -14,11 +14,11 @@
 
   const swatches = (
     [
-      ['white', m['session.edit.swatches.white']],
-      ['black', m['session.edit.swatches.black']],
-      ['red', m['session.edit.swatches.red']],
-      ['yellow', m['session.edit.swatches.yellow']],
-      ['blue', m['session.edit.swatches.blue']],
+      ['white', () => t('session_edit_swatches_white')],
+      ['black', () => t('session_edit_swatches_black')],
+      ['red', () => t('session_edit_swatches_red')],
+      ['yellow', () => t('session_edit_swatches_yellow')],
+      ['blue', () => t('session_edit_swatches_blue')],
     ] as const
   ).map(([key, swatchLabel]) => ({ hex: SWATCHES[key], label: swatchLabel }))
 </script>

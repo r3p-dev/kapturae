@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Pathname } from '$app/types'
+  import { localizePath, t } from '$lib/i18n'
   import { onDestroy, type Snippet } from 'svelte'
   import { goto, preloadData } from '$app/navigation'
   import { resolve } from '$app/paths'
@@ -7,8 +8,6 @@
   import Countdown from '$lib/components/atoms/countdown.svelte'
   import Flash from '$lib/components/atoms/flash.svelte'
   import ShutterRelease from '$lib/components/molecules/shutter-release.svelte'
-  import { m } from '$lib/paraglide/messages'
-  import { localizeHref } from '$lib/paraglide/runtime'
   import { FRAME_ASSETS } from '$lib/frames/frames'
 
   let {
@@ -32,7 +31,7 @@
   const STEP_MS = 700
   const JUMP_MS = 150
 
-  const session = resolve(localizeHref('/session/frame') as Pathname)
+  const session = resolve(localizePath('/session/frame') as Pathname)
 
   let phase = $state<Phase>(null)
   let timers: ReturnType<typeof setTimeout>[] = []
@@ -42,8 +41,8 @@
     phase === null
       ? idle
       : phase === 'loading'
-        ? m['common.shutter.loading']()
-        : m['common.shutter.busy'](),
+        ? t('common_shutter_loading')
+        : t('common_shutter_busy'),
   )
 
   function preloadImage(src: string) {

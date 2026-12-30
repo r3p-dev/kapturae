@@ -1,11 +1,11 @@
 <script lang="ts">
   import RiCameraLine from 'remixicon-svelte/icons/camera-line'
+  import { t } from '$lib/i18n'
   import RiImageLine from 'remixicon-svelte/icons/image-line'
   import RiUploadLine from 'remixicon-svelte/icons/upload-2-line'
   import ShutterButton from '$lib/components/atoms/shutter-button.svelte'
   import * as ToggleGroup from '$lib/components/ui/toggle-group'
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { photoFor, shots, type PhotoSource } from '$lib/session/shots.svelte'
   import { cn } from '$lib/utils'
   import CameraSettings from './camera-settings.svelte'
@@ -22,7 +22,7 @@
 >
   <ToggleGroup.Root
     type="single"
-    aria-label={m['session.source.label']()}
+    aria-label={t('session_source_label')}
     disabled={shooter.isBusy || shooter.isImporting}
     bind:value={() => shooter.source, (value) => value && (shooter.source = value as PhotoSource)}
     class="h-12 w-full shrink-0 justify-center gap-2 rail:hidden"
@@ -77,13 +77,13 @@
     {#if shooter.source === 'camera'}
       <ShutterButton
         onclick={() => shooter.shoot()}
-        aria-label={m['session.shoot.shutter']()}
+        aria-label={t('session_shoot_shutter')}
         aria-disabled={!shooter.isReady}
         class="shrink-0 aria-disabled:opacity-50"
       />
     {:else}
       <label
-        aria-label={m['session.upload.pick_gallery']()}
+        aria-label={t('session_upload_pick_gallery')}
         class={cn(
           'flex size-21 shrink-0 items-center justify-center rounded-full border-4 border-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-paper',
           shooter.isImporting || shooter.isComplete
@@ -104,7 +104,7 @@
       <span
         class="{mono} w-24 text-right text-[10px] leading-[1.4] tracking-[0.08em] text-muted-foreground rail:hidden"
       >
-        {m['session.upload.auto_delete']()}
+        {t('session_upload_auto_delete')}
       </span>
     {:else}
       <SettingsPopover {shooter} />
@@ -112,7 +112,7 @@
 
     <div class="hidden flex-1 flex-col items-end gap-1 desktop:flex">
       <span class="font-display text-3xl leading-none font-black font-stretch-118%">
-        {m['session.shoot.shot']({ n: shooter.current, total: shooter.total })}
+        {t('session_shoot_shot', { n: shooter.current, total: shooter.total })}
       </span>
 
       <span aria-hidden="true" class="{mono} text-[11px] tracking-[0.12em] text-muted-foreground">

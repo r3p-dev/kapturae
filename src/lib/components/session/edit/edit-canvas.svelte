@@ -1,9 +1,9 @@
 <script lang="ts">
   import Corners from '$lib/components/atoms/corners.svelte'
+  import { t } from '$lib/i18n'
   import FrameZoom from '$lib/components/atoms/frame-zoom.svelte'
   import EditorStage from '$lib/components/organisms/editor-stage.svelte'
   import type { EditState } from '$lib/editor/edit-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { SIZES } from '$lib/session/session'
   import { cn } from '$lib/utils'
   import FinishButton from './finish-button.svelte'
@@ -20,7 +20,7 @@
 </script>
 
 <section
-  aria-label={m['session.edit.canvas_label']()}
+  aria-label={t('session_edit_canvas_label')}
   class={cn(
     'flex shrink-0 flex-col bg-[#0a0a09] rail:min-w-0 rail:flex-1',
     !editor.tool && 'min-h-0 flex-1',
@@ -37,8 +37,8 @@
     >
       {editor.hint ??
         (editor.slot === null
-          ? m['session.edit.hint_none']()
-          : m['session.edit.hint_slot']({ n: editor.slot + 1 }))}
+          ? t('session_edit_hint_none')
+          : t('session_edit_hint_slot', { n: editor.slot + 1 }))}
     </span>
 
     <FinishButton {editor} class="px-5" />
@@ -109,7 +109,7 @@
     <span
       class="{mono} pointer-events-none absolute inset-x-0 bottom-2.5 z-10 text-center text-[10px] tracking-widest text-muted-foreground rail:hidden"
     >
-      {editor.hint ?? m['session.edit.hint_touch']()}
+      {editor.hint ?? t('session_edit_hint_touch')}
     </span>
   </div>
 </section>

@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit'
 import { browser } from '$app/environment'
 import { FRAMES } from '$lib/frames/frames'
-import { localizeHref } from '$lib/paraglide/runtime'
+import { localeFromPath, localizePath } from '$lib/locales'
 import { PRINT_SIZES, pick } from '$lib/session/session'
 import { shots } from '$lib/session/shots.svelte'
 import type { PageLoad } from './$types'
@@ -20,6 +20,6 @@ export const load: PageLoad = async function ({ url, parent }) {
   const query = new URLSearchParams(frame ? { size: frame.size, frame: frame.id } : { size })
 
   if (shots.frame !== frame?.id || !shots.photos.some(Boolean)) {
-    redirect(307, localizeHref(`/session/frame?${query}`))
+    redirect(307, localizePath(`/session/frame?${query}`, localeFromPath(url.pathname)))
   }
 }

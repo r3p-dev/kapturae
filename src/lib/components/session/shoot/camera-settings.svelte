@@ -1,8 +1,8 @@
 <script lang="ts">
   import RiCameraSwitchLine from 'remixicon-svelte/icons/camera-switch-line'
+  import { t } from '$lib/i18n'
   import RiTimerLine from 'remixicon-svelte/icons/timer-line'
   import type { ShootState } from '$lib/capture/shoot-state.svelte'
-  import { m } from '$lib/paraglide/messages'
   import { tile } from './styles'
   import { cameraToggles } from './toggles'
 
@@ -16,7 +16,7 @@
     type="button"
     onclick={() => shooter.cycleTimer()}
     disabled={shooter.isBusy}
-    aria-label={m['session.shoot.timer_cycle']({ n: shooter.timer })}
+    aria-label={t('session_shoot_timer_cycle', { n: shooter.timer })}
     class={tile}
   >
     <RiTimerLine aria-hidden="true" class="size-4.5" />
@@ -42,8 +42,8 @@
       type="button"
       onclick={() => shooter.camera.flip()}
       disabled={shooter.isBusy}
-      aria-label={m['session.shoot.flip']()}
-      title={m['session.shoot.flip']()}
+      aria-label={t('session_shoot_flip')}
+      title={t('session_shoot_flip')}
       class={tile}
     >
       <RiCameraSwitchLine aria-hidden="true" class="size-4.5" />
