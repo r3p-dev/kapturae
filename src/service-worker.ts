@@ -7,7 +7,7 @@ import { build, files, prerendered, version } from '$service-worker'
 const worker = self as unknown as ServiceWorkerGlobalScope
 
 const CACHE = `kapturae-${version}`
-const SKIPPED = /\.woff$|-(cyrillic|cyrillic-ext|greek|vietnamese)-|\/og\/|\.(br|gz)$/
+const SKIPPED = /\.woff$|-(cyrillic|cyrillic-ext|greek|vietnamese)-|\/og\/|\.(br|gz)$|^\/_headers$/
 
 const ASSETS = new Set([...build, ...files].filter((path) => !SKIPPED.test(path)))
 const PAGES = new Set(prerendered)

@@ -16,9 +16,7 @@
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
     "test": "bun test tests/unit",
-    "test:build": "bun run build && bun test tests/build",
-    "test:e2e": "bun run build && playwright test",
-    "serve": "bun scripts/serve_build.ts"
+    "test:e2e": "bun run build && playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

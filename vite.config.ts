@@ -44,7 +44,7 @@ export default defineConfig({
         },
       },
 
-      adapter: adapter({ fallback: '404.html', precompress: true, strict: true }),
+      adapter: adapter({ fallback: '404.html', strict: true }),
 
       version: { pollInterval: 5 * 60 * 1000 },
 

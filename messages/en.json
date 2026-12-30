@@ -141,7 +141,7 @@
       "label": "Data & privacy",
       "title": "Stays on your device.",
       "title_accent": "Nothing uploaded.",
-      "description": "Kapturae runs entirely in your browser. The camera feed, your photos and every edit are processed on this device. Our server only sends the app itself.",
+      "description": "Kapturae runs entirely in your browser. The camera feed, your photos and every edit are processed on this device. The host only sends the app itself.",
       "timeline_label": "Where your photos live",
       "timeline_start": "Tab open",
       "timeline_end": "Tab closed",
@@ -221,7 +221,7 @@
     "ask": "Still have questions? Contact us",
     "privacy": {
       "title": "Privacy Policy",
-      "summary": "Your photos never leave your device. Kapturae has no accounts, no cookies and no trackers, and our web server is set up not to keep access logs.",
+      "summary": "Your photos never leave your device. Kapturae has no accounts, no cookies, and no trackers, and we don't run a server of our own. The app's files are served as static assets through Cloudflare.",
       "device": {
         "title": "Your photos stay on your device",
         "body": "Taking photos, editing them, and making the final print, GIF and ZIP all happen inside your browser. No photo, GIF frame or sticker is ever uploaded to Kapturae's servers."
@@ -239,12 +239,12 @@
         "body": "Starting a new session, or leaving one with the close button, clears its data. Closing the tab ends the session, and anything it left behind is removed the next time you open Kapturae in the same browser. You can clear everything at any time by deleting this site's data in your browser settings. The Deleting Your Data page explains how."
       },
       "server": {
-        "title": "Our server",
-        "body": "Kapturae is hosted on a server (VPS) we rent from WLJ-Cloud. It only sends the app's files to your browser. As with any website, your browser sends your IP address and browser details to receive those files. Our web server is set up not to keep access logs, so we don't record them. The connection passes through WLJ-Cloud's network, which we don't control."
+        "title": "Hosting",
+        "body": "Kapturae is hosted on Cloudflare Workers as static files. We don't run a server of our own. Cloudflare only sends the app's files to your browser. As with any website, Cloudflare processes your IP address and browser details under its own privacy policy, and it may show us aggregate traffic totals."
       },
       "third_parties": {
         "title": "Third parties",
-        "body": "Kapturae uses no analytics, advertising, error tracking or payment services, and loads nothing from other websites: fonts and icons come from our own server. When you use Share, the file goes to the app you choose, and that app's own policy applies."
+        "body": "Kapturae uses no analytics, advertising, error tracking or payment services, and loads nothing from other websites: fonts and icons are served alongside the app itself from Cloudflare. When you use Share, the file goes to the app you choose, and that app's own policy applies."
       },
       "rights": {
         "title": "Your rights",
@@ -293,7 +293,7 @@
     },
     "deletion": {
       "title": "Deleting Your Data",
-      "summary": "Nothing of yours is on our server. Your session lives in your browser, and you decide when it goes.",
+      "summary": "Nothing of yours is stored on our side. We don't run a server of our own—your session lives in your browser, and you decide when it goes.",
       "cleared": {
         "title": "When it's cleared for you",
         "body": "Starting a new session, or leaving one with the close button, clears its photos and edits right away. Closing the tab ends the session; whatever it left behind is removed the next time you open Kapturae in the same browser."

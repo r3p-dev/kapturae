@@ -141,7 +141,7 @@
       "label": "Data & privasi",
       "title": "Tetap di perangkatmu.",
       "title_accent": "Tanpa upload.",
-      "description": "Kapturae berjalan sepenuhnya di browser. Gambar kamera, fotomu, dan semua editan diproses di perangkat ini. Server kami hanya mengirim aplikasinya.",
+      "description": "Kapturae berjalan sepenuhnya di browser. Gambar kamera, fotomu, dan semua editan diproses di perangkat ini. Hosting hanya mengirim file aplikasinya.",
       "timeline_label": "Di mana fotomu berada",
       "timeline_start": "Tab dibuka",
       "timeline_end": "Tab ditutup",
@@ -221,7 +221,7 @@
     "ask": "Masih ada pertanyaan? Hubungi kami",
     "privacy": {
       "title": "Kebijakan Privasi",
-      "summary": "Fotomu tidak pernah meninggalkan perangkatmu. Kapturae tanpa akun, tanpa cookie, tanpa pelacak, dan server web kami diatur untuk tidak menyimpan log akses.",
+      "summary": "Fotomu tidak pernah meninggalkan perangkatmu. Kapturae tanpa akun, tanpa cookie, tanpa pelacak, dan kami tidak menjalankan server sendiri. File aplikasi dikirim sebagai aset statis melalui Cloudflare.",
       "device": {
         "title": "Fotomu tetap di perangkatmu",
         "body": "Mengambil foto, mengeditnya, sampai membuat hasil cetak, GIF, dan ZIP, semuanya terjadi di dalam browsermu. Tidak ada foto, frame GIF, atau stiker yang pernah diunggah ke server Kapturae."
@@ -239,12 +239,12 @@
         "body": "Memulai sesi baru, atau keluar dari sesi lewat tombol tutup, akan menghapus datanya. Menutup tab mengakhiri sesi, dan sisa datanya dihapus saat kamu membuka Kapturae lagi di browser yang sama. Kamu juga bisa menghapus semuanya kapan saja dengan menghapus data situs ini lewat pengaturan browser. Caranya ada di halaman Menghapus Datamu."
       },
       "server": {
-        "title": "Server kami",
-        "body": "Kapturae berjalan di server (VPS) yang kami sewa dari WLJ-Cloud. Server itu hanya mengirim file aplikasi ke browsermu. Seperti di situs mana pun, browsermu mengirim alamat IP dan info browser untuk menerima file tersebut. Server web kami diatur untuk tidak menyimpan log akses, jadi kami tidak mencatatnya. Koneksi melewati jaringan WLJ-Cloud, yang tidak kami kendalikan."
+        "title": "Hosting",
+        "body": "Kapturae di-host di Cloudflare Workers sebagai file statis. Kami tidak menjalankan server sendiri. Cloudflare hanya mengirim file aplikasi ke browsermu. Seperti di situs mana pun, Cloudflare memproses alamat IP dan info browser sesuai kebijakan privasinya sendiri, dan bisa menampilkan total trafik kepada kami."
       },
       "third_parties": {
         "title": "Pihak ketiga",
-        "body": "Kapturae tidak memakai layanan analitik, iklan, pelacak error, atau pembayaran, dan tidak memuat apa pun dari situs lain: font dan ikon dikirim dari server kami sendiri. Saat kamu memakai tombol Bagikan, file dikirim ke aplikasi yang kamu pilih, dan kebijakan aplikasi itu yang berlaku."
+        "body": "Kapturae tidak memakai layanan analitik, iklan, pelacak error, atau pembayaran, dan tidak memuat apa pun dari situs lain: font dan ikon dikirim bersama aplikasi dari Cloudflare. Saat kamu memakai tombol Bagikan, file dikirim ke aplikasi yang kamu pilih, dan kebijakan aplikasi itu yang berlaku."
       },
       "rights": {
         "title": "Hak kamu",
@@ -293,7 +293,7 @@
     },
     "deletion": {
       "title": "Menghapus Datamu",
-      "summary": "Tidak ada data milikmu di server kami. Sesimu ada di browser, dan kamu yang menentukan kapan dihapus.",
+      "summary": "Tidak ada data milikmu yang disimpan di pihak kami. Kami tidak menjalankan server sendiri—sesimu ada di browser, dan kamu yang menentukan kapan dihapus.",
       "cleared": {
         "title": "Kapan dihapus otomatis",
         "body": "Memulai sesi baru, atau keluar dari sesi lewat tombol tutup, langsung menghapus foto dan editannya. Menutup tab mengakhiri sesi; sisa datanya dihapus saat kamu membuka Kapturae lagi di browser yang sama."
