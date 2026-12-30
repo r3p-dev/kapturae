@@ -38,7 +38,6 @@ The full details are on the [privacy page](https://kapturae.r3p.dev/legal/privac
 - [SvelteKit](https://svelte.dev/docs/kit) and [Svelte](https://svelte.dev) for building the pages
 - [TypeScript](https://www.typescriptlang.org) for the code
 - [Tailwind CSS](https://tailwindcss.com) and [shadcn-svelte](https://shadcn-svelte.com) for the styling
-- [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs) for the translations
 - [Playwright](https://playwright.dev) for testing a full session in a real browser
 - [Bun](https://bun.sh) for running everything
 

@@ -16,7 +16,6 @@ export default defineConfig({
     permissions: ['camera'],
     acceptDownloads: true,
     launchOptions: {
-      // eslint-disable-next-line id-denylist -- Playwright's option name
       args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
     },
   },

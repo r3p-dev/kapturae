@@ -144,7 +144,6 @@ export class ShootState {
       return
     }
 
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(this.next, { replaceState: true })
   }
 
@@ -182,7 +181,6 @@ export class ShootState {
 
     this.isImporting = false
     if (this.isComplete && this.#isAlive) {
-      // eslint-disable-next-line svelte/no-navigation-without-resolve
       goto(this.next, { replaceState: true })
     }
   }

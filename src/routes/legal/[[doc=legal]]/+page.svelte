@@ -1,8 +1,6 @@
 <script lang="ts">
-  import type { Pathname } from '$app/types'
   import { goto } from '$app/navigation'
   import RiArrowDownSLine from 'remixicon-svelte/icons/arrow-down-s-line'
-  import { resolve } from '$app/paths'
   import LangSwitch from '$lib/components/molecules/lang-switch.svelte'
   import Logo from '$lib/components/atoms/logo.svelte'
   import Seo from '$lib/components/atoms/seo.svelte'
@@ -36,7 +34,7 @@
     if (next === slug) {
       return
     }
-    goto(resolve(href(next as LegalDocument) as Pathname), { noScroll: true })
+    goto(href(next as LegalDocument), { noScroll: true })
   }
 
   const updated = $derived(

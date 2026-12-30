@@ -1,9 +1,7 @@
 <script lang="ts">
-  import type { Pathname } from '$app/types'
   import { localizePath, t } from '$lib/i18n'
   import { onDestroy, type Snippet } from 'svelte'
   import { goto, preloadData } from '$app/navigation'
-  import { resolve } from '$app/paths'
   import type { ShutterSize } from '$lib/components/atoms/shutter-button.svelte'
   import Countdown from '$lib/components/atoms/countdown.svelte'
   import Flash from '$lib/components/atoms/flash.svelte'
@@ -31,7 +29,7 @@
   const STEP_MS = 700
   const JUMP_MS = 150
 
-  const session = resolve(localizePath('/session/frame') as Pathname)
+  const session = $derived(localizePath('/session/frame'))
 
   let phase = $state<Phase>(null)
   let timers: ReturnType<typeof setTimeout>[] = []
