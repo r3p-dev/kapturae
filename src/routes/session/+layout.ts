@@ -5,7 +5,7 @@ import type { LayoutLoad } from './$types'
 export const ssr = false
 
 export const load: LayoutLoad = async function () {
-	if (browser) {
-		await restoreSession()
-	}
+  if (browser) {
+    await restoreSession()
+  }
 }
