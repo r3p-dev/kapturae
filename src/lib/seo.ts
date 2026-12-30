@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE, LOCALES, localizePath, type Locale } from '$lib/locales'
-import { LEGAL_DOCUMENTS } from '$lib/legal'
+import { LEGAL_DOCUMENTS } from '$lib/legal/documents'
 
 export const SITE = {
   origin: 'https://kapturae.r3p.dev',

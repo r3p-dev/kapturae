@@ -4,7 +4,7 @@ import { sveltekit } from '@sveltejs/kit/vite'
 import { defineConfig } from 'vite'
 import pkg from './package.json' with { type: 'json' }
 import { frames } from './src/lib/frames/vite_plugin.ts'
-import { LEGAL_DOCUMENTS } from './src/lib/legal/index.ts'
+import { LEGAL_DOCUMENTS } from './src/lib/legal/documents.ts'
 
 type Path = `/${string}`
 

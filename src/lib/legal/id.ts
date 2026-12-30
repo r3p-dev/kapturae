@@ -1,4 +1,4 @@
-import type { LegalDocument } from '$lib/legal'
+import type { LegalDocument } from './documents.ts'
 import type { LegalPage } from './en.ts'
 
 export const idLegal: Record<LegalDocument, LegalPage> = {

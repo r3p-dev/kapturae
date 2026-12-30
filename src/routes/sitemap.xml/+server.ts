@@ -1,4 +1,4 @@
-import { LEGAL_UPDATED } from '$lib/legal'
+import { LEGAL_UPDATED } from '$lib/legal/documents'
 import { LOCALES } from '$lib/locales'
 import { INDEXED_PATHS, alternates, localizedUrl } from '$lib/seo'
 import type { RequestHandler } from './$types'

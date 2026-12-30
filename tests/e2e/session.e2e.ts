@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Request } from '@playwright/test'
-import { en } from '../../src/lib/messages/en'
+import { en } from '$lib/messages/en'
 import { stickerOnWhite } from './images'
 
 function visible(page: Page, role: 'button' | 'link' | 'radio', name: string) {

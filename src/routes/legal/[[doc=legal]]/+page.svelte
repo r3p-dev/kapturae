@@ -5,8 +5,8 @@
   import Logo from '$lib/components/atoms/logo.svelte'
   import Seo from '$lib/components/atoms/seo.svelte'
   import { getLocale, localizePath, t } from '$lib/i18n'
-  import { LEGAL_PAGES, LEGAL_UPDATED } from '$lib/legal'
-  import { LEGAL_DOCUMENTS, type LegalDocument } from '$lib/legal'
+  import { LEGAL_PAGES } from '$lib/legal'
+  import { LEGAL_DOCUMENTS, LEGAL_UPDATED, type LegalDocument } from '$lib/legal/documents'
   import type { PageProps } from './$types'
 
   let { params }: PageProps = $props()
