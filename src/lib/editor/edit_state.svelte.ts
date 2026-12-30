@@ -25,8 +25,15 @@ import { addPhoto, photoFor, shots, useShots } from '$lib/session/shots.svelte'
 
 type Draft<T> = T extends unknown ? Omit<T, 'id'> : never
 
-export type Brush = { color: string; size: number; isEraser: boolean }
-export type Move = { from: number; target: number }
+export interface Brush {
+  color: string
+  size: number
+  isEraser: boolean
+}
+export interface Move {
+  from: number
+  target: number
+}
 export interface TextDraft {
   text: string
   font: Font
@@ -125,7 +132,11 @@ export class EditState {
     })
 
     const empty = this.history.value.order.findIndex((shot) => !shots.photos[shot])
-    this.slot = empty === -1 ? null : empty
+    if (empty === -1) {
+      this.slot = null
+    } else {
+      this.slot = empty
+    }
 
     $effect(() => {
       const color = this.edit.color
@@ -188,7 +199,11 @@ export class EditState {
       this.place(target, addPhoto({ url, source: 'upload', name: file.name, burst: [] }))
       this.isSheetOpen = false
     } catch (error) {
-      this.replaceProblem = error instanceof UploadRejected ? error.problem : 'unreadable'
+      if (error instanceof UploadRejected) {
+        this.replaceProblem = error.problem
+      } else {
+        this.replaceProblem = 'unreadable'
+      }
     } finally {
       this.isReplacing = false
     }
@@ -207,7 +222,11 @@ export class EditState {
 
   pickTool(next: Tool | null) {
     this.replace = null
-    this.tool = next === this.tool ? null : next
+    if (next === this.tool) {
+      this.tool = null
+    } else {
+      this.tool = next
+    }
     if (this.selected && this.selected.kind !== this.tool) {
       this.item = null
     }
@@ -236,7 +255,10 @@ export class EditState {
       return
     }
 
-    const keys: readonly (keyof SlotEdit)[] = this.tool === 'filter' ? FILTER_KEYS : ADJUSTMENTS
+    let keys: readonly (keyof SlotEdit)[] = ADJUSTMENTS
+    if (this.tool === 'filter') {
+      keys = FILTER_KEYS
+    }
     for (const target of this.edit.slots) {
       for (const key of keys) {
         Object.assign(target, { [key]: current[key] })
@@ -256,6 +278,7 @@ export class EditState {
 
   addItem(next: Draft<Item>) {
     const id = Math.max(0, ...this.edit.items.map((entry) => entry.id)) + 1
+    // Preserves the discriminated union variant of `next` when attaching the new `id`.
     this.edit.items.push({ ...next, id } as Item)
     this.item = id
     this.commit()
@@ -319,7 +342,9 @@ export class EditState {
   }
 
   keydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && !(event.target as HTMLElement).closest('input, textarea')) {
+    const isInput =
+      event.target instanceof Element && Boolean(event.target.closest('input, textarea'))
+    if (event.key === 'Escape' && !isInput) {
       if (this.move) {
         this.move = null
       } else if (this.item !== null || this.slot !== null) {
@@ -342,7 +367,7 @@ export class EditState {
       return
     }
 
-    if ((event.target as HTMLElement).closest('input, textarea')) {
+    if (isInput) {
       return
     }
 

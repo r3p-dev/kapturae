@@ -71,12 +71,13 @@ export class Camera {
     return this.start()
   }
 
-  async torch(isOn: boolean) {
+  async torch({ isOn }: { isOn: boolean }) {
     const track = this.stream?.getVideoTracks()[0]
     if (!this.canTorch || !track) {
       return
     }
 
+    // TypeScript's DOM lib does not declare the experimental `torch` constraint.
     await track
       .applyConstraints({ advanced: [{ torch: isOn } as MediaTrackConstraintSet] })
       .catch(() => {})

@@ -7,14 +7,14 @@ export const PHOTO_SOURCES = ['camera', 'upload'] as const
 
 export type PhotoSource = (typeof PHOTO_SOURCES)[number]
 
-export type Photo = {
+export interface Photo {
   url: string
   source: PhotoSource
   name?: string
   burst: string[]
 }
 
-export type Shots = {
+export interface Shots {
   size: PrintSize | null
   frame: FrameId | null
   photos: string[]

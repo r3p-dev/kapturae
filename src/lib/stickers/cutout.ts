@@ -1,4 +1,9 @@
-export type Crop = { x: number; y: number; width: number; height: number }
+export interface Crop {
+  x: number
+  y: number
+  width: number
+  height: number
+}
 
 export type Handle = 'nw' | 'ne' | 'sw' | 'se'
 
@@ -102,11 +107,14 @@ function borderPalette(pixels: Uint8ClampedArray, border: number[]) {
     buckets.set(key, bucket)
   }
 
-  return [...buckets.values()]
-    .filter((bucket) => bucket.count >= opaque * PALETTE_SHARE)
-    .sort((first, second) => second.count - first.count)
-    .slice(0, PALETTE_SIZE)
-    .map(({ count, sum }) => sum.map((channel) => channel / count) as Color)
+  return (
+    [...buckets.values()]
+      .filter((bucket) => bucket.count >= opaque * PALETTE_SHARE)
+      .sort((first, second) => second.count - first.count)
+      .slice(0, PALETTE_SIZE)
+      // Sum always has exactly three channels [red, green, blue] matching the Color tuple.
+      .map(({ count, sum }) => sum.map((channel) => channel / count) as Color)
+  )
 }
 
 function distanceTo(palette: Color[], pixels: Uint8ClampedArray, offset: number) {

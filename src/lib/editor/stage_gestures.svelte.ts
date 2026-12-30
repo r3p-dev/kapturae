@@ -7,7 +7,7 @@ const MIN_STEP = 0.4
 const DRAG_SLOP = 4
 const TOUCH_SLOP = 8
 
-type PointerEntry = {
+interface PointerEntry {
   x: number
   y: number
   startX: number
@@ -16,14 +16,26 @@ type PointerEntry = {
   hasMoved: boolean
 }
 
-type Snapshot = {
+interface Snapshot {
   slot: number | null
   item: number | null
   move: Move | null
 }
 
-type Carry = { id: number; x: number; y: number; hasTravelled: boolean; isPicking: boolean }
-type Resize = { id: number; centerX: number; centerY: number; distance: number; size: number }
+interface Carry {
+  id: number
+  x: number
+  y: number
+  hasTravelled: boolean
+  isPicking: boolean
+}
+interface Resize {
+  id: number
+  centerX: number
+  centerY: number
+  distance: number
+  size: number
+}
 
 export class StageGestures {
   editor: EditState
@@ -105,7 +117,7 @@ export class StageGestures {
     if (editor.move) {
       if (index !== editor.move.from && editor.photos[index]) {
         this.#grab(event)
-        this.#swap(editor.move.from, index, false)
+        this.#swap(editor.move.from, index, { shouldCommit: false })
         return
       }
 
@@ -123,7 +135,7 @@ export class StageGestures {
   }
 
   slotMove(event: PointerEvent) {
-    const movement = this.#delta(event, true)
+    const movement = this.#delta(event, { hasSlop: true })
     const { slot } = this.editor
     if (!movement || !this.stage || slot === null) {
       return
@@ -166,7 +178,9 @@ export class StageGestures {
       return
     }
 
-    ;(event.currentTarget as Element).setPointerCapture(event.pointerId)
+    if (event.currentTarget instanceof Element) {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
     this.#carry = {
       id: event.pointerId,
       x: event.clientX,
@@ -191,8 +205,11 @@ export class StageGestures {
       return
     }
 
+    if (!this.stage) {
+      return
+    }
     carry.hasTravelled = true
-    const box = this.stage!.getBoundingClientRect()
+    const box = this.stage.getBoundingClientRect()
     this.ghost = {
       x: ((event.clientX - box.left) / box.width) * 100,
       y: ((event.clientY - box.top) / box.height) * 100,
@@ -209,7 +226,10 @@ export class StageGestures {
     const { hasTravelled, isPicking } = this.#carry
     this.#carry = null
     this.ghost = null
-    const dropSlot = hasTravelled ? this.#slotAt(event) : null
+    let dropSlot: number | null = null
+    if (hasTravelled) {
+      dropSlot = this.#slotAt(event)
+    }
 
     if (dropSlot !== null) {
       this.#swap(move.from, dropSlot)
@@ -299,8 +319,11 @@ export class StageGestures {
   }
 
   resizeDown(event: PointerEvent, entry: Item) {
-    const handle = event.currentTarget as Element
-    const box = handle.parentElement!.getBoundingClientRect()
+    const handle = event.currentTarget
+    if (!(handle instanceof Element) || !handle.parentElement) {
+      return
+    }
+    const box = handle.parentElement.getBoundingClientRect()
     const centerX = box.left + box.width / 2
     const centerY = box.top + box.height / 2
     handle.setPointerCapture(event.pointerId)
@@ -408,7 +431,9 @@ export class StageGestures {
   }
 
   #grab(event: PointerEvent) {
-    ;(event.currentTarget as Element).setPointerCapture(event.pointerId)
+    if (event.currentTarget instanceof Element) {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
     this.#pointers.set(event.pointerId, {
       x: event.clientX,
       y: event.clientY,
@@ -419,7 +444,7 @@ export class StageGestures {
     })
   }
 
-  #delta(event: PointerEvent, hasSlop = false) {
+  #delta(event: PointerEvent, { hasSlop = false }: { hasSlop?: boolean } = {}) {
     const last = this.#pointers.get(event.pointerId)
     if (!last) {
       return null
@@ -452,7 +477,7 @@ export class StageGestures {
     )
   }
 
-  #swap(from: number, to: number, shouldCommit = true) {
+  #swap(from: number, to: number, { shouldCommit = true }: { shouldCommit?: boolean } = {}) {
     const { order, slots } = this.editor.edit
     ;[order[from], order[to]] = [order[to], order[from]]
     ;[slots[from], slots[to]] = [slots[to], slots[from]]
@@ -465,7 +490,10 @@ export class StageGestures {
   }
 
   #slotAt(event: PointerEvent) {
-    const box = this.stage!.getBoundingClientRect()
+    if (!this.stage) {
+      return null
+    }
+    const box = this.stage.getBoundingClientRect()
     const x = ((event.clientX - box.left) / box.width) * 100
     const y = ((event.clientY - box.top) / box.height) * 100
     const index = this.editor.frame.slots.findIndex(
@@ -482,8 +510,14 @@ export class StageGestures {
   }
 
   #point(event: PointerEvent) {
-    const box = this.stage!.getBoundingClientRect()
-    const scale = box.width ? 100 / box.width : this.percentPerPixel
+    if (!this.stage) {
+      return [0, 0]
+    }
+    const box = this.stage.getBoundingClientRect()
+    let scale = this.percentPerPixel
+    if (box.width) {
+      scale = 100 / box.width
+    }
     return [(event.clientX - box.left) * scale, (event.clientY - box.top) * scale]
   }
 

@@ -5,9 +5,19 @@ export const FRAME_ZOOM = {
   toggle: 2,
 } as const
 
-export type Point = { x: number; y: number }
-export type Size = { width: number; height: number }
-export type ZoomState = { scale: number; x: number; y: number }
+export interface Point {
+  x: number
+  y: number
+}
+export interface Size {
+  width: number
+  height: number
+}
+export interface ZoomState {
+  scale: number
+  x: number
+  y: number
+}
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
@@ -34,7 +44,10 @@ export function zoomAt(state: ZoomState, nextScale: number, origin: Point, size:
     return { scale: FRAME_ZOOM.min, x: 0, y: 0 }
   }
 
-  const currentScale = state.scale > 0 ? state.scale : FRAME_ZOOM.min
+  let currentScale: number = FRAME_ZOOM.min
+  if (state.scale > 0) {
+    currentScale = state.scale
+  }
   const ratio = scale / currentScale
   const rawPan = {
     x: origin.x - (origin.x - state.x) * ratio,

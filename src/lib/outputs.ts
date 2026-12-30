@@ -13,7 +13,7 @@ import { isStickerId, stickerSrc } from '$lib/stickers/stickers'
 
 export type OutputCategory = 'plain' | 'filtered' | 'frame-filtered' | 'frame'
 
-export type Output = {
+export interface Output {
   key: string
   kind: 'png' | 'jpg' | 'gif'
   category: OutputCategory
@@ -21,7 +21,7 @@ export type Output = {
   blob: Blob
 }
 
-export type OutputSpec = {
+export interface OutputSpec {
   frame: Frame
   artwork: string
   photos: string[]
@@ -50,7 +50,12 @@ const FONTS = {
   },
 }
 
-type Box = { x: number; y: number; width: number; height: number }
+interface Box {
+  x: number
+  y: number
+  width: number
+  height: number
+}
 
 const images = new Map<string, Promise<HTMLImageElement>>()
 
@@ -125,7 +130,11 @@ async function drawPhoto(
   context.beginPath()
   context.rect(box.x, box.y, box.width, box.height)
   context.clip()
-  context.filter = slot ? filterCss(slot.filter, slot.intensity, slot) : 'none'
+  if (slot) {
+    context.filter = filterCss(slot.filter, slot.intensity, slot)
+  } else {
+    context.filter = 'none'
+  }
   context.drawImage(
     image,
     box.x + ((box.width - drawWidth) * (1 - x)) / 2,
@@ -198,7 +207,10 @@ async function drawItems(
     const y = (item.y / 100) * height
 
     if (item.kind === 'sticker') {
-      const src = isStickerId(item.sticker) ? stickerSrc(item.sticker, STICKER_SIZE) : item.sticker
+      let src = item.sticker
+      if (isStickerId(item.sticker)) {
+        src = stickerSrc(item.sticker, STICKER_SIZE)
+      }
       const image = await loadImage(src)
       const drawWidth = item.size * unit
       const drawHeight = (drawWidth * image.naturalHeight) / image.naturalWidth
@@ -259,11 +271,14 @@ async function paintSheet(
 
 function sheetSize(frame: Frame, longSide?: number) {
   const [widthInches, heightInches] = SIZES[frame.size].inches
-  const dpi = longSide ? longSide / Math.max(widthInches, heightInches) : DPI
+  let dpi = DPI
+  if (longSide) {
+    dpi = longSide / Math.max(widthInches, heightInches)
+  }
   return [widthInches * dpi, heightInches * dpi] as const
 }
 
-async function sheet(spec: OutputSpec, shouldFilter: boolean) {
+async function sheet(spec: OutputSpec, { shouldFilter }: { shouldFilter: boolean }) {
   const { element, context } = canvas(...sheetSize(spec.frame))
   await paintSheet(context, spec, spec.photos, shouldFilter)
   return toBlob(element)
@@ -301,6 +316,7 @@ async function encodeGif(
   }
 
   encoder.finish()
+  // gifenc returns a Uint8Array backed by an ArrayBuffer, compatible with BlobPart.
   return new Blob([encoder.bytesView() as BlobPart], { type: 'image/gif' })
 }
 
@@ -308,7 +324,7 @@ function footage(burst: string[] | undefined, fallback: string) {
   return burst?.length ? burst : [fallback]
 }
 
-async function sheetGif(spec: OutputSpec, shouldFilter: boolean) {
+async function sheetGif(spec: OutputSpec, { shouldFilter }: { shouldFilter: boolean }) {
   const reels = spec.photos.map((src, index) => footage(spec.bursts[index], src))
   const picks = sampleIndexes(Math.max(...reels.map((reel) => reel.length)), LOOP_FRAMES)
   const { context } = canvas(...sheetSize(spec.frame, SHEET_GIF_SIDE))
@@ -390,20 +406,30 @@ export async function buildOutputs(
         key: 'frame-filtered',
         kind: 'png',
         category: 'frame-filtered',
-        blob: await sheet(spec, true),
+        blob: await sheet(spec, { shouldFilter: true }),
       })
     }
-    add({ key: 'frame', kind: 'png', category: 'frame', blob: await sheet(spec, false) })
+    add({
+      key: 'frame',
+      kind: 'png',
+      category: 'frame',
+      blob: await sheet(spec, { shouldFilter: false }),
+    })
 
     if (hasFilters) {
       add({
         key: 'frame-filtered-gif',
         kind: 'gif',
         category: 'frame-filtered',
-        blob: await sheetGif(spec, true),
+        blob: await sheetGif(spec, { shouldFilter: true }),
       })
     }
-    add({ key: 'frame-gif', kind: 'gif', category: 'frame', blob: await sheetGif(spec, false) })
+    add({
+      key: 'frame-gif',
+      kind: 'gif',
+      category: 'frame',
+      blob: await sheetGif(spec, { shouldFilter: false }),
+    })
 
     if (hasFilters) {
       add({

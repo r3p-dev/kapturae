@@ -29,9 +29,13 @@ export const ITEM_SIZE = {
   text: { min: 4, max: 24, initial: 9 },
 } as const
 
-export type Stroke = { color: string; width: number; points: number[] }
+export interface Stroke {
+  color: string
+  width: number
+  points: number[]
+}
 
-export type Edit = {
+export interface Edit {
   color: string | null
   order: number[]
   slots: SlotEdit[]
@@ -41,7 +45,10 @@ export type Edit = {
 
 type Step = [cssFunction: string, full: number, none: number, unit?: string]
 
-type Preset = { steps: Step[]; tint?: [color: string, opacity: number] }
+interface Preset {
+  steps: Step[]
+  tint?: [color: string, opacity: number]
+}
 
 export const FILTERS = {
   original: { steps: [] },
@@ -125,6 +132,7 @@ export const FILTERS = {
 
 export type FilterId = keyof typeof FILTERS
 
+// Object.keys returns string[], but all keys come directly from FILTERS.
 export const FILTER_IDS = Object.keys(FILTERS) as FilterId[]
 
 export const FRAME_COLORS = {
@@ -187,22 +195,25 @@ export function isFiltered(slot: SlotEdit) {
 
 export function filterCss(filter: FilterId, intensity: number, slot?: SlotEdit) {
   const strength = intensity / 100
+  // Every entry in FILTERS satisfies Preset via `satisfies Record<string, Preset>`.
   const preset = (FILTERS[filter] as Preset).steps.map(
     ([cssFunction, full, none, unit = '']) =>
       `${cssFunction}(${none + (full - none) * strength}${unit})`,
   )
-  const own = slot
-    ? [
-        `brightness(${1 + slot.brightness / 200})`,
-        `contrast(${1 + slot.contrast / 200})`,
-        `saturate(${1 + slot.saturation / 100})`,
-      ]
-    : []
+  let own: string[] = []
+  if (slot) {
+    own = [
+      `brightness(${1 + slot.brightness / 200})`,
+      `contrast(${1 + slot.contrast / 200})`,
+      `saturate(${1 + slot.saturation / 100})`,
+    ]
+  }
 
   return [...preset, ...own].join(' ') || 'none'
 }
 
 export function filterTint(filter: FilterId, intensity: number) {
+  // Every entry in FILTERS satisfies Preset via `satisfies Record<string, Preset>`.
   const tint = (FILTERS[filter] as Preset).tint
   return tint && intensity ? { color: tint[0], opacity: tint[1] * (intensity / 100) } : null
 }

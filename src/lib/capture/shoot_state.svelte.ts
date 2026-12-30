@@ -18,7 +18,7 @@ import {
 } from '$lib/session/shots.svelte'
 import { revoke } from '$lib/storage/blobs'
 
-export type Upload = {
+export interface Upload {
   id: number
   name: string
   status: 'loading' | 'placed' | 'kept' | 'error'
@@ -109,10 +109,21 @@ export class ShootState {
     this.total = frame.slots.length
 
     const query = frameQuery(frame)
-    const redo = search.has('retake') ? Number(search.get('retake')) : NaN
-    this.retake = Number.isInteger(redo) && redo >= 0 && redo < this.total ? redo : null
+    let redo = NaN
+    if (search.has('retake')) {
+      redo = Number(search.get('retake'))
+    }
+    if (Number.isInteger(redo) && redo >= 0 && redo < this.total) {
+      this.retake = redo
+    } else {
+      this.retake = null
+    }
     this.next = localizePath(`/session/edit?${query}`)
-    this.back = this.retake === null ? localizePath(`/session/frame?${query}`) : this.next
+    if (this.retake === null) {
+      this.back = localizePath(`/session/frame?${query}`)
+    } else {
+      this.back = this.next
+    }
 
     if (browser) {
       useShots(frame.size, frame.id)
@@ -183,7 +194,11 @@ export class ShootState {
         }
       } catch (error) {
         entry.status = 'error'
-        entry.problem = error instanceof UploadRejected ? error.problem : 'unreadable'
+        if (error instanceof UploadRejected) {
+          entry.problem = error.problem
+        } else {
+          entry.problem = 'unreadable'
+        }
       }
     }
 
@@ -225,7 +240,7 @@ export class ShootState {
 
     if (this.isFlashOn) {
       if (this.camera.canTorch) {
-        await this.camera.torch(true)
+        await this.camera.torch({ isOn: true })
       } else {
         this.isLit = true
       }
@@ -253,7 +268,7 @@ export class ShootState {
 
     if (this.isFlashOn) {
       this.isLit = false
-      this.camera.torch(false)
+      this.camera.torch({ isOn: false })
     }
 
     return this.#wait(FLASH_MS)

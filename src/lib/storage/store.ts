@@ -9,7 +9,10 @@ const LOCK_PREFIX = 'kapturae:session:'
 const SAVE_DELAY = 250
 const INLINE_LIMIT = 1024
 
-type Saved = { id: string; state: unknown }
+interface Saved {
+  id: string
+  state: unknown
+}
 
 let sessionId = ''
 let database: IDBDatabase | null = null
@@ -37,13 +40,17 @@ function sessionRange(id: string) {
 }
 
 function store(mode: IDBTransactionMode) {
-  return database!.transaction(STORE_NAME, mode).objectStore(STORE_NAME)
+  if (!database) {
+    throw new Error('IndexedDB database unavailable')
+  }
+  return database.transaction(STORE_NAME, mode).objectStore(STORE_NAME)
 }
 
 async function readMedia(id: string) {
   const range = sessionRange(id)
   const keys = await request(store('readonly').getAllKeys(range))
   const values = await request(store('readonly').getAll(range))
+  // Keys are always stored as [sessionId, mediaId] and values hold Media entries.
   return new Map(keys.map((key, index) => [(key as [string, string])[1], values[index] as Media]))
 }
 
@@ -82,6 +89,7 @@ async function sweepAbandoned() {
   const keys = await request(store('readonly').getAllKeys())
   const abandoned = new Set(
     keys
+      // Keys are always stored as [sessionId, mediaId].
       .map((key) => (key as [string, string])[0])
       .filter((id) => !kept.has(id) && !live.has(LOCK_PREFIX + id)),
   )
@@ -176,8 +184,10 @@ async function restore() {
 
   sessionId = saved?.id ?? crypto.randomUUID()
   const isOwner = await claim(sessionId)
-  const media =
-    saved && database ? await readMedia(sessionId).catch(() => new Map<string, Media>()) : new Map()
+  let media = new Map<string, Media>()
+  if (saved && database) {
+    media = await readMedia(sessionId).catch(() => new Map<string, Media>())
+  }
 
   if (isOwner) {
     stored = new Set(media.keys())
@@ -187,6 +197,7 @@ async function restore() {
   }
 
   if (saved) {
+    // Saved session payloads are written strictly from Shots snapshots.
     const state = unpackMedia(saved.state, (id) => {
       const found = media.get(id)
       if (typeof found === 'string') {

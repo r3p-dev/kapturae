@@ -6,7 +6,7 @@ export const PRINT_SIZES = ['2x6', '4x6', '5x7'] as const
 
 export type PrintSize = (typeof PRINT_SIZES)[number]
 
-export type SizeSpec = {
+export interface SizeSpec {
   label: string
   cm: string
   inches: [number, number]
@@ -58,9 +58,14 @@ export const SIZES: Record<PrintSize, SizeSpec> = {
   },
 }
 
-export type FrameSlot = { x: number; y: number; width: number; height: number }
+export interface FrameSlot {
+  x: number
+  y: number
+  width: number
+  height: number
+}
 
-export type Frame = {
+export interface Frame {
   id: string
   name: string
   size: PrintSize

@@ -39,6 +39,7 @@ const SVG = {
 
 export type StickerId = keyof typeof SVG
 
+// Object.keys returns string[], but all keys come directly from SVG.
 export const STICKER_IDS = Object.keys(SVG) as StickerId[]
 
 export function isStickerId(sticker: string): sticker is StickerId {
@@ -46,7 +47,10 @@ export function isStickerId(sticker: string): sticker is StickerId {
 }
 
 export function stickerSrc(sticker: string, pixels?: number) {
-  const size = pixels ? ` width="${pixels}" height="${pixels}"` : ''
+  let size = ''
+  if (pixels) {
+    size = ` width="${pixels}" height="${pixels}"`
+  }
   return isStickerId(sticker)
     ? `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg"${size} viewBox="0 0 24 24">${SVG[sticker]}</svg>`)}`
     : sticker

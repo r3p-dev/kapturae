@@ -9,6 +9,7 @@ import {
   type FrameSlot,
   type PrintSize,
 } from '../session/session.ts'
+import { isOneOf } from '../utils.ts'
 
 const FRAMES_DIRECTORY = resolve('static/frames')
 const ID = 'virtual:frames'
@@ -20,7 +21,12 @@ const MIN_SLOT = 0.01
 const MERGE_OVERLAP = 0.25
 const ROW = 0.05
 
-type Box = { x0: number; y0: number; x1: number; y1: number }
+interface Box {
+  x0: number
+  y0: number
+  x1: number
+  y1: number
+}
 
 function overlap(first: Box, second: Box) {
   const width = Math.min(first.x1, second.x1) - Math.max(first.x0, second.x0)
@@ -216,7 +222,10 @@ export function frames(): Plugin {
         warn(`${size}/${file}: no transparent photo slots found, skipping`)
       }
     } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error)
+      let reason = String(error)
+      if (error instanceof Error) {
+        reason = error.message
+      }
       warn(`${size}/${file}: couldn't read PNG (${reason}), skipping`)
     }
 
@@ -227,7 +236,7 @@ export function frames(): Plugin {
   function scan(warn: (message: string) => void) {
     const folders = new Set(readdirSync(FRAMES_DIRECTORY))
     for (const folder of folders) {
-      if (!PRINT_SIZES.includes(folder as PrintSize)) {
+      if (!isOneOf(PRINT_SIZES, folder)) {
         warn(`frames/${folder}: not a print size, skipping`)
       }
     }
