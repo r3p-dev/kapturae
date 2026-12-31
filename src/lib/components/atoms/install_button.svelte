@@ -15,6 +15,7 @@
 
   function capture(event: Event) {
     event.preventDefault()
+    /** Chromium's `beforeinstallprompt` event always carries a `prompt` method. */
     deferred = event as InstallPrompt
   }
 

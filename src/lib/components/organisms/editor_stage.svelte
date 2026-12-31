@@ -64,8 +64,13 @@
       alt=""
       draggable="false"
       onload={(event) => {
-        const image = event.currentTarget as HTMLImageElement
-        gestures.aspects.set(photos[index], image.naturalWidth / image.naturalHeight)
+        if (!(event.currentTarget instanceof HTMLImageElement)) {
+          return
+        }
+        gestures.aspects.set(
+          photos[index],
+          event.currentTarget.naturalWidth / event.currentTarget.naturalHeight,
+        )
       }}
       class="absolute inset-0 size-full object-cover"
       style:object-position={objectPosition(slotEdit)}

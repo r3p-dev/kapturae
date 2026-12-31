@@ -12,7 +12,10 @@
   import { FRAMES, type FrameId } from '$lib/frames/frames'
   import { PRINT_SIZES, SESSION_STEPS, SIZES, pick, type PrintSize } from '$lib/session/session'
 
-  type Selection = { size: PrintSize; frame: FrameId }
+  interface Selection {
+    size: PrintSize
+    frame: FrameId
+  }
 
   const query = page.url.searchParams
   const initialFrame = FRAMES.find((candidate) => candidate.id === query.get('frame'))
@@ -54,7 +57,12 @@
     ],
     [t('session_frame_theme'), chosen?.name ?? '—'],
   ])
-  const next = $derived(selected && localizePath(`/session/shoot?${new URLSearchParams(selected)}`))
+  const next = $derived(
+    selected &&
+      localizePath(
+        `/session/shoot?${new URLSearchParams({ size: selected.size, frame: selected.frame })}`,
+      ),
+  )
 
   const bracket = 'h-3.5 w-1.75 border-2 border-current'
   const focus =

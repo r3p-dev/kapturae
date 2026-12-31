@@ -12,6 +12,7 @@
   }: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props()
 </script>
 
+<!-- `value as never` is a shadcn-svelte workaround for bits-ui's single/multiple value union. -->
 <SliderPrimitive.Root
   bind:ref
   bind:value={value as never}

@@ -4,6 +4,7 @@
 /// <reference types="@sveltejs/kit" />
 import { build, files, prerendered, version } from '$service-worker'
 
+/** Service worker global scope is typed via the webworker lib instead of the DOM lib. */
 const worker = self as unknown as ServiceWorkerGlobalScope
 
 const CACHE = `kapturae-${version}`

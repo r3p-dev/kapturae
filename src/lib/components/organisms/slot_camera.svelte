@@ -33,6 +33,7 @@
   let isAlive = true
 
   const isReady = $derived(camera.status === 'live' && phase === null)
+
   function wait(milliseconds: number) {
     return new Promise<boolean>((resolve) => setTimeout(() => resolve(isAlive), milliseconds))
   }

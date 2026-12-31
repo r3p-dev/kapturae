@@ -7,8 +7,18 @@
   import Logo from '$lib/components/atoms/logo.svelte'
   import { getLocale, localizePath, t } from '$lib/i18n'
 
-  type Action = { label: string; href?: string; onclick?: () => void }
-  type Variant = { hud: string; title: string; body: string; primary: Action; secondary: Action }
+  interface Action {
+    label: string
+    href?: string
+    onclick?: () => void
+  }
+  interface Variant {
+    hud: string
+    title: string
+    body: string
+    primary: Action
+    secondary: Action
+  }
 
   const home = $derived(localizePath('/'))
   const start = $derived(`${home}#start`)

@@ -56,6 +56,7 @@
   })
 </script>
 
+<!-- `value as never` is a shadcn-svelte workaround for bits-ui's single/multiple value union. -->
 <ToggleGroupPrimitive.Root
   bind:value={value as never}
   bind:ref

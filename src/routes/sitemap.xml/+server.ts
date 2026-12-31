@@ -6,7 +6,10 @@ import type { RequestHandler } from './$types'
 export const prerender = true
 
 function entry(path: string, url: string) {
-  const lastModified = path.startsWith('/legal/') ? `\n\t\t<lastmod>${LEGAL_UPDATED}</lastmod>` : ''
+  let lastModified = ''
+  if (path.startsWith('/legal/')) {
+    lastModified = `\n\t\t<lastmod>${LEGAL_UPDATED}</lastmod>`
+  }
   const links = alternates(path)
     .map(
       ({ hreflang, href }) =>

@@ -55,8 +55,11 @@
       if (!next) {
         return
       }
-      edit.color =
-        next === 'original' ? null : (colors.find((option) => option.key === next)?.hex ?? null)
+      if (next === 'original') {
+        edit.color = null
+      } else {
+        edit.color = colors.find((option) => option.key === next)?.hex ?? null
+      }
       editor.commit()
     }
   }

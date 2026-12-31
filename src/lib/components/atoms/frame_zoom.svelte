@@ -11,13 +11,13 @@
   const WHEEL_SENSITIVITY = 0.008
   const LINE_HEIGHT_PX = 16
 
-  type TrackedPointer = {
+  interface TrackedPointer {
     x: number
     y: number
     target: Element
   }
 
-  type PanSession = {
+  interface PanSession {
     id: number
     startX: number
     startY: number
@@ -135,7 +135,10 @@
 
     event.preventDefault()
     const origin = localPoint(event.clientX, event.clientY)
-    const delta = event.deltaMode === 1 ? event.deltaY * LINE_HEIGHT_PX : event.deltaY
+    let delta = event.deltaY
+    if (event.deltaMode === 1) {
+      delta = event.deltaY * LINE_HEIGHT_PX
+    }
     const nextScale = zoom.scale * Math.exp(-delta * WHEEL_SENSITIVITY)
     zoom = zoomAt(zoom, nextScale, origin, { width, height })
   }
@@ -164,7 +167,10 @@
   })
 
   function onPointerDownCapture(event: PointerEvent) {
-    const target = event.target as Element
+    if (!(event.target instanceof Element)) {
+      return
+    }
+    const target = event.target
     if (target.closest('[data-zoom-reset]')) {
       return
     }
@@ -212,6 +218,59 @@
     }
   }
 
+  function applyPinch(event: PointerEvent) {
+    if (!pinch) {
+      return
+    }
+
+    const nextDistance = spread()
+    const nextMidpoint = midpoint()
+    const nextScale = zoom.scale * (nextDistance / pinch.distance)
+    const zoomedState = zoomAt(zoom, nextScale, nextMidpoint, { width, height })
+    const moveX = nextMidpoint.x - pinch.midpoint.x
+    const moveY = nextMidpoint.y - pinch.midpoint.y
+    const panned = clampPan(
+      { x: zoomedState.x + moveX, y: zoomedState.y + moveY },
+      zoomedState.scale,
+      { width, height },
+    )
+
+    zoom = { scale: zoomedState.scale, x: panned.x, y: panned.y }
+    pinch = { distance: nextDistance, midpoint: nextMidpoint }
+    suppressClick = true
+    event.stopPropagation()
+  }
+
+  function applyPan(event: PointerEvent, deltaX: number, deltaY: number) {
+    if (!panSession) {
+      return
+    }
+
+    if (!panSession.isPanning) {
+      if (
+        Math.hypot(event.clientX - panSession.startX, event.clientY - panSession.startY) <
+        panSession.slop
+      ) {
+        return
+      }
+
+      cancelChild(panSession.target, event.pointerId)
+      panSession.isPanning = true
+      isDragging = true
+      suppressClick = true
+      try {
+        viewport?.setPointerCapture(event.pointerId)
+      } catch {}
+    }
+
+    const panned = clampPan({ x: zoom.x + deltaX, y: zoom.y + deltaY }, zoom.scale, {
+      width,
+      height,
+    })
+    zoom = { scale: zoom.scale, x: panned.x, y: panned.y }
+    event.stopPropagation()
+  }
+
   function onPointerMoveCapture(event: PointerEvent) {
     const previous = pointers.get(event.pointerId)
     if (!previous) {
@@ -223,25 +282,7 @@
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, target: previous.target })
 
     if (pinch && pointers.size >= 2) {
-      const nextDistance = spread()
-      const nextMidpoint = midpoint()
-      const nextScale = zoom.scale * (nextDistance / pinch.distance)
-      const zoomedState = zoomAt(zoom, nextScale, nextMidpoint, { width, height })
-      const moveX = nextMidpoint.x - pinch.midpoint.x
-      const moveY = nextMidpoint.y - pinch.midpoint.y
-      const panned = clampPan(
-        { x: zoomedState.x + moveX, y: zoomedState.y + moveY },
-        zoomedState.scale,
-        {
-          width,
-          height,
-        },
-      )
-
-      zoom = { scale: zoomedState.scale, x: panned.x, y: panned.y }
-      pinch = { distance: nextDistance, midpoint: nextMidpoint }
-      suppressClick = true
-      event.stopPropagation()
+      applyPinch(event)
       return
     }
 
@@ -250,29 +291,7 @@
       !panSession.isChildDrag &&
       zoom.scale > FRAME_ZOOM.min
     ) {
-      if (!panSession.isPanning) {
-        if (
-          Math.hypot(event.clientX - panSession.startX, event.clientY - panSession.startY) <
-          panSession.slop
-        ) {
-          return
-        }
-
-        cancelChild(panSession.target, event.pointerId)
-        panSession.isPanning = true
-        isDragging = true
-        suppressClick = true
-        try {
-          viewport?.setPointerCapture(event.pointerId)
-        } catch {}
-      }
-
-      const panned = clampPan({ x: zoom.x + deltaX, y: zoom.y + deltaY }, zoom.scale, {
-        width,
-        height,
-      })
-      zoom = { scale: zoom.scale, x: panned.x, y: panned.y }
-      event.stopPropagation()
+      applyPan(event, deltaX, deltaY)
     }
   }
 
@@ -305,7 +324,7 @@
   }
 
   function onDoubleClick(event: MouseEvent) {
-    if ((event.target as Element).closest('[data-zoom-reset]')) {
+    if (event.target instanceof Element && event.target.closest('[data-zoom-reset]')) {
       return
     }
 
@@ -320,7 +339,10 @@
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    if (event.defaultPrevented || (event.target as Element).closest('input, textarea, select')) {
+    if (
+      event.defaultPrevented ||
+      (event.target instanceof Element && event.target.closest('input, textarea, select'))
+    ) {
       return
     }
 

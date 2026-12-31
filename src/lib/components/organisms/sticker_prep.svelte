@@ -46,7 +46,12 @@
   let isSaving = $state<boolean>(false)
   let drag: { handle: Handle | null; x: number; y: number; start: Crop } | null = null
 
-  type Settings = { source: HTMLCanvasElement; crop: Crop; isRemoving: boolean; strength: number }
+  interface Settings {
+    source: HTMLCanvasElement
+    crop: Crop
+    isRemoving: boolean
+    strength: number
+  }
   let frame = 0
 
   const file = $derived(files[index])
@@ -151,7 +156,10 @@
     try {
       const canvas = document.createElement('canvas')
       render(canvas, current)
-      const result = current.isRemoving ? trim(canvas) : canvas
+      let result = canvas
+      if (current.isRemoving) {
+        result = trim(canvas)
+      }
 
       const blob = await new Promise<Blob | null>((resolve) => result.toBlob(resolve, 'image/png'))
       if (blob) {
@@ -204,7 +212,9 @@
   function startDrag(event: PointerEvent, handle: Handle | null) {
     event.preventDefault()
     event.stopPropagation()
-    ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+    if (event.currentTarget instanceof HTMLElement) {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
     drag = { handle, x: event.clientX, y: event.clientY, start: crop }
   }
 
@@ -216,9 +226,11 @@
     const bounds = stage.getBoundingClientRect()
     const deltaX = (event.clientX - drag.x) / bounds.width
     const deltaY = (event.clientY - drag.y) / bounds.height
-    crop = drag.handle
-      ? resizeCrop(drag.start, drag.handle, deltaX, deltaY, Math.max(minimum.x, minimum.y))
-      : moveCrop(drag.start, deltaX, deltaY)
+    if (drag.handle) {
+      crop = resizeCrop(drag.start, drag.handle, deltaX, deltaY, Math.max(minimum.x, minimum.y))
+    } else {
+      crop = moveCrop(drag.start, deltaX, deltaY)
+    }
   }
 
   function endDrag() {
@@ -240,10 +252,15 @@
     event.preventDefault()
     event.stopPropagation()
     const [deltaX, deltaY] = direction
-    const corner = handle ?? (event.shiftKey ? 'se' : null)
-    crop = corner
-      ? resizeCrop(crop, corner, deltaX, deltaY, Math.max(minimum.x, minimum.y))
-      : moveCrop(crop, deltaX, deltaY)
+    let corner = handle
+    if (!corner && event.shiftKey) {
+      corner = 'se'
+    }
+    if (corner) {
+      crop = resizeCrop(crop, corner, deltaX, deltaY, Math.max(minimum.x, minimum.y))
+    } else {
+      crop = moveCrop(crop, deltaX, deltaY)
+    }
   }
 
   const handleLabels: Record<Handle, () => string> = {

@@ -52,7 +52,7 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     onclick={(event) => {
-      if ((event.target as Element).closest('button, .cursor-crosshair')) {
+      if (event.target instanceof Element && event.target.closest('button, .cursor-crosshair')) {
         return
       }
       editor.slot = null

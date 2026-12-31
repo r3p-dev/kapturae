@@ -27,7 +27,11 @@
 
   type Stage = 'rendering' | 'done' | 'failed' | 'empty'
   type Format = (typeof FORMATS)[number]
-  type Result = { output: Output; url: string; file: File }
+  interface Result {
+    output: Output
+    url: string
+    file: File
+  }
   interface Progress {
     done: number
     total: number
@@ -36,9 +40,11 @@
   const frame = frameFor(page.url.searchParams)
   const total = frame.slots.length
   const again = localizePath('/session/frame')
+
   function pad(value: number) {
     return String(value).padStart(2, '0')
   }
+
   const step = { n: pad(SESSION_STEPS.indexOf('done') + 1), total: pad(SESSION_STEPS.length) }
   const baseName = `kapturae-${frame.id}`
 
@@ -81,7 +87,10 @@
   }
 
   function keep(output: Output) {
-    const target: Format = output.kind === 'gif' ? 'gif' : 'photo'
+    let target: Format = 'photo'
+    if (output.kind === 'gif') {
+      target = 'gif'
+    }
     const isFramed = output.category === 'frame-filtered' || output.category === 'frame'
     if (!isFramed || results[target]) {
       return
@@ -101,7 +110,10 @@
     progress = { done: 0, total: outputCount({ photos, edit }) }
 
     try {
-      const artwork = edit.color ? await recolor(frame, edit.color) : frame.src
+      let artwork = frame.src
+      if (edit.color) {
+        artwork = await recolor(frame, edit.color)
+      }
       outputs = await buildOutputs(
         { frame, artwork, photos, bursts, edit },
         (done, count, output) => {
@@ -155,6 +167,7 @@
         entries[`${output.key}.${output.kind}`] = [new Uint8Array(buffer), { level: 0 }]
       }
 
+      /** fflate returns Uint8Array<ArrayBufferLike>, which is a valid BlobPart at runtime. */
       const url = objectUrl(new Blob([zipSync(entries) as BlobPart], { type: 'application/zip' }))
       save(url, `${baseName}.zip`)
       setTimeout(() => revoke(url), 10_000)
