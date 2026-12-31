@@ -77,7 +77,7 @@ export class Camera {
       return
     }
 
-    // TypeScript's DOM lib does not declare the experimental `torch` constraint.
+    /** TypeScript's DOM lib does not declare the experimental `torch` constraint. */
     await track
       .applyConstraints({ advanced: [{ torch: isOn } as MediaTrackConstraintSet] })
       .catch(() => {})

@@ -50,7 +50,7 @@ async function readMedia(id: string) {
   const range = sessionRange(id)
   const keys = await request(store('readonly').getAllKeys(range))
   const values = await request(store('readonly').getAll(range))
-  // Keys are always stored as [sessionId, mediaId] and values hold Media entries.
+  /** Keys are always stored as [sessionId, mediaId] and values hold Media entries. */
   return new Map(keys.map((key, index) => [(key as [string, string])[1], values[index] as Media]))
 }
 
@@ -63,6 +63,7 @@ function readSaved(): Saved | null {
   }
 }
 
+/** Holds a Web Lock for the lifetime of the tab so other tabs know this session is still open. */
 function claim(id: string) {
   if (!navigator.locks) {
     return Promise.resolve(true)
@@ -78,6 +79,7 @@ function claim(id: string) {
   })
 }
 
+/** Deletes stored media for any session that is neither active here nor locked by another tab. */
 async function sweepAbandoned() {
   if (!database || !navigator.locks) {
     return
@@ -89,7 +91,7 @@ async function sweepAbandoned() {
   const keys = await request(store('readonly').getAllKeys())
   const abandoned = new Set(
     keys
-      // Keys are always stored as [sessionId, mediaId].
+      /** Keys are always stored as [sessionId, mediaId]. */
       .map((key) => (key as [string, string])[0])
       .filter((id) => !kept.has(id) && !live.has(LOCK_PREFIX + id)),
   )
@@ -197,7 +199,7 @@ async function restore() {
   }
 
   if (saved) {
-    // Saved session payloads are written strictly from Shots snapshots.
+    /** Saved session payloads are written strictly from Shots snapshots. */
     const state = unpackMedia(saved.state, (id) => {
       const found = media.get(id)
       if (typeof found === 'string') {
@@ -214,6 +216,7 @@ async function restore() {
   watchShots(schedule)
 }
 
+/** Cleans up IndexedDB media left behind by closed tabs without loading session state. */
 export async function removeAbandonedSessions() {
   const existing = await indexedDB.databases?.().catch(() => [])
   if (!existing?.some((entry) => entry.name === DATABASE_NAME)) {
@@ -224,6 +227,7 @@ export async function removeAbandonedSessions() {
   await sweepAbandoned().catch(() => {})
 }
 
+/** Restores the current tab's session once and starts watching it for changes. */
 export function restoreSession() {
   restoring ??= restore()
   return restoring

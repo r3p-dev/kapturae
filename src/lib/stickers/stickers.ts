@@ -39,7 +39,7 @@ const SVG = {
 
 export type StickerId = keyof typeof SVG
 
-// Object.keys returns string[], but all keys come directly from SVG.
+/** Object.keys returns string[], but all keys come directly from SVG. */
 export const STICKER_IDS = Object.keys(SVG) as StickerId[]
 
 export function isStickerId(sticker: string): sticker is StickerId {

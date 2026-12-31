@@ -174,19 +174,13 @@ async function drawPhoto(
   }
 }
 
-async function drawItems(
-  context: CanvasRenderingContext2D,
-  edit: Edit,
-  width: number,
-  height: number,
-) {
-  const unit = width / 100
-
+/** Renders freehand brush strokes onto the canvas scaled to percentage units. */
+function drawStrokes(context: CanvasRenderingContext2D, strokes: Edit['strokes'], unit: number) {
   context.save()
   context.lineCap = 'round'
   context.lineJoin = 'round'
 
-  for (const stroke of edit.strokes) {
+  for (const stroke of strokes) {
     context.strokeStyle = stroke.color
     context.lineWidth = stroke.width * unit
     context.beginPath()
@@ -201,6 +195,16 @@ async function drawItems(
   }
 
   context.restore()
+}
+
+async function drawItems(
+  context: CanvasRenderingContext2D,
+  edit: Edit,
+  width: number,
+  height: number,
+) {
+  const unit = width / 100
+  drawStrokes(context, edit.strokes, unit)
 
   for (const item of edit.items) {
     const x = (item.x / 100) * width
@@ -316,7 +320,7 @@ async function encodeGif(
   }
 
   encoder.finish()
-  // gifenc returns a Uint8Array backed by an ArrayBuffer, compatible with BlobPart.
+  /** gifenc returns a Uint8Array backed by an ArrayBuffer, compatible with BlobPart. */
   return new Blob([encoder.bytesView() as BlobPart], { type: 'image/gif' })
 }
 
@@ -384,6 +388,7 @@ export function outputCount({ photos, edit }: Pick<OutputSpec, 'photos' | 'edit'
   return (photos.length * 2 + 3) * (hasFilters ? 2 : 1)
 }
 
+/** Renders every downloadable photo and GIF output for a completed session. */
 export async function buildOutputs(
   spec: OutputSpec,
   onProgress?: (done: number, total: number, output: Output) => void,

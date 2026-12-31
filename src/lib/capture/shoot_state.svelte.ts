@@ -109,10 +109,7 @@ export class ShootState {
     this.total = frame.slots.length
 
     const query = frameQuery(frame)
-    let redo = NaN
-    if (search.has('retake')) {
-      redo = Number(search.get('retake'))
-    }
+    const redo = Number(search.get('retake') ?? NaN)
     if (Number.isInteger(redo) && redo >= 0 && redo < this.total) {
       this.retake = redo
     } else {
@@ -216,21 +213,29 @@ export class ShootState {
     return new Promise<boolean>((resolve) => setTimeout(() => resolve(this.#isAlive), milliseconds))
   }
 
-  async #snap() {
-    const shot = this.target
-    if (this.video) {
-      this.burst.start(this.video, this.camera.isMirrored)
-    }
-
+  /** Counts down from the configured timer, returning false if the page unmounts early. */
+  async #countdown() {
     for (const remainingSeconds of Array.from(
       { length: this.timer },
       (_, index) => this.timer - index,
     )) {
       this.phase = remainingSeconds
       if (!(await this.#wait(TICK_MS))) {
-        this.burst.cancel()
         return false
       }
+    }
+    return true
+  }
+
+  async #snap() {
+    const shot = this.target
+    if (this.video) {
+      this.burst.start(this.video, this.camera.isMirrored)
+    }
+
+    if (!(await this.#countdown())) {
+      this.burst.cancel()
+      return false
     }
 
     if (this.camera.status !== 'live' || !this.video) {

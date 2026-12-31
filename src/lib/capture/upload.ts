@@ -25,6 +25,33 @@ export function isImageFile(file: File) {
   return TYPES.test(file.type) || EXTENSIONS.test(file.name)
 }
 
+/** Scales an image bitmap down to the upload limit and encodes it as a JPEG object URL. */
+async function encodePhoto(bitmap: ImageBitmap) {
+  const { width, height } = bitmap
+  const scale = Math.min(1, LONG_SIDE / Math.max(width, height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(width * scale)
+  canvas.height = Math.round(height * scale)
+
+  const context = canvas.getContext('2d')
+  if (!context) {
+    throw new UploadRejected('unreadable')
+  }
+
+  context.imageSmoothingQuality = 'high'
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, 'image/jpeg', JPEG_QUALITY),
+  )
+  if (!blob) {
+    throw new UploadRejected('unreadable')
+  }
+
+  return objectUrl(blob)
+}
+
+/** Validates an uploaded photo file, decodes it respecting EXIF orientation, and returns an object URL. */
 export async function importPhoto(file: File) {
   if (!isImageFile(file)) {
     throw new UploadRejected('format')
@@ -51,27 +78,7 @@ export async function importPhoto(file: File) {
       throw new UploadRejected('large')
     }
 
-    const scale = Math.min(1, LONG_SIDE / Math.max(width, height))
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.round(width * scale)
-    canvas.height = Math.round(height * scale)
-
-    const context = canvas.getContext('2d')
-    if (!context) {
-      throw new UploadRejected('unreadable')
-    }
-
-    context.imageSmoothingQuality = 'high'
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, 'image/jpeg', JPEG_QUALITY),
-    )
-    if (!blob) {
-      throw new UploadRejected('unreadable')
-    }
-
-    return objectUrl(blob)
+    return await encodePhoto(bitmap)
   } finally {
     bitmap.close()
   }

@@ -33,7 +33,7 @@ export function t<Key extends MessageKey>(
   key: Key,
   ...rest: Values<Placeholder<(typeof en)[Key]>>
 ): string {
-  // Callers are type-checked against Placeholder<(typeof en)[Key]>.
+  /** Callers are type-checked against Placeholder<(typeof en)[Key]>. */
   const values = rest[0] as Record<string, string | number> | undefined
   const template = MESSAGES[getLocale()][key]
   if (!values) {

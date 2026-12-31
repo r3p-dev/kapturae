@@ -278,7 +278,7 @@ export class EditState {
 
   addItem(next: Draft<Item>) {
     const id = Math.max(0, ...this.edit.items.map((entry) => entry.id)) + 1
-    // Preserves the discriminated union variant of `next` when attaching the new `id`.
+    /** Preserves the discriminated union variant of `next` when attaching the new `id`. */
     this.edit.items.push({ ...next, id } as Item)
     this.item = id
     this.commit()

@@ -51,10 +51,12 @@ export function photoFor(url: string | undefined) {
   return url ? shots.library.find((photo) => photo.url === url) : undefined
 }
 
+/** Returns the visible slot position for a shot index after any slot reordering. */
 export function slotOfShot(shot: number) {
   return shots.edit?.order.indexOf(shot) ?? shot
 }
 
+/** Finds the first empty shot ordered by its visible slot position rather than capture index. */
 export function firstEmptyShot(total: number) {
   return Array.from({ length: total }, (_, shot) => shot)
     .sort((first, second) => slotOfShot(first) - slotOfShot(second))
@@ -78,6 +80,7 @@ export function endSession() {
   shots.frame = null
 }
 
+/** Runs `onchange` whenever reactive fields on `shots` update. */
 export function watchShots(onchange: (state: Shots) => void) {
   return $effect.root(() => {
     $effect(() => {

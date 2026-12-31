@@ -13,6 +13,7 @@ export function inkFor(hex: string) {
   return inkOn(rgb(hex))
 }
 
+/** Recolors a frame's base and ink colors in place using an LRU object-URL cache. */
 export function recolor(frame: Frame, color: string) {
   const key = `${frame.id}|${color}`
   const hit = cache.get(key)

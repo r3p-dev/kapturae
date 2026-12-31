@@ -385,13 +385,18 @@ export class StageGestures {
       return
     }
 
+    const point = this.#point(event)
+    if (!point) {
+      return
+    }
+
+    const [x, y] = point
     this.#before = {
       slot: this.editor.slot,
       item: this.editor.item,
       move: this.editor.move ? { ...this.editor.move } : null,
     }
     this.#grab(event)
-    const [x, y] = this.#point(event)
     const { brush, edit } = this.editor
 
     if (brush.isEraser) {
@@ -413,7 +418,12 @@ export class StageGestures {
       return
     }
 
-    const [x, y] = this.#point(event)
+    const point = this.#point(event)
+    if (!point) {
+      return
+    }
+
+    const [x, y] = point
 
     if (this.#isErasing) {
       return this.#erase([x, y])
@@ -509,9 +519,9 @@ export class StageGestures {
       : null
   }
 
-  #point(event: PointerEvent) {
+  #point(event: PointerEvent): [number, number] | null {
     if (!this.stage) {
-      return [0, 0]
+      return null
     }
     const box = this.stage.getBoundingClientRect()
     let scale = this.percentPerPixel

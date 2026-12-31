@@ -90,16 +90,8 @@ function holes({ width, height, data }: PNG) {
   return found
 }
 
-function slots(png: PNG): FrameSlot[] {
-  const { width, height } = png
-  const total = width * height
-
-  const boxes = holes(png).filter(
-    (box) =>
-      box.area >= total * MIN_PIECE &&
-      !(box.x1 - box.x0 >= width * 0.9 && box.y1 - box.y0 >= height * 0.9),
-  )
-
+/** Merges bounding boxes that overlap enough to belong to the same photo slot. */
+function mergeBoxes(boxes: (Box & { area: number })[]) {
   let hasMerged = true
   while (hasMerged) {
     hasMerged = false
@@ -126,6 +118,19 @@ function slots(png: PNG): FrameSlot[] {
       break
     }
   }
+}
+
+function slots(png: PNG): FrameSlot[] {
+  const { width, height } = png
+  const total = width * height
+
+  const boxes = holes(png).filter(
+    (box) =>
+      box.area >= total * MIN_PIECE &&
+      !(box.x1 - box.x0 >= width * 0.9 && box.y1 - box.y0 >= height * 0.9),
+  )
+
+  mergeBoxes(boxes)
 
   function percent(value: number, of: number) {
     return Math.round((value / of) * 10000) / 100
@@ -192,6 +197,7 @@ function slug(text: string) {
     .replace(/^-|-$/g, '')
 }
 
+/** Scans `static/frames` and exposes detected photo slots and base colors as `virtual:frames`. */
 export function frames(): Plugin {
   const cache = new Map<string, { mtime: number; frame: Frame | undefined }>()
 

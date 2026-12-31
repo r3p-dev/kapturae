@@ -107,14 +107,11 @@ function borderPalette(pixels: Uint8ClampedArray, border: number[]) {
     buckets.set(key, bucket)
   }
 
-  return (
-    [...buckets.values()]
-      .filter((bucket) => bucket.count >= opaque * PALETTE_SHARE)
-      .sort((first, second) => second.count - first.count)
-      .slice(0, PALETTE_SIZE)
-      // Sum always has exactly three channels [red, green, blue] matching the Color tuple.
-      .map(({ count, sum }) => sum.map((channel) => channel / count) as Color)
-  )
+  return [...buckets.values()]
+    .filter((bucket) => bucket.count >= opaque * PALETTE_SHARE)
+    .sort((first, second) => second.count - first.count)
+    .slice(0, PALETTE_SIZE)
+    .map(({ count, sum }): Color => [sum[0] / count, sum[1] / count, sum[2] / count])
 }
 
 function distanceTo(palette: Color[], pixels: Uint8ClampedArray, offset: number) {
@@ -135,6 +132,7 @@ export function strengthToThreshold(strength: number) {
   return 10 + (clamp(strength, STRENGTH.min, STRENGTH.max) / STRENGTH.max) * 110
 }
 
+/** Removes background pixels connected to the image border and feathers the resulting edge. */
 export function removeBackground(
   pixels: Uint8ClampedArray,
   width: number,

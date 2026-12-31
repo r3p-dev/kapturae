@@ -132,7 +132,9 @@ export const FILTERS = {
 
 export type FilterId = keyof typeof FILTERS
 
-// Object.keys returns string[], but all keys come directly from FILTERS.
+const PRESETS: Record<FilterId, Preset> = FILTERS
+
+/** Object.keys returns string[], but all keys come directly from FILTERS. */
 export const FILTER_IDS = Object.keys(FILTERS) as FilterId[]
 
 export const FRAME_COLORS = {
@@ -193,10 +195,10 @@ export function isFiltered(slot: SlotEdit) {
   )
 }
 
+/** Builds the CSS filter string for a preset and optional per-slot adjustments. */
 export function filterCss(filter: FilterId, intensity: number, slot?: SlotEdit) {
   const strength = intensity / 100
-  // Every entry in FILTERS satisfies Preset via `satisfies Record<string, Preset>`.
-  const preset = (FILTERS[filter] as Preset).steps.map(
+  const preset = PRESETS[filter].steps.map(
     ([cssFunction, full, none, unit = '']) =>
       `${cssFunction}(${none + (full - none) * strength}${unit})`,
   )
@@ -212,9 +214,9 @@ export function filterCss(filter: FilterId, intensity: number, slot?: SlotEdit) 
   return [...preset, ...own].join(' ') || 'none'
 }
 
+/** Returns the color overlay tint and opacity for a filter preset, if it defines one. */
 export function filterTint(filter: FilterId, intensity: number) {
-  // Every entry in FILTERS satisfies Preset via `satisfies Record<string, Preset>`.
-  const tint = (FILTERS[filter] as Preset).tint
+  const tint = PRESETS[filter].tint
   return tint && intensity ? { color: tint[0], opacity: tint[1] * (intensity / 100) } : null
 }
 
