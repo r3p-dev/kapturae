@@ -112,6 +112,34 @@ function overlay(
   context.restore()
 }
 
+/** Applies filter tint, warmth, and grain overlays onto the drawn photo box. */
+async function drawPhotoOverlays(context: CanvasRenderingContext2D, box: Box, slot: SlotEdit) {
+  const tint = filterTint(slot.filter, slot.intensity)
+  if (tint) {
+    overlay(context, box, 'soft-light', tint.opacity, tint.color)
+  }
+
+  if (slot.warmth) {
+    overlay(
+      context,
+      box,
+      'soft-light',
+      Math.abs(slot.warmth) / 200,
+      slot.warmth > 0 ? '#ff8a1f' : '#2f7bff',
+    )
+  }
+
+  if (slot.grain) {
+    const grain = await loadImage(GRAIN)
+    const pattern = context.createPattern(grain, 'repeat')
+
+    if (pattern) {
+      pattern.setTransform(new DOMMatrix().scale(context.canvas.width / GRAIN_TILE))
+      overlay(context, box, 'overlay', (slot.grain / 100) * 0.6, pattern)
+    }
+  }
+}
+
 async function drawPhoto(
   context: CanvasRenderingContext2D,
   src: string,
@@ -148,30 +176,7 @@ async function drawPhoto(
     return
   }
 
-  const tint = filterTint(slot.filter, slot.intensity)
-  if (tint) {
-    overlay(context, box, 'soft-light', tint.opacity, tint.color)
-  }
-
-  if (slot.warmth) {
-    overlay(
-      context,
-      box,
-      'soft-light',
-      Math.abs(slot.warmth) / 200,
-      slot.warmth > 0 ? '#ff8a1f' : '#2f7bff',
-    )
-  }
-
-  if (slot.grain) {
-    const grain = await loadImage(GRAIN)
-    const pattern = context.createPattern(grain, 'repeat')
-
-    if (pattern) {
-      pattern.setTransform(new DOMMatrix().scale(context.canvas.width / GRAIN_TILE))
-      overlay(context, box, 'overlay', (slot.grain / 100) * 0.6, pattern)
-    }
-  }
+  await drawPhotoOverlays(context, box, slot)
 }
 
 /** Renders freehand brush strokes onto the canvas scaled to percentage units. */
@@ -388,13 +393,115 @@ export function outputCount({ photos, edit }: Pick<OutputSpec, 'photos' | 'edit'
   return (photos.length * 2 + 3) * (hasFilters ? 2 : 1)
 }
 
+async function addSheetOutputs(
+  spec: OutputSpec,
+  hasFilters: boolean,
+  add: (output: Output) => void,
+) {
+  if (hasFilters) {
+    add({
+      key: 'frame-filtered',
+      kind: 'png',
+      category: 'frame-filtered',
+      blob: await sheet(spec, { shouldFilter: true }),
+    })
+  }
+  add({
+    key: 'frame',
+    kind: 'png',
+    category: 'frame',
+    blob: await sheet(spec, { shouldFilter: false }),
+  })
+
+  if (hasFilters) {
+    add({
+      key: 'frame-filtered-gif',
+      kind: 'gif',
+      category: 'frame-filtered',
+      blob: await sheetGif(spec, { shouldFilter: true }),
+    })
+  }
+  add({
+    key: 'frame-gif',
+    kind: 'gif',
+    category: 'frame',
+    blob: await sheetGif(spec, { shouldFilter: false }),
+  })
+}
+
+async function addSlideshowOutputs(
+  spec: OutputSpec,
+  hasFilters: boolean,
+  add: (output: Output) => void,
+) {
+  const { photos, edit } = spec
+  if (hasFilters) {
+    add({
+      key: 'filtered-slideshow',
+      kind: 'gif',
+      category: 'filtered',
+      blob: await slideshow(photos, edit.slots),
+    })
+  }
+  add({
+    key: 'plain-slideshow',
+    kind: 'gif',
+    category: 'plain',
+    blob: await slideshow(
+      photos,
+      photos.map(() => null),
+    ),
+  })
+}
+
+async function addPhotoOutputs(
+  spec: OutputSpec,
+  hasFilters: boolean,
+  add: (output: Output) => void,
+) {
+  const { photos, bursts, edit } = spec
+  for (const [position, src] of photos.entries()) {
+    const index = position + 1
+    const reel = footage(bursts[position], src)
+    const original = blobEntry(src)?.blob ?? (await still(src, null))
+
+    add({ key: `plain-${index}`, kind: 'jpg', category: 'plain', index, blob: original })
+    add({
+      key: `plain-${index}-gif`,
+      kind: 'gif',
+      category: 'plain',
+      index,
+      blob: await slotGif(reel, null),
+    })
+
+    if (!hasFilters) {
+      continue
+    }
+
+    const slot = edit.slots[position]
+    add({
+      key: `filtered-${index}`,
+      kind: 'jpg',
+      category: 'filtered',
+      index,
+      blob: await still(src, slot),
+    })
+    add({
+      key: `filtered-${index}-gif`,
+      kind: 'gif',
+      category: 'filtered',
+      index,
+      blob: await slotGif(reel, slot),
+    })
+  }
+}
+
 /** Renders every downloadable photo and GIF output for a completed session. */
 export async function buildOutputs(
   spec: OutputSpec,
   onProgress?: (done: number, total: number, output: Output) => void,
 ) {
-  const { photos, bursts, edit } = spec
-  const hasFilters = edit.slots.some(isFiltered)
+  const hasFilters = spec.edit.slots.some(isFiltered)
   const total = outputCount(spec)
   const outputs: Output[] = []
 
@@ -406,88 +513,9 @@ export async function buildOutputs(
   await document.fonts?.ready
 
   try {
-    if (hasFilters) {
-      add({
-        key: 'frame-filtered',
-        kind: 'png',
-        category: 'frame-filtered',
-        blob: await sheet(spec, { shouldFilter: true }),
-      })
-    }
-    add({
-      key: 'frame',
-      kind: 'png',
-      category: 'frame',
-      blob: await sheet(spec, { shouldFilter: false }),
-    })
-
-    if (hasFilters) {
-      add({
-        key: 'frame-filtered-gif',
-        kind: 'gif',
-        category: 'frame-filtered',
-        blob: await sheetGif(spec, { shouldFilter: true }),
-      })
-    }
-    add({
-      key: 'frame-gif',
-      kind: 'gif',
-      category: 'frame',
-      blob: await sheetGif(spec, { shouldFilter: false }),
-    })
-
-    if (hasFilters) {
-      add({
-        key: 'filtered-slideshow',
-        kind: 'gif',
-        category: 'filtered',
-        blob: await slideshow(photos, edit.slots),
-      })
-    }
-    add({
-      key: 'plain-slideshow',
-      kind: 'gif',
-      category: 'plain',
-      blob: await slideshow(
-        photos,
-        photos.map(() => null),
-      ),
-    })
-
-    for (const [position, src] of photos.entries()) {
-      const index = position + 1
-      const reel = footage(bursts[position], src)
-      const original = blobEntry(src)?.blob ?? (await still(src, null))
-
-      add({ key: `plain-${index}`, kind: 'jpg', category: 'plain', index, blob: original })
-      add({
-        key: `plain-${index}-gif`,
-        kind: 'gif',
-        category: 'plain',
-        index,
-        blob: await slotGif(reel, null),
-      })
-
-      if (!hasFilters) {
-        continue
-      }
-
-      const slot = edit.slots[position]
-      add({
-        key: `filtered-${index}`,
-        kind: 'jpg',
-        category: 'filtered',
-        index,
-        blob: await still(src, slot),
-      })
-      add({
-        key: `filtered-${index}-gif`,
-        kind: 'gif',
-        category: 'filtered',
-        index,
-        blob: await slotGif(reel, slot),
-      })
-    }
+    await addSheetOutputs(spec, hasFilters, add)
+    await addSlideshowOutputs(spec, hasFilters, add)
+    await addPhotoOutputs(spec, hasFilters, add)
   } finally {
     images.clear()
   }

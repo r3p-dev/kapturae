@@ -45,14 +45,15 @@
   const pointers = new SvelteMap<number, TrackedPointer>()
   let pinch: { distance: number; midpoint: Point } | null = null
   let panSession: PanSession | null = null
-  let suppressClick = false
+  let isClickSuppressed = false
   let isCancellingChild = false
 
-  const transform = $derived(
-    zoom.scale === FRAME_ZOOM.min && zoom.x === 0 && zoom.y === 0
-      ? undefined
-      : `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`,
-  )
+  const transform = $derived.by(() => {
+    if (zoom.scale === FRAME_ZOOM.min && zoom.x === 0 && zoom.y === 0) {
+      return undefined
+    }
+    return `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`
+  })
 
   $effect(() => {
     isZoomed = zoom.scale > FRAME_ZOOM.min
@@ -81,7 +82,7 @@
   export function reset() {
     zoom = { scale: FRAME_ZOOM.min, x: 0, y: 0 }
     clearPointers()
-    suppressClick = false
+    isClickSuppressed = false
   }
 
   $effect(() => {
@@ -166,6 +167,39 @@
     }
   })
 
+  function startPinch(event: PointerEvent) {
+    for (const [id, entry] of pointers) {
+      cancelChild(entry.target, id)
+      try {
+        viewport?.setPointerCapture(id)
+      } catch {}
+    }
+
+    pinch = { distance: spread(), midpoint: midpoint() }
+    panSession = null
+    isDragging = true
+    isClickSuppressed = true
+    event.stopPropagation()
+  }
+
+  function startPan(event: PointerEvent, target: Element) {
+    const isMiddleButton = event.pointerType === 'mouse' && event.button === 1
+    const isChildDrag = !isMiddleButton && Boolean(target.closest('[data-stage-drag]'))
+    let slop = MOUSE_SLOP
+    if (event.pointerType === 'touch') {
+      slop = TOUCH_SLOP
+    }
+    panSession = {
+      id: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      slop,
+      target,
+      isPanning: false,
+      isChildDrag,
+    }
+  }
+
   function onPointerDownCapture(event: PointerEvent) {
     if (!(event.target instanceof Element)) {
       return
@@ -186,36 +220,15 @@
       clearPointers()
     }
 
-    suppressClick = false
+    isClickSuppressed = false
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, target })
 
     if (pointers.size >= 2) {
-      for (const [id, entry] of pointers) {
-        cancelChild(entry.target, id)
-        try {
-          viewport?.setPointerCapture(id)
-        } catch {}
-      }
-
-      pinch = { distance: spread(), midpoint: midpoint() }
-      panSession = null
-      isDragging = true
-      suppressClick = true
-      event.stopPropagation()
+      startPinch(event)
       return
     }
 
-    const isMiddleButton = event.pointerType === 'mouse' && event.button === 1
-    const isChildDrag = !isMiddleButton && Boolean(target.closest('[data-stage-drag]'))
-    panSession = {
-      id: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      slop: event.pointerType === 'touch' ? TOUCH_SLOP : MOUSE_SLOP,
-      target,
-      isPanning: false,
-      isChildDrag,
-    }
+    startPan(event, target)
   }
 
   function applyPinch(event: PointerEvent) {
@@ -237,7 +250,7 @@
 
     zoom = { scale: zoomedState.scale, x: panned.x, y: panned.y }
     pinch = { distance: nextDistance, midpoint: nextMidpoint }
-    suppressClick = true
+    isClickSuppressed = true
     event.stopPropagation()
   }
 
@@ -257,7 +270,7 @@
       cancelChild(panSession.target, event.pointerId)
       panSession.isPanning = true
       isDragging = true
-      suppressClick = true
+      isClickSuppressed = true
       try {
         viewport?.setPointerCapture(event.pointerId)
       } catch {}
@@ -314,11 +327,11 @@
   }
 
   function onClickCapture(event: MouseEvent) {
-    if (!suppressClick) {
+    if (!isClickSuppressed) {
       return
     }
 
-    suppressClick = false
+    isClickSuppressed = false
     event.stopPropagation()
     event.preventDefault()
   }

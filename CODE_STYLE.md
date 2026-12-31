@@ -26,21 +26,19 @@ When you add a file, first open one of the same kind and follow it.
 
 - A function does one job. Look for a split when it passes 40 lines.
 - Named functions use `function`. Arrow functions are for callbacks.
-- Use methods, not getters or setters. A getter is fine only where Svelte needs
-  one to keep a value reactive.
+- Use methods, not getters or setters.
 - Private members start with `#`.
 - Do not pass a bare `true` or `false`. Pass an object with a name.
 - Always use braces. Return early.
 - Use `const` unless the value changes, and `for...of` for loops.
 - Do not nest ternaries, and do not assign a ternary to a variable. Use `if`. A
-  small ternary in markup or in `$derived` is fine.
+  small ternary in markup is fine.
 - Store the result of `await` before you read from it.
 
 ## Types and errors
 
 - Do not use `any`. Use a real type, or `unknown` with a check.
 - Avoid `as` and `!`. Where one is needed, a comment says why it is safe.
-  `as const` is fine.
 - Use an `interface` for the shape of an object.
 - Throw only errors. Catch only what you can handle.
 
@@ -60,12 +58,14 @@ When you add a file, first open one of the same kind and follow it.
 - A component has an `interface Props` above its `$props()`.
 - `$state` always has a type: `$state<number>(0)`, `$state<string | null>(null)`.
 - Colors come from the theme variables in `src/routes/layout.css`.
+- All date formats are in `src/lib/date.ts`.
 
 ## Texts
 
 - Every text is in `src/lib/messages` or `src/lib/legal`, in both languages.
 - Do not use arrows, check marks, stars, emoji, or long dashes in texts. Use an
   icon or plain words.
+- A short dash is only for ranges.
 - Change `LEGAL_UPDATED` when a legal text changes.
 
 ## Tests
@@ -73,3 +73,4 @@ When you add a file, first open one of the same kind and follow it.
 - Name a test file after the feature.
 - Add a browser test only for something a unit test cannot check.
 - Never weaken a test to make it pass.
+- Test the normal case and the important refusals.

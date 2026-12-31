@@ -74,25 +74,48 @@ export class EditState {
   edit = $derived.by(() => this.history.value)
   shown = $derived.by(() => ({ ...this.frame, src: this.src }))
   photos = $derived(this.edit.order.map((shot) => shots.photos[shot]))
-  current = $derived(this.slot === null ? undefined : this.edit.slots[this.slot])
-  look = $derived(
-    this.current ??
-      (this.edit.slots.every(
-        (slotEdit) =>
-          slotEdit.filter === this.edit.slots[0].filter &&
-          slotEdit.intensity === this.edit.slots[0].intensity,
-      )
-        ? this.edit.slots[0]
-        : undefined),
-  )
+  current = $derived.by(() => {
+    if (this.slot === null) {
+      return undefined
+    }
+    return this.edit.slots[this.slot]
+  })
+  look = $derived.by(() => {
+    if (this.current) {
+      return this.current
+    }
+    const first = this.edit.slots[0]
+    const allMatch = this.edit.slots.every(
+      (slotEdit) => slotEdit.filter === first.filter && slotEdit.intensity === first.intensity,
+    )
+    if (allMatch) {
+      return first
+    }
+    return undefined
+  })
   hasPhoto = $derived(this.slot !== null && Boolean(this.photos[this.slot]))
   preview = $derived((this.slot !== null && this.photos[this.slot]) || this.photos.find(Boolean))
   isMissingPhotos = $derived(this.photos.some((photo) => !photo))
-  slotPhoto = $derived(this.slot === null ? undefined : photoFor(this.photos[this.slot]))
+  slotPhoto = $derived.by(() => {
+    if (this.slot === null) {
+      return undefined
+    }
+    return photoFor(this.photos[this.slot])
+  })
   isReplacingSlot = $derived(this.slot !== null && this.replace !== null && !this.tool)
   selected = $derived(this.edit.items.find((entry) => entry.id === this.item))
-  text = $derived(this.selected?.kind === 'text' ? this.selected : undefined)
-  sticker = $derived(this.selected?.kind === 'sticker' ? this.selected : undefined)
+  text = $derived.by(() => {
+    if (this.selected?.kind === 'text') {
+      return this.selected
+    }
+    return undefined
+  })
+  sticker = $derived.by(() => {
+    if (this.selected?.kind === 'sticker') {
+      return this.selected
+    }
+    return undefined
+  })
 
   hint = $derived.by(() => {
     if (this.move) {

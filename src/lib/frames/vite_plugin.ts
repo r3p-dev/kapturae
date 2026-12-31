@@ -197,63 +197,73 @@ function slug(text: string) {
     .replace(/^-|-$/g, '')
 }
 
+interface CachedFrame {
+  mtime: number
+  frame: Frame | undefined
+}
+
+function readFrame(
+  cache: Map<string, CachedFrame>,
+  size: PrintSize,
+  file: string,
+  warn: (message: string) => void,
+) {
+  const path = join(FRAMES_DIRECTORY, size, file)
+  const { mtimeMs } = statSync(path)
+  const hit = cache.get(path)
+
+  if (hit?.mtime === mtimeMs) {
+    return hit.frame
+  }
+
+  let frame: Frame | undefined
+  try {
+    const png = PNG.sync.read(readFileSync(path))
+    const found = slots(png)
+
+    if (found.length) {
+      frame = {
+        id: `${size}-${slug(file.replace(/\.png$/i, ''))}`,
+        name: titleCase(file),
+        size,
+        src: `/frames/${size}/${encodeURIComponent(file)}`,
+        ...baseColor(png),
+        slots: found,
+      }
+    } else {
+      warn(`${size}/${file}: no transparent photo slots found, skipping`)
+    }
+  } catch (error) {
+    let reason = String(error)
+    if (error instanceof Error) {
+      reason = error.message
+    }
+    warn(`${size}/${file}: couldn't read PNG (${reason}), skipping`)
+  }
+
+  cache.set(path, { mtime: mtimeMs, frame })
+  return frame
+}
+
+function scanFrames(cache: Map<string, CachedFrame>, warn: (message: string) => void) {
+  const folders = new Set(readdirSync(FRAMES_DIRECTORY))
+  for (const folder of folders) {
+    if (!isOneOf(PRINT_SIZES, folder)) {
+      warn(`frames/${folder}: not a print size, skipping`)
+    }
+  }
+
+  return PRINT_SIZES.filter((size) => folders.has(size)).flatMap((size) =>
+    readdirSync(join(FRAMES_DIRECTORY, size))
+      .filter((file) => /\.png$/i.test(file))
+      .sort()
+      .flatMap((file) => readFrame(cache, size, file, warn) ?? []),
+  )
+}
+
 /** Scans `static/frames` and exposes detected photo slots and base colors as `virtual:frames`. */
 export function frames(): Plugin {
-  const cache = new Map<string, { mtime: number; frame: Frame | undefined }>()
-
-  function read(size: PrintSize, file: string, warn: (message: string) => void) {
-    const path = join(FRAMES_DIRECTORY, size, file)
-    const { mtimeMs } = statSync(path)
-    const hit = cache.get(path)
-
-    if (hit?.mtime === mtimeMs) {
-      return hit.frame
-    }
-
-    let frame: Frame | undefined
-    try {
-      const png = PNG.sync.read(readFileSync(path))
-      const found = slots(png)
-
-      if (found.length) {
-        frame = {
-          id: `${size}-${slug(file.replace(/\.png$/i, ''))}`,
-          name: titleCase(file),
-          size,
-          src: `/frames/${size}/${encodeURIComponent(file)}`,
-          ...baseColor(png),
-          slots: found,
-        }
-      } else {
-        warn(`${size}/${file}: no transparent photo slots found, skipping`)
-      }
-    } catch (error) {
-      let reason = String(error)
-      if (error instanceof Error) {
-        reason = error.message
-      }
-      warn(`${size}/${file}: couldn't read PNG (${reason}), skipping`)
-    }
-
-    cache.set(path, { mtime: mtimeMs, frame })
-    return frame
-  }
-
-  function scan(warn: (message: string) => void) {
-    const folders = new Set(readdirSync(FRAMES_DIRECTORY))
-    for (const folder of folders) {
-      if (!isOneOf(PRINT_SIZES, folder)) {
-        warn(`frames/${folder}: not a print size, skipping`)
-      }
-    }
-
-    return PRINT_SIZES.filter((size) => folders.has(size)).flatMap((size) =>
-      readdirSync(join(FRAMES_DIRECTORY, size))
-        .filter((file) => /\.png$/i.test(file))
-        .sort()
-        .flatMap((file) => read(size, file, warn) ?? []),
-    )
-  }
+  const cache = new Map<string, CachedFrame>()
 
   return {
     name: 'kapturae-frames',
@@ -266,7 +276,7 @@ export function frames(): Plugin {
       if (id !== RESOLVED) {
         return
       }
-      return `export default ${JSON.stringify(scan((message) => this.warn(message)))}`
+      return `export default ${JSON.stringify(scanFrames(cache, (message) => this.warn(message)))}`
     },
 
     configureServer(server) {

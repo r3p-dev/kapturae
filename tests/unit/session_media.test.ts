@@ -38,6 +38,7 @@ function lookup(text: string) {
 describe('packMedia', () => {
   test('replaces media with references and collects each once', () => {
     const { packed, found } = packMedia(session(), lookup)
+    /** `packMedia` preserves the `Shots` object shape, replacing media strings with refs. */
     const state = packed as Shots
 
     expect(state.photos).toEqual([`${REFERENCE}photo`, ''])
@@ -50,6 +51,7 @@ describe('packMedia', () => {
 describe('unpackMedia', () => {
   test('round trips to new urls', () => {
     const { packed } = packMedia(session(), lookup)
+    /** `unpackMedia` preserves the `Shots` object shape after substituting media refs. */
     const state = unpackMedia(packed, (id) => `blob:new-${id}`) as Shots
 
     expect(state.photos).toEqual(['blob:new-photo', ''])
@@ -59,6 +61,7 @@ describe('unpackMedia', () => {
 
   test('drops media that did not survive', () => {
     const { packed } = packMedia(session(), lookup)
+    /** `unpackMedia` preserves the `Shots` object shape after substituting media refs. */
     const state = dropMissing(
       unpackMedia(packed, (id) => (id === 'photo' ? 'blob:new-photo' : undefined)) as Shots,
     )

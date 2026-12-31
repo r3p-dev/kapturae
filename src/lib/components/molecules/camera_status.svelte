@@ -27,7 +27,12 @@
     },
   }
 
-  const problem = $derived(status === 'idle' || status === 'pending' ? null : problems[status])
+  const problem = $derived.by(() => {
+    if (status === 'idle' || status === 'pending') {
+      return null
+    }
+    return problems[status]
+  })
 </script>
 
 <div

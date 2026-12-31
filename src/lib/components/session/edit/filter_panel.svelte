@@ -30,11 +30,12 @@
   }
 
   const look = $derived(editor.look)
-  const filterTitle = $derived(
-    editor.slot === null
-      ? t('session_edit_filter_title')
-      : t('session_edit_filter_title_slot', { n: editor.slot + 1 }),
-  )
+  const filterTitle = $derived.by(() => {
+    if (editor.slot === null) {
+      return t('session_edit_filter_title')
+    }
+    return t('session_edit_filter_title_slot', { n: editor.slot + 1 })
+  })
   const intensity = $derived(look?.intensity ?? 100)
 </script>
 

@@ -44,7 +44,12 @@ export class StageGestures {
   ghost = $state<{ x: number; y: number } | null>(null)
   aspects = new SvelteMap<string, number>()
 
-  percentPerPixel = $derived(this.width ? 100 / this.width : 0)
+  percentPerPixel = $derived.by(() => {
+    if (this.width) {
+      return 100 / this.width
+    }
+    return 0
+  })
 
   #pointers = new SvelteMap<number, PointerEntry>()
   #before: Snapshot | null = null

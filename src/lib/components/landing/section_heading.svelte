@@ -19,7 +19,12 @@
 
   let { frame, label, title, accent, description, titleClass, class: className }: Props = $props()
 
-  const lines = $derived(Array.isArray(title) ? title : [title])
+  const lines = $derived.by(() => {
+    if (Array.isArray(title)) {
+      return title
+    }
+    return [title]
+  })
 
   const longestWord = $derived(
     Math.max(

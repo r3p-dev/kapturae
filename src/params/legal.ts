@@ -1,5 +1,6 @@
 import { LEGAL_DOCUMENTS, type LegalDocument } from '$lib/legal/documents'
+import { isOneOf } from '$lib/utils'
 
 export function match(param: string): param is LegalDocument {
-  return (LEGAL_DOCUMENTS as readonly string[]).includes(param)
+  return isOneOf(LEGAL_DOCUMENTS, param)
 }

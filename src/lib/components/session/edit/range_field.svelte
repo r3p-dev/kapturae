@@ -1,13 +1,20 @@
 <script lang="ts">
   import { Slider } from '$lib/components/ui/slider'
 
+  interface RangeOptions {
+    min: number
+    max: number
+    step?: number
+    disabled?: boolean
+  }
+
   interface Props {
     label: string
     display: string
     value: number
     set: (next: number) => void
     oncommit: () => void
-    options: { min: number; max: number; step?: number; disabled?: boolean }
+    options: RangeOptions
   }
 
   let { label, display, value, set, oncommit, options }: Props = $props()

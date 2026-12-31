@@ -51,7 +51,7 @@
 
   let tool = $state<(typeof tools)[number]['value']>('adjust')
   let filter = $state<(typeof filters)[number]['value']>('mono')
-  let adjustments = $state<PreviewAdjustment[]>([
+  const adjustments = $state<PreviewAdjustment[]>([
     { label: () => t('landing_editor_brightness'), value: 12, min: -100 },
     { label: () => t('landing_editor_contrast'), value: 30, min: -100 },
     { label: () => t('landing_editor_saturation'), value: -100, min: -100 },
@@ -63,12 +63,12 @@
     `brightness(${1 + adjustments[0].value / 200}) contrast(${1 + adjustments[1].value / 200})`,
   )
 
-  function formatSigned(value: number, signed: boolean) {
+  function formatSigned(value: number, isSigned: boolean) {
     if (value < 0) {
       return `-${Math.abs(value)}`
     }
 
-    return signed && value > 0 ? `+${value}` : String(value)
+    return isSigned && value > 0 ? `+${value}` : String(value)
   }
 </script>
 

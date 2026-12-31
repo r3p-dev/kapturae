@@ -1,7 +1,15 @@
 import type { LegalDocument } from './documents.ts'
 
-export type LegalSection = { title: string; body: string; href?: string }
-export type LegalPage = { title: string; summary: string; sections: LegalSection[] }
+export interface LegalSection {
+  title: string
+  body: string
+  href?: string
+}
+export interface LegalPage {
+  title: string
+  summary: string
+  sections: LegalSection[]
+}
 
 export const enLegal: Record<LegalDocument, LegalPage> = {
   privacy: {

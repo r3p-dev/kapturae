@@ -45,7 +45,10 @@ export class Camera {
       const devices = await navigator.mediaDevices.enumerateDevices()
       this.canFlip = devices.filter((device) => device.kind === 'videoinput').length > 1
     } catch (error) {
-      const name = error instanceof DOMException ? error.name : ''
+      let name = ''
+      if (error instanceof DOMException) {
+        name = error.name
+      }
       if (name === 'NotAllowedError' || name === 'SecurityError') {
         this.status = 'denied'
       } else if (name === 'NotFoundError' || name === 'OverconstrainedError') {
@@ -66,7 +69,11 @@ export class Camera {
   }
 
   flip() {
-    this.facing = this.facing === 'user' ? 'environment' : 'user'
+    if (this.facing === 'user') {
+      this.facing = 'environment'
+    } else {
+      this.facing = 'user'
+    }
     this.isMirrored = this.facing === 'user'
     return this.start()
   }

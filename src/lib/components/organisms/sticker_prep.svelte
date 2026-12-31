@@ -44,7 +44,14 @@
   let strength = $state<number>(STRENGTH.initial)
   let isLoading = $state<boolean>(true)
   let isSaving = $state<boolean>(false)
-  let drag: { handle: Handle | null; x: number; y: number; start: Crop } | null = null
+  interface DragState {
+    handle: Handle | null
+    x: number
+    y: number
+    start: Crop
+  }
+
+  let drag: DragState | null = null
 
   interface Settings {
     source: HTMLCanvasElement
@@ -55,9 +62,12 @@
   let frame = 0
 
   const file = $derived(files[index])
-  const size = $derived(
-    source ? { width: source.width, height: source.height } : { width: 1, height: 1 },
-  )
+  const size = $derived.by(() => {
+    if (source) {
+      return { width: source.width, height: source.height }
+    }
+    return { width: 1, height: 1 }
+  })
   const minimum = $derived({ x: MIN_CROP_PIXELS / size.width, y: MIN_CROP_PIXELS / size.height })
 
   async function load(next: File) {

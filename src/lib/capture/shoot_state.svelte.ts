@@ -58,10 +58,18 @@ export class ShootState {
 
   taken = $derived(shots.photos.filter(Boolean).length)
   target = $derived.by(() => this.retake ?? firstEmptyShot(this.total) ?? this.total)
-  targetSlot = $derived.by(() => (this.target < this.total ? slotOfShot(this.target) : this.total))
-  isComplete = $derived.by(() =>
-    this.retake === null ? this.taken >= this.total : this.hasRetaken,
-  )
+  targetSlot = $derived.by(() => {
+    if (this.target < this.total) {
+      return slotOfShot(this.target)
+    }
+    return this.total
+  })
+  isComplete = $derived.by(() => {
+    if (this.retake === null) {
+      return this.taken >= this.total
+    }
+    return this.hasRetaken
+  })
   remaining = $derived.by(() => {
     if (this.isComplete) {
       return 0
@@ -155,7 +163,8 @@ export class ShootState {
       return
     }
 
-    if (!(await this.#snap()) || !this.isComplete) {
+    const didSnap = await this.#snap()
+    if (!didSnap || !this.isComplete) {
       this.phase = null
       return
     }
@@ -220,29 +229,16 @@ export class ShootState {
       (_, index) => this.timer - index,
     )) {
       this.phase = remainingSeconds
-      if (!(await this.#wait(TICK_MS))) {
+      const isStillAlive = await this.#wait(TICK_MS)
+      if (!isStillAlive) {
         return false
       }
     }
     return true
   }
 
-  async #snap() {
-    const shot = this.target
-    if (this.video) {
-      this.burst.start(this.video, this.camera.isMirrored)
-    }
-
-    if (!(await this.#countdown())) {
-      this.burst.cancel()
-      return false
-    }
-
-    if (this.camera.status !== 'live' || !this.video) {
-      this.burst.cancel()
-      return false
-    }
-
+  /** Turns on flash/torch if enabled and plays the shutter sound. */
+  async #triggerFeedback() {
     if (this.isFlashOn) {
       if (this.camera.canTorch) {
         await this.camera.torch({ isOn: true })
@@ -257,11 +253,14 @@ export class ShootState {
       this.#sound.currentTime = 0
       this.#sound.play().catch(() => {})
     }
+  }
 
+  /** Captures the burst frames and still photo, storing them if still mounted. */
+  async #captureShot(shot: number, video: HTMLVideoElement) {
     try {
       this.burst.grab()
       const frames = this.burst.stop()
-      const url = await this.camera.capture(this.video)
+      const url = await this.camera.capture(video)
       if (!this.#isAlive) {
         revoke(url)
       } else {
@@ -270,6 +269,27 @@ export class ShootState {
     } catch {
       this.burst.cancel()
     }
+  }
+
+  async #snap() {
+    const shot = this.target
+    if (this.video) {
+      this.burst.start(this.video, this.camera.isMirrored)
+    }
+
+    const didCountdown = await this.#countdown()
+    if (!didCountdown) {
+      this.burst.cancel()
+      return false
+    }
+
+    if (this.camera.status !== 'live' || !this.video) {
+      this.burst.cancel()
+      return false
+    }
+
+    await this.#triggerFeedback()
+    await this.#captureShot(shot, this.video)
 
     if (this.isFlashOn) {
       this.isLit = false

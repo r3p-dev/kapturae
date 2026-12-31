@@ -46,7 +46,8 @@
 
     for (const remaining of Array.from({ length: timer }, (_, index) => timer - index)) {
       phase = remaining
-      if (!(await wait(TICK_MS))) {
+      const isStillAlive = await wait(TICK_MS)
+      if (!isStillAlive) {
         return burst.cancel()
       }
     }
@@ -77,7 +78,8 @@
       burst.cancel()
     }
 
-    if (await wait(FLASH_MS)) {
+    const isStillAlive = await wait(FLASH_MS)
+    if (isStillAlive) {
       phase = null
     }
   }

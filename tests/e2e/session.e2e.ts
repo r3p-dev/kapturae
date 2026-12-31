@@ -22,7 +22,7 @@ async function shootAll(page: Page) {
     await page.waitForFunction(
       (label) => {
         const button = [...document.querySelectorAll(`[aria-label="${label}"]`)].find(
-          (element) => (element as HTMLElement).offsetParent,
+          (element) => element instanceof HTMLElement && element.offsetParent,
         )
         return (
           !button ||
@@ -196,6 +196,7 @@ test('the service worker keeps one cache per build and deletes older ones', asyn
   const { version, keys } = await page.evaluate(async () => {
     const response = await fetch('/_app/version.json')
     const current = await response.json()
+    /** SvelteKit's `/_app/version.json` always has a string `version` field. */
     return { version: current.version as string, keys: await caches.keys() }
   })
   expect(keys).toEqual([`kapturae-${version}`])

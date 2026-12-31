@@ -5,9 +5,11 @@
 
   type ToggleVariants = VariantProps<typeof toggleVariants>
 
-  interface ToggleGroupContext extends ToggleVariants {
-    spacing?: number
-    orientation?: 'horizontal' | 'vertical'
+  interface ToggleGroupContext {
+    variant: () => ToggleVariants['variant']
+    size: () => ToggleVariants['size']
+    spacing: () => number
+    orientation: () => 'horizontal' | 'vertical'
   }
 
   export function setToggleGroupCtx(props: ToggleGroupContext) {
@@ -15,7 +17,7 @@
   }
 
   export function getToggleGroupCtx() {
-    return getContext<Required<ToggleGroupContext>>('toggleGroup')
+    return getContext<ToggleGroupContext>('toggleGroup')
   }
 </script>
 
@@ -41,18 +43,10 @@
   }: Props = $props()
 
   setToggleGroupCtx({
-    get variant() {
-      return variant
-    },
-    get size() {
-      return size
-    },
-    get spacing() {
-      return spacing
-    },
-    get orientation() {
-      return orientation
-    },
+    variant: () => variant,
+    size: () => size,
+    spacing: () => spacing,
+    orientation: () => orientation,
   })
 </script>
 
