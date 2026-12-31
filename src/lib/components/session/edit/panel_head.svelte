@@ -3,7 +3,13 @@
   import { t } from '$lib/i18n'
   import { eyebrow } from './styles'
 
-  let { title, note, onclose }: { title: string; note?: string; onclose: () => void } = $props()
+  interface Props {
+    title: string
+    note?: string
+    onclose: () => void
+  }
+
+  let { title, note, onclose }: Props = $props()
 </script>
 
 <div class="flex items-center justify-between gap-3">

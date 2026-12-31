@@ -12,7 +12,11 @@
   import PhotoSource from './photo_source.svelte'
   import { edge, mono, square } from './styles'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 </script>
 
 <div class="mt-22 hidden w-59 flex-col gap-3.5 border {edge} bg-card p-4.5 desktop:flex">

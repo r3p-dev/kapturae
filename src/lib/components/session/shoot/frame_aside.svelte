@@ -5,7 +5,11 @@
   import FramePreview from './frame_preview.svelte'
   import { mono } from './styles'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 </script>
 
 <aside

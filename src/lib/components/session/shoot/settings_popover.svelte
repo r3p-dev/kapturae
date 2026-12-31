@@ -7,7 +7,11 @@
   import { mono } from './styles'
   import { cameraToggles } from './toggles'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 
   const toggles = $derived(cameraToggles(shooter))
 </script>

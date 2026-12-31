@@ -13,7 +13,12 @@
   import SlotLibrary from './slot_library.svelte'
   import { eyebrow, mono } from './styles'
 
-  let { editor, slot }: { editor: EditState; slot: number } = $props()
+  interface Props {
+    editor: EditState
+    slot: number
+  }
+
+  let { editor, slot }: Props = $props()
 
   const slotNumber = $derived(slot + 1)
 </script>

@@ -8,7 +8,11 @@
   import PanelHead from './panel_head.svelte'
   import RangeField from './range_field.svelte'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 
   const filterLabels = {
     original: () => t('session_edit_filters_original'),

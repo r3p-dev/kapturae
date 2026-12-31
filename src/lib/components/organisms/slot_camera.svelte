@@ -13,8 +13,12 @@
   import { BurstRecorder } from '$lib/capture/burst'
   import { Camera, TIMERS, type CapturePhase, type Timer } from '$lib/capture/camera.svelte'
 
-  let { label, onshot }: { label: string; onshot: (url: string, burst: string[]) => void } =
-    $props()
+  interface Props {
+    label: string
+    onshot: (url: string, burst: string[]) => void
+  }
+
+  let { label, onshot }: Props = $props()
 
   const TICK_MS = 1000
   const FLASH_MS = 700

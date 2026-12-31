@@ -3,15 +3,13 @@
   import { SIZES, type Frame } from '$lib/session/session'
   import { cn } from '$lib/utils'
 
-  let {
-    frame,
-    photo,
-    class: className,
-  }: {
+  interface Props {
     frame: Frame
     photo?: Snippet<[index: number]>
     class?: string
-  } = $props()
+  }
+
+  let { frame, photo, class: className }: Props = $props()
 </script>
 
 <span

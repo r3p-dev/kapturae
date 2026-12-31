@@ -1,21 +1,16 @@
 <script lang="ts">
   import { Slider } from '$lib/components/ui/slider'
 
-  let {
-    label,
-    display,
-    value,
-    set,
-    oncommit,
-    options,
-  }: {
+  interface Props {
     label: string
     display: string
     value: number
     set: (next: number) => void
     oncommit: () => void
     options: { min: number; max: number; step?: number; disabled?: boolean }
-  } = $props()
+  }
+
+  let { label, display, value, set, oncommit, options }: Props = $props()
 </script>
 
 <div class="flex flex-col gap-2.5">

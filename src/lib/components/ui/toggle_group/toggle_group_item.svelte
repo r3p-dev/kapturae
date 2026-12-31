@@ -4,6 +4,8 @@
   import { cn } from '$lib/utils.js'
   import { getToggleGroupCtx } from './toggle_group.svelte'
 
+  type Props = ToggleGroupPrimitive.ItemProps & ToggleVariants
+
   let {
     ref = $bindable(null),
     value = $bindable(),
@@ -11,7 +13,7 @@
     size,
     variant,
     ...restProps
-  }: ToggleGroupPrimitive.ItemProps & ToggleVariants = $props()
+  }: Props = $props()
 
   const ctx = getToggleGroupCtx()
 </script>

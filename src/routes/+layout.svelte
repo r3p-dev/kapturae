@@ -3,9 +3,10 @@
   import { getLocale, t } from '$lib/i18n'
   import { DEFAULT_LOCALE, LOCALES } from '$lib/locales'
   import { SITE, absoluteUrl } from '$lib/seo'
+  import type { LayoutProps } from './$types'
   import './layout.css'
 
-  let { children } = $props()
+  let { children }: LayoutProps = $props()
 
   const locale = $derived(getLocale())
   const ogLocale = { en: 'en_US', id: 'id_ID' }

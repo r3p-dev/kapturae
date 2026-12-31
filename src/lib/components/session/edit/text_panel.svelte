@@ -11,7 +11,11 @@
   import RemoveItem from './remove_item.svelte'
   import SwatchPicker from './swatch_picker.svelte'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 
   const text = $derived(editor.text)
   const draft = $derived(editor.draft)

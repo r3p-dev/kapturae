@@ -5,11 +5,13 @@
   import type { EditState } from '$lib/editor/edit_state.svelte'
   import { cn } from '$lib/utils'
 
-  let {
-    editor,
-    hasArrow = true,
-    class: className,
-  }: { editor: EditState; hasArrow?: boolean; class?: string } = $props()
+  interface Props {
+    editor: EditState
+    hasArrow?: boolean
+    class?: string
+  }
+
+  let { editor, hasArrow = true, class: className }: Props = $props()
 </script>
 
 <Button

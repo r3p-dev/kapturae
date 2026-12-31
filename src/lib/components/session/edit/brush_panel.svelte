@@ -8,7 +8,11 @@
   import { outline } from './styles'
   import SwatchPicker from './swatch_picker.svelte'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 
   const brush = $derived(editor.brush)
 </script>

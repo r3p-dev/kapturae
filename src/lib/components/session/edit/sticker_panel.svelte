@@ -10,7 +10,11 @@
   import RemoveItem from './remove_item.svelte'
   import { tile } from './styles'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 
   function upload(event: Event & { currentTarget: HTMLInputElement }) {
     const files = [...(event.currentTarget.files ?? [])]

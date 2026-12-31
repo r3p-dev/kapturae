@@ -4,7 +4,11 @@
   import type { ShootState } from '$lib/capture/shoot_state.svelte'
   import { mono } from './styles'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 </script>
 
 <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden rail:block">

@@ -12,7 +12,11 @@
   import SlotLibrary from './slot_library.svelte'
   import { mono } from './styles'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 </script>
 
 <Sheet.Root

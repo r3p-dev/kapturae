@@ -3,17 +3,14 @@
   import { droppedFiles } from '$lib/capture/upload'
   import { cn } from '$lib/utils'
 
-  let {
-    onfiles,
-    disabled = false,
-    class: className,
-    children,
-  }: {
+  interface Props {
     onfiles: (files: File[]) => void
     disabled?: boolean
     class?: string
     children: Snippet
-  } = $props()
+  }
+
+  let { onfiles, disabled = false, class: className, children }: Props = $props()
 
   let isOver = $state<boolean>(false)
 </script>

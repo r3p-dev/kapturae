@@ -7,7 +7,11 @@
   import { mono } from './styles'
   import UploadItem from './upload_item.svelte'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 </script>
 
 <Dropzone

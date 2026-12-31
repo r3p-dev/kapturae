@@ -2,7 +2,11 @@
   import type { ShootState } from '$lib/capture/shoot_state.svelte'
   import FramePreview from './frame_preview.svelte'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 
   let guideWidth = $state<number>(0)
   let guideHeight = $state<number>(0)

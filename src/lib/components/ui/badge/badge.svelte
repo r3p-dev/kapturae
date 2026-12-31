@@ -26,6 +26,10 @@
   import { cn, type WithElementRef } from '$lib/utils.js'
   import type { HTMLAnchorAttributes } from 'svelte/elements'
 
+  type Props = WithElementRef<HTMLAnchorAttributes> & {
+    variant?: BadgeVariant
+  }
+
   let {
     ref = $bindable(null),
     href,
@@ -33,9 +37,7 @@
     variant = 'default',
     children,
     ...restProps
-  }: WithElementRef<HTMLAnchorAttributes> & {
-    variant?: BadgeVariant
-  } = $props()
+  }: Props = $props()
 </script>
 
 <svelte:element

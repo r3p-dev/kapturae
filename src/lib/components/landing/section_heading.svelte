@@ -7,15 +7,7 @@
 <script lang="ts">
   import { cn } from '$lib/utils'
 
-  let {
-    frame,
-    label,
-    title,
-    accent,
-    description,
-    titleClass,
-    class: className,
-  }: {
+  interface Props {
     frame: number
     label: string
     title: string | string[]
@@ -23,7 +15,9 @@
     description?: string
     titleClass?: string
     class?: string
-  } = $props()
+  }
+
+  let { frame, label, title, accent, description, titleClass, class: className }: Props = $props()
 
   const lines = $derived(Array.isArray(title) ? title : [title])
 

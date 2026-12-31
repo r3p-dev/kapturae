@@ -20,7 +20,12 @@
   import { isStickerId, stickerSrc } from '$lib/stickers/stickers'
   import { cn } from '$lib/utils'
 
-  let { editor, class: className }: { editor: EditState; class?: string } = $props()
+  interface Props {
+    editor: EditState
+    class?: string
+  }
+
+  let { editor, class: className }: Props = $props()
 
   const gestures = $derived(new StageGestures(editor))
 

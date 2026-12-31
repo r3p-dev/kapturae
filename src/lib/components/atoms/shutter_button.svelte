@@ -29,12 +29,12 @@
   import { Button, type ButtonProps } from '$lib/components/ui/button'
   import { cn } from '$lib/utils'
 
-  let {
-    size,
-    children,
-    class: className,
-    ...restProps
-  }: Omit<ButtonProps, 'size' | 'variant'> & { size?: ShutterSize; children?: Snippet } = $props()
+  type Props = Omit<ButtonProps, 'size' | 'variant'> & {
+    size?: ShutterSize
+    children?: Snippet
+  }
+
+  let { size, children, class: className, ...restProps }: Props = $props()
 
   const styles = $derived(shutterVariants({ size }))
 </script>

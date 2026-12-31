@@ -5,17 +5,14 @@
   import { shots } from '$lib/session/shots.svelte'
   import { cn } from '$lib/utils'
 
-  let {
-    order,
-    current,
-    onpick,
-    class: className,
-  }: {
+  interface Props {
     order: number[]
     current: string | undefined
     onpick: (url: string) => void
     class?: string
-  } = $props()
+  }
+
+  let { order, current, onpick, class: className }: Props = $props()
 
   function slotOf(url: string) {
     return order.findIndex((shot) => shots.photos[shot] === url)

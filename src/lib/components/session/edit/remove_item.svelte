@@ -5,7 +5,11 @@
   import type { EditState } from '$lib/editor/edit_state.svelte'
   import { outline } from './styles'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 </script>
 
 <Button variant="outline" onclick={() => editor.removeItem()} class={outline}>

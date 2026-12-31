@@ -23,6 +23,12 @@
   import { ToggleGroup as ToggleGroupPrimitive } from 'bits-ui'
   import { cn } from '$lib/utils.js'
 
+  type Props = ToggleGroupPrimitive.RootProps &
+    ToggleVariants & {
+      spacing?: number
+      orientation?: 'horizontal' | 'vertical'
+    }
+
   let {
     ref = $bindable(null),
     value = $bindable(),
@@ -32,11 +38,7 @@
     orientation = 'horizontal',
     variant = 'default',
     ...restProps
-  }: ToggleGroupPrimitive.RootProps &
-    ToggleVariants & {
-      spacing?: number
-      orientation?: 'horizontal' | 'vertical'
-    } = $props()
+  }: Props = $props()
 
   setToggleGroupCtx({
     get variant() {

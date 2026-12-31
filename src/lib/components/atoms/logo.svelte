@@ -1,7 +1,11 @@
 <script lang="ts">
   import type { SVGAttributes } from 'svelte/elements'
 
-  let { label, ...restProps }: SVGAttributes<SVGSVGElement> & { label?: string } = $props()
+  interface Props extends SVGAttributes<SVGSVGElement> {
+    label?: string
+  }
+
+  let { label, ...restProps }: Props = $props()
 
   const uid = $props.id()
   const maskId = `logo-mask-${uid}`

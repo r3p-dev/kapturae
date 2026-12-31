@@ -5,7 +5,12 @@
   import { shots } from '$lib/session/shots.svelte'
   import { eyebrow } from './styles'
 
-  let { editor, class: className }: { editor: EditState; class: string } = $props()
+  interface Props {
+    editor: EditState
+    class: string
+  }
+
+  let { editor, class: className }: Props = $props()
 </script>
 
 {#if editor.slot !== null && shots.library.length}

@@ -5,12 +5,14 @@
   import CustomSwatch from './custom_swatch.svelte'
   import { swatch } from './styles'
 
-  let {
-    label,
-    value,
-    set,
-    oncommit,
-  }: { label: string; value: string; set: (hex: string) => void; oncommit: () => void } = $props()
+  interface Props {
+    label: string
+    value: string
+    set: (hex: string) => void
+    oncommit: () => void
+  }
+
+  let { label, value, set, oncommit }: Props = $props()
 
   const swatches = (
     [

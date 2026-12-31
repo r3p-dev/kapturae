@@ -1,17 +1,14 @@
 <script lang="ts">
   import { cn } from '$lib/utils'
 
-  let {
-    stream,
-    isMirrored = false,
-    video = $bindable(null),
-    class: className,
-  }: {
+  interface Props {
     stream: MediaStream | null
     isMirrored?: boolean
     video?: HTMLVideoElement | null
     class?: string
-  } = $props()
+  }
+
+  let { stream, isMirrored = false, video = $bindable(null), class: className }: Props = $props()
 
   function attach(node: HTMLVideoElement) {
     node.srcObject = stream

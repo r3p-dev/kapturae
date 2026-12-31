@@ -12,7 +12,11 @@
   import { isOneOf } from '$lib/utils'
   import { edge } from './styles'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 
   const tools = [
     { value: 'adjust', icon: RiEqualizerLine, label: () => t('session_edit_tools_adjust') },

@@ -1,11 +1,13 @@
 <script lang="ts">
   import { cn } from '$lib/utils'
 
-  let {
-    value,
-    class: className,
-    digitClass,
-  }: { value: number; class?: string; digitClass?: string } = $props()
+  interface Props {
+    value: number
+    class?: string
+    digitClass?: string
+  }
+
+  let { value, class: className, digitClass }: Props = $props()
 </script>
 
 <div

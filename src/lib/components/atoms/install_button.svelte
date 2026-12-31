@@ -5,7 +5,11 @@
 
   type InstallPrompt = Event & { prompt: () => Promise<unknown> }
 
-  let { class: className }: { class?: string } = $props()
+  interface Props {
+    class?: string
+  }
+
+  let { class: className }: Props = $props()
 
   let deferred = $state<InstallPrompt | null>(null)
 

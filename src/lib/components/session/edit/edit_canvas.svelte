@@ -12,7 +12,11 @@
   import SlotCard from './slot_card.svelte'
   import { edge, mono } from './styles'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
   let isZoomed = $state<boolean>(false)
 
   const stageHeight =

@@ -8,21 +8,16 @@
   import ShutterRelease from '$lib/components/molecules/shutter_release.svelte'
   import { FRAME_ASSETS } from '$lib/frames/frames'
 
-  let {
-    size,
-    label,
-    idle = '',
-    isStatusHidden,
-    children,
-    class: className,
-  }: {
+  interface Props {
     size?: ShutterSize
     label: string
     idle?: string
     isStatusHidden?: boolean
     children?: Snippet
     class?: string
-  } = $props()
+  }
+
+  let { size, label, idle = '', isStatusHidden, children, class: className }: Props = $props()
 
   type Phase = 'loading' | 3 | 2 | 1 | 'flash' | null
 

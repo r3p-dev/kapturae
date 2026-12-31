@@ -7,7 +7,11 @@
   import PanelHead from './panel_head.svelte'
   import { swatch } from './styles'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 
   const edit = $derived(editor.edit)
 

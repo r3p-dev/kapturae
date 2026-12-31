@@ -7,7 +7,11 @@
   import { mono } from './styles'
   import { SOURCES } from './toggles'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 </script>
 
 <div class="hidden h-11 shrink-0 items-center justify-between gap-4 rail:flex">

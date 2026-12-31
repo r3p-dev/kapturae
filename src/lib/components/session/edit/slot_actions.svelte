@@ -8,7 +8,12 @@
   import { ZOOM, type SlotEdit } from '$lib/editor/editor.svelte'
   import { square } from './styles'
 
-  let { editor, current }: { editor: EditState; current: SlotEdit } = $props()
+  interface Props {
+    editor: EditState
+    current: SlotEdit
+  }
+
+  let { editor, current }: Props = $props()
 </script>
 
 <div class="absolute top-1/2 right-3.5 z-10 flex flex-col items-end gap-2 desktop:hidden">

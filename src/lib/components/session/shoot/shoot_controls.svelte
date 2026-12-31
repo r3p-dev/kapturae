@@ -14,7 +14,11 @@
   import { SOURCES } from './toggles'
   import UploadInput from './upload_input.svelte'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 </script>
 
 <div

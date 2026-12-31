@@ -2,7 +2,12 @@
   import { SIZES, type PrintSize } from '$lib/session/session'
   import { cn } from '$lib/utils'
 
-  let { size, class: className }: { size: PrintSize; class?: string } = $props()
+  interface Props {
+    size: PrintSize
+    class?: string
+  }
+
+  let { size, class: className }: Props = $props()
 
   function scaled(factor: number) {
     return `calc(var(--h) * ${factor})`

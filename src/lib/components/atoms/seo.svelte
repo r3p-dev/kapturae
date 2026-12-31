@@ -4,12 +4,14 @@
   import { stripLocale } from '$lib/locales'
   import { alternates, jsonLdScript, localizedUrl } from '$lib/seo'
 
-  let {
-    title,
-    description,
-    path,
-    structured,
-  }: { title: string; description: string; path?: string; structured?: unknown } = $props()
+  interface Props {
+    title: string
+    description: string
+    path?: string
+    structured?: unknown
+  }
+
+  let { title, description, path, structured }: Props = $props()
 
   const canonicalPath = $derived(path ?? stripLocale(page.url.pathname))
   const canonical = $derived(localizedUrl(canonicalPath, getLocale()))

@@ -9,7 +9,11 @@
   import { edge } from './styles'
   import TextPanel from './text_panel.svelte'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 </script>
 
 <aside

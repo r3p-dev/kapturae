@@ -2,7 +2,11 @@
   import type { ShootState } from '$lib/capture/shoot_state.svelte'
   import { UPLOAD_ACCEPT } from '$lib/capture/upload'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 
   function pick(event: Event & { currentTarget: HTMLInputElement }) {
     const files = [...(event.currentTarget.files ?? [])]

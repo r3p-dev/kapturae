@@ -8,7 +8,12 @@
   import { photoFor, shots } from '$lib/session/shots.svelte'
   import { cn } from '$lib/utils'
 
-  let { shooter, class: className }: { shooter: ShootState; class?: string } = $props()
+  interface Props {
+    shooter: ShootState
+    class?: string
+  }
+
+  let { shooter, class: className }: Props = $props()
 </script>
 
 {#snippet slotPhoto(index: number)}

@@ -20,17 +20,14 @@
   } from '$lib/stickers/cutout'
   import { cn } from '$lib/utils'
 
-  let {
-    files,
-    onadd,
-    onfail,
-    onclose,
-  }: {
+  interface Props {
     files: File[]
     onadd: (url: string) => void
     onfail: () => void
     onclose: () => void
-  } = $props()
+  }
+
+  let { files, onadd, onfail, onclose }: Props = $props()
 
   const WORK_SIDE = 1200
   const STICKER_SIDE = 600

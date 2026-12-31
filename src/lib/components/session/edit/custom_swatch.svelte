@@ -4,13 +4,14 @@
   import { cn } from '$lib/utils'
   import { swatch } from './styles'
 
-  let {
-    value,
-    isActive,
-    set,
-    oncommit,
-  }: { value: string; isActive: boolean; set: (hex: string) => void; oncommit: () => void } =
-    $props()
+  interface Props {
+    value: string
+    isActive: boolean
+    set: (hex: string) => void
+    oncommit: () => void
+  }
+
+  let { value, isActive, set, oncommit }: Props = $props()
 
   const RAINBOW =
     'conic-gradient(from 90deg, #e8483a, #e8b23a, #5fbf4a, #1f9fbf, #5a4fcf, #c84fb0, #e8483a)'

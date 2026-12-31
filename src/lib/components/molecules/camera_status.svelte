@@ -4,11 +4,13 @@
   import type { CameraStatus } from '$lib/capture/camera.svelte'
   import { cn } from '$lib/utils'
 
-  let {
-    status,
-    onretry,
-    class: className,
-  }: { status: Exclude<CameraStatus, 'live'>; onretry: () => void; class?: string } = $props()
+  interface Props {
+    status: Exclude<CameraStatus, 'live'>
+    onretry: () => void
+    class?: string
+  }
+
+  let { status, onretry, class: className }: Props = $props()
 
   const problems = {
     denied: {

@@ -11,7 +11,11 @@
   import UploadInput from './upload_input.svelte'
   import UploadItem from './upload_item.svelte'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 </script>
 
 <div class="hidden min-h-0 flex-1 flex-col gap-4 bg-[#1b1b19] p-6 rail:flex">

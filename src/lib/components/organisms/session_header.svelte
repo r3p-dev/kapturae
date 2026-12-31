@@ -7,15 +7,13 @@
   import { endSession } from '$lib/session/shots.svelte'
   import { cn } from '$lib/utils'
 
-  let {
-    step,
-    action,
-    class: className,
-  }: {
+  interface Props {
     step: SessionStep
     action?: Snippet
     class?: string
-  } = $props()
+  }
+
+  let { step, action, class: className }: Props = $props()
 
   const home = localizePath('/').replace(/(.)\/$/, '$1')
   function pad(value: number) {

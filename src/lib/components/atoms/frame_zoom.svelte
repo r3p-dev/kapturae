@@ -27,17 +27,14 @@
     isChildDrag: boolean
   }
 
-  let {
-    resetKey,
-    isZoomed = $bindable(false),
-    class: className,
-    children,
-  }: {
+  interface Props {
     resetKey?: unknown
     isZoomed?: boolean
     class?: string
     children: Snippet
-  } = $props()
+  }
+
+  let { resetKey, isZoomed = $bindable(false), class: className, children }: Props = $props()
 
   let viewport = $state<HTMLDivElement | null>(null)
   let width = $state<number>(0)

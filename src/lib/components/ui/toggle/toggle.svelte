@@ -30,6 +30,11 @@
   import { Toggle as TogglePrimitive } from 'bits-ui'
   import { cn } from '$lib/utils.js'
 
+  type Props = TogglePrimitive.RootProps & {
+    variant?: ToggleVariant
+    size?: ToggleSize
+  }
+
   let {
     ref = $bindable(null),
     pressed = $bindable(false),
@@ -37,10 +42,7 @@
     size = 'default',
     variant = 'default',
     ...restProps
-  }: TogglePrimitive.RootProps & {
-    variant?: ToggleVariant
-    size?: ToggleSize
-  } = $props()
+  }: Props = $props()
 </script>
 
 <TogglePrimitive.Root

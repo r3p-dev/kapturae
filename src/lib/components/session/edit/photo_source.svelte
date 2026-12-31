@@ -5,7 +5,11 @@
   import type { Photo } from '$lib/session/shots.svelte'
   import { mono } from './styles'
 
-  let { photo }: { photo: Photo } = $props()
+  interface Props {
+    photo: Photo
+  }
+
+  let { photo }: Props = $props()
 </script>
 
 <span class="{mono} flex min-w-0 items-center gap-1.5 text-[11px] tracking-[0.08em] text-body">

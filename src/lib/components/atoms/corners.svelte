@@ -1,17 +1,14 @@
 <script lang="ts">
   import { cn } from '$lib/utils'
 
-  let {
-    inset = '0px',
-    size = '56px',
-    weight = '3px',
-    class: className,
-  }: {
+  interface Props {
     inset?: string
     size?: string
     weight?: string
     class?: string
-  } = $props()
+  }
+
+  let { inset = '0px', size = '56px', weight = '3px', class: className }: Props = $props()
 
   const corner = 'absolute size-(--c-size) border-current'
 </script>

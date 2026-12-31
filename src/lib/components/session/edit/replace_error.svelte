@@ -2,7 +2,11 @@
   import type { UploadProblem } from '$lib/capture/upload'
   import { uploadProblem } from '$lib/i18n'
 
-  let { problem }: { problem: UploadProblem | null } = $props()
+  interface Props {
+    problem: UploadProblem | null
+  }
+
+  let { problem }: Props = $props()
 </script>
 
 {#if problem}

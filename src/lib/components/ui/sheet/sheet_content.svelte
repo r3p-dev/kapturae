@@ -12,6 +12,13 @@
   import type { Snippet } from 'svelte'
   import type { ComponentProps } from 'svelte'
 
+  type Props = WithoutChildrenOrChild<SheetPrimitive.ContentProps> & {
+    portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>
+    side?: Side
+    showCloseButton?: boolean
+    children: Snippet
+  }
+
   let {
     ref = $bindable(null),
     class: className,
@@ -20,12 +27,7 @@
     portalProps,
     children,
     ...restProps
-  }: WithoutChildrenOrChild<SheetPrimitive.ContentProps> & {
-    portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>
-    side?: Side
-    showCloseButton?: boolean
-    children: Snippet
-  } = $props()
+  }: Props = $props()
 </script>
 
 <SheetPortal {...portalProps}>

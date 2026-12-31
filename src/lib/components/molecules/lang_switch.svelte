@@ -6,7 +6,12 @@
   import { stripLocale, type Locale } from '$lib/locales'
   import { cn } from '$lib/utils'
 
-  let { children, class: className }: { children?: Snippet; class?: string } = $props()
+  interface Props {
+    children?: Snippet
+    class?: string
+  }
+
+  let { children, class: className }: Props = $props()
 
   const languages: Locale[] = ['id', 'en']
 </script>

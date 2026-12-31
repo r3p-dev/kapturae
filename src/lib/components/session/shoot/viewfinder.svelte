@@ -11,7 +11,11 @@
   import MobileUpload from './mobile_upload.svelte'
   import ShootControls from './shoot_controls.svelte'
 
-  let { shooter }: { shooter: ShootState } = $props()
+  interface Props {
+    shooter: ShootState
+  }
+
+  let { shooter }: Props = $props()
 </script>
 
 <section

@@ -5,7 +5,11 @@
   import PanelHead from './panel_head.svelte'
   import RangeField from './range_field.svelte'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 
   const adjustments = [
     { key: 'brightness', label: () => t('session_edit_brightness'), min: -100 },

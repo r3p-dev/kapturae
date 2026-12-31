@@ -5,7 +5,11 @@
   import type { Edit, History } from '$lib/editor/editor.svelte'
   import { square } from './styles'
 
-  let { history }: { history: History<Edit> } = $props()
+  interface Props {
+    history: History<Edit>
+  }
+
+  let { history }: Props = $props()
 </script>
 
 <button

@@ -2,7 +2,11 @@
   import type { EditState } from '$lib/editor/edit_state.svelte'
   import { t } from '$lib/i18n'
 
-  let { editor }: { editor: EditState } = $props()
+  interface Props {
+    editor: EditState
+  }
+
+  let { editor }: Props = $props()
 </script>
 
 <label class="flex min-h-11 items-center gap-2.5 text-[13px] text-body">

@@ -6,11 +6,13 @@
   import type { ShootState, Upload } from '$lib/capture/shoot_state.svelte'
   import { mono } from './styles'
 
-  let {
-    shooter,
-    item,
-    isCompact = false,
-  }: { shooter: ShootState; item: Upload; isCompact?: boolean } = $props()
+  interface Props {
+    shooter: ShootState
+    item: Upload
+    isCompact?: boolean
+  }
+
+  let { shooter, item, isCompact = false }: Props = $props()
 </script>
 
 {#snippet thumb(className: string)}

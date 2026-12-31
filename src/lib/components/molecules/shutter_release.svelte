@@ -3,6 +3,18 @@
   import ShutterButton, { type ShutterSize } from '$lib/components/atoms/shutter_button.svelte'
   import { cn } from '$lib/utils'
 
+  interface Props {
+    href?: string
+    size?: ShutterSize
+    label: string
+    status: string
+    isBusy?: boolean
+    isStatusHidden?: boolean
+    onclick?: (event: MouseEvent) => void
+    children?: Snippet
+    class?: string
+  }
+
   let {
     href,
     size,
@@ -13,17 +25,7 @@
     onclick,
     children,
     class: className,
-  }: {
-    href?: string
-    size?: ShutterSize
-    label: string
-    status: string
-    isBusy?: boolean
-    isStatusHidden?: boolean
-    onclick?: (event: MouseEvent) => void
-    children?: Snippet
-    class?: string
-  } = $props()
+  }: Props = $props()
 </script>
 
 <div class={cn('flex flex-col items-center gap-3', className)}>
